@@ -22,6 +22,7 @@
 | מבחן | פתרון | מה יש בו |
 |---|---|---|
 | [מבחן תרגול 1](https://ciznerguy.github.io/yesodot/Exams/Practice_Exam_1.pdf) | [מצגת פתרון](https://ciznerguy.github.io/yesodot/Exams/Practice_Exam_1_Solution.html) | <div dir="rtl" align="right">שאלות 1–3: קריאת קוד עם Random, % ו-/, תמחור כניסה לגן חיות עם if ו-else if, לולאת while עם הגרלה וצובר</div> |
+| מבחן ביסודות | [מצגת פתרון](https://ciznerguy.github.io/yesodot/Exams/Exam_Yesodot_Solution.html) | <div dir="rtl" align="right">שאלות 1–3: קריאת קוד עם Random, Math.Abs ו-Math.Pow, % ו-/, תמחור השכרת אופניים עם if ו-else if והנחת מועדון, לולאת while עם הגרלה וסכום זוגיים</div> |
 
 ## ✏️ דפי עבודה
 
