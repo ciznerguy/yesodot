@@ -76,6 +76,7 @@
     <None Include="Worksheets\Worksheet_1.html" />
     <None Include="Worksheets\Worksheet_2.html" />
     <None Include="Worksheets\Worksheet_3.html" />
+    <None Include="Worksheets\Worksheet_4.html" />
     <None Include="Appendices\Getting_Started.html" />
     <None Include="Appendices\Methods_Guide.html" />
     <None Include="index.html" />
