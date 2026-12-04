@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יסודות מדעי המחשב בשפת C#</title>
+<meta name="description" content="דוגמאות קוד, חוברות מלוות, מבדקים, מבחני תרגול ודפי עבודה לשיעורי חזרה ביסודות מדעי המחשב בשפת C#">
+<style>
+  :root {
+    --ink: #1d2433;
+    --muted: #4d5668;
+    --line: #d9dde5;
+    --paper: #ffffff;
+    --bg: #f4f6f9;
+    --accent: #1f5f99;
+    --accent-dark: #164a78;
+    --accent-soft: #e8f0f8;
+    --green: #2e6b3a;
+    --green-soft: #e9f4ec;
+    --orange: #8a4f00;
+    --orange-soft: #fff3e0;
+    --purple: #5b3f8c;
+    --purple-soft: #f1ecf8;
+    --focus: #ffbf47;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", Arial, "David", sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  a { color: var(--accent-dark); }
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  .skip {
+    position: absolute;
+    right: 12px;
+    top: -60px;
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 0 0 8px 8px;
+    z-index: 10;
+    text-decoration: none;
+  }
+  .skip:focus { top: 0; }
+  code {
+    font-family: Consolas, "Cascadia Mono", monospace;
+    direction: ltr;
+    unicode-bidi: isolate;
+    background: #eef1f5;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: .9em;
+  }
+
+  /* header */
+  header.top {
+    background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+    color: #fff;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 18px; }
+  header.top .wrap { padding-top: 34px; padding-bottom: 26px; }
+  header.top h1 { margin: 0 0 6px; font-size: 34px; line-height: 1.25; }
+  header.top h1 bdi { font-family: Consolas, monospace; }
+  header.top p { margin: 0; font-size: 18px; color: #e3edf7; max-width: 680px; }
+  nav.toc { margin-top: 22px; }
+  nav.toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  nav.toc a {
+    display: inline-block;
+    color: #fff;
+    text-decoration: none;
+    border: 1px solid #ffffff70;
+    border-radius: 20px;
+    padding: 5px 15px;
+    font-size: 16px;
+  }
+  nav.toc a:hover { background: #ffffff22; }
+
+  main { padding: 10px 0 60px; }
+  section.block { margin-top: 38px; scroll-margin-top: 16px; }
+  section.block > h2 {
+    font-size: 25px;
+    margin: 0 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  section.block > p.lead { margin: 0 0 16px; color: var(--muted); }
+
+  /* path diagram */
+  ol.path {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    counter-reset: step;
+  }
+  ol.path li {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--c);
+    border-radius: 10px;
+    padding: 16px 16px 14px;
+    counter-increment: step;
+  }
+  ol.path li::before {
+    content: counter(step);
+    position: absolute;
+    top: -16px;
+    right: 14px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--c);
+    color: #fff;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+  }
+  ol.path li:not(:last-child)::after {
+    content: "←";
+    position: absolute;
+    left: -14px;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 22px;
+    color: var(--muted);
+  }
+  ol.path h3 { margin: 6px 0 4px; font-size: 18px; }
+  ol.path p { margin: 0; font-size: 15.5px; color: var(--muted); }
+  .note {
+    margin-top: 16px;
+    background: var(--accent-soft);
+    border-right: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 16px;
+  }
+
+  /* chapter cards */
+  ul.cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .card .num {
+    font-size: 14px;
+    color: var(--accent-dark);
+    font-weight: 700;
+    letter-spacing: .3px;
+  }
+  .card h3 { margin: 2px 0 4px; font-size: 20px; line-height: 1.35; }
+  .card .meta { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    font-size: 15.5px;
+    font-weight: 600;
+    padding: 6px 13px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+  }
+  .btn.code { background: var(--purple-soft); color: var(--purple); border-color: #d9cdee; }
+  .btn.book { background: var(--accent-soft); color: var(--accent-dark); border-color: #c8d9ec; }
+  .btn.quiz { background: var(--green-soft); color: var(--green); border-color: #c5e0cc; }
+  .btn.exam { background: var(--orange-soft); color: var(--orange); border-color: #f0d6ad; }
+  .btn:hover { filter: brightness(.95); text-decoration: underline; }
+  .ext { font-size: 13px; font-weight: 400; }
+
+  /* lists of rows */
+  ul.rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .row {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 18px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 18px;
+    align-items: center;
+  }
+  .row h3 { margin: 0; font-size: 19px; }
+  .row p { margin: 0; color: var(--muted); font-size: 15.5px; grid-column: 1; }
+  .row .actions { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+  .tag {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    border-radius: 12px;
+    padding: 1px 10px;
+    margin-inline-start: 8px;
+    vertical-align: 2px;
+  }
+
+  /* run steps */
+  ol.run { margin: 0; padding: 18px 40px 18px 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+  ol.run li { margin: 4px 0; }
+
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; padding: 18px 0 30px; }
+
+  @media (max-width: 820px) {
+    ol.path { grid-template-columns: 1fr 1fr; row-gap: 26px; }
+    ol.path li:nth-child(2)::after { display: none; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    header.top h1 { font-size: 27px; }
+    ol.path { grid-template-columns: 1fr; }
+    ol.path li::after { display: none; }
+    .row { grid-template-columns: 1fr; }
+    .row .actions { grid-column: 1; grid-row: auto; margin-top: 6px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">דלג לתוכן</a>
+
+<header class="top">
+  <div class="wrap">
+    <h1>יסודות מדעי המחשב בשפת <bdi dir="ltr">C#</bdi></h1>
+    <p>דוגמאות קוד, חוברות מלוות, מבדקים, מבחני תרגול ודפי עבודה, לשיעורי חזרה ותרגול ביסודות מדעי המחשב.</p>
+    <nav class="toc" aria-label="ניווט בדף">
+      <ul>
+        <li><a href="#how">איך האתר בנוי</a></li>
+        <li><a href="#chapters">פרקים</a></li>
+        <li><a href="#exams">מבחני תרגול</a></li>
+        <li><a href="#worksheets">דפי עבודה</a></li>
+        <li><a href="#appendices">נספחים</a></li>
+        <li><a href="#run">איך מריצים דוגמה</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="content" tabindex="-1">
+  <div class="wrap">
+
+    <section class="block" id="how" aria-labelledby="how-title">
+      <h2 id="how-title"><span aria-hidden="true">🧭</span> איך האתר בנוי</h2>
+      <p class="lead">כל פרק בנוי מאותם שלושה חלקים. מומלץ לעבוד עליהם לפי הסדר, ואחר כך לתרגל.</p>
+      <ol class="path">
+        <li style="--c:#5b3f8c">
+          <h3><span aria-hidden="true">💻</span> קוד</h3>
+          <p>קובץ עם דוגמאות ממוספרות. מריצים כל דוגמה ורואים מה היא עושה.</p>
+        </li>
+        <li style="--c:#1f5f99">
+          <h3><span aria-hidden="true">📘</span> חוברת מלווה</h3>
+          <p>הסבר לכל דוגמה, פלט ההרצה ונקודות שחשוב לשים לב אליהן.</p>
+        </li>
+        <li style="--c:#2e6b3a">
+          <h3><span aria-hidden="true">📝</span> מבדק</h3>
+          <p>שאלות על הפרק. בסוף מקבלים ציון ורשימת נושאים לחזרה.</p>
+        </li>
+        <li style="--c:#8a4f00">
+          <h3><span aria-hidden="true">🧪</span> תרגול</h3>
+          <p>דפי עבודה ומבחני תרגול עם מצגת פתרון, על כמה פרקים יחד.</p>
+        </li>
+      </ol>
+      <p class="note">מספרי הדוגמאות רצים ברציפות לאורך כל הפרקים. למשל, דוגמה 45 נמצאת בפרק 5, וגם בחוברת של פרק 5 היא מופיעה בשם "דוגמה 45".</p>
+    </section>
+
+    <section class="block" id="chapters" aria-labelledby="chapters-title">
+      <h2 id="chapters-title"><span aria-hidden="true">📚</span> פרקים</h2>
+      <p class="lead">לכל פרק: הקוד, החוברת המלווה והמבדק.</p>
+      <ul class="cards">
+        <li><article class="card">
+          <span class="num">פרקים 1–2</span>
+          <h3>הוראות הדפסה ומשתנים, אופרטורים וביטויים לוגיים</h3>
+          <p class="meta">דוגמאות 1 עד 20</p>
+          <div class="actions">
+            <a class="btn code" href="https://github.com/ciznerguy/yesodot/blob/main/Ch1_2/Chapter1_2.cs" aria-label="קוד פרקים 1–2 (בגיטהאב)"><span aria-hidden="true">💻</span> קוד</a>
+            <a class="btn book" href="Ch1_2/Summary_Ch1_Ch2.html" aria-label="חוברת מלווה פרקים 1–2"><span aria-hidden="true">📘</span> חוברת</a>
+            <a class="btn quiz" href="Ch1_2/quiz.html" aria-label="מבדק פרקים 1–2"><span aria-hidden="true">📝</span> מבדק</a>
+          </div>
+        </article></li>
+        <li><article class="card">
+          <span class="num">פרקים 3–4</span>
+          <h3>הספרייה המתמטית ומחלקת אקראי, משפטי תנאי</h3>
+          <p class="meta">דוגמאות 21 עד 40</p>
+          <div class="actions">
+            <a class="btn code" href="https://github.com/ciznerguy/yesodot/blob/main/Ch3_4/Chapter3_4.cs" aria-label="קוד פרקים 3–4 (בגיטהאב)"><span aria-hidden="true">💻</span> קוד</a>
+            <a class="btn book" href="Ch3_4/Summary_Ch3_4.html" aria-label="חוברת מלווה פרקים 3–4"><span aria-hidden="true">📘</span> חוברת</a>
+            <a class="btn quiz" href="Ch3_4/quiz.html" aria-label="מבדק פרקים 3–4"><span aria-hidden="true">📝</span> מבדק</a>
+          </div>
+        </article></li>
+        <li><article class="card">
+          <span class="num">פרק 5</span>
+          <h3>לולאות</h3>
+          <p class="meta">דוגמאות 41 עד 52</p>
+          <div class="actions">
+            <a class="btn code" href="https://github.com/ciznerguy/yesodot/blob/main/Ch5/Chapter5.cs" aria-label="קוד פרק 5 (בגיטהאב)"><span aria-hidden="true">💻</span> קוד</a>
+            <a class="btn book" href="Ch5/Summary_Ch5.html" aria-label="חוברת מלווה פרק 5"><span aria-hidden="true">📘</span> חוברת</a>
+            <a class="btn quiz" href="Ch5/quiz.html" aria-label="מבדק פרק 5"><span aria-hidden="true">📝</span> מבדק</a>
+          </div>
+        </article></li>
+        <li><article class="card">
+          <span class="num">פרק 6</span>
+          <h3>לולאת <bdi dir="ltr">while</bdi></h3>
+          <p class="meta">דוגמאות 53 עד 65</p>
+          <div class="actions">
+            <a class="btn code" href="https://github.com/ciznerguy/yesodot/blob/main/Ch6/Chapter6.cs" aria-label="קוד פרק 6 (בגיטהאב)"><span aria-hidden="true">💻</span> קוד</a>
+            <a class="btn book" href="Ch6/Summary_Ch6.html" aria-label="חוברת מלווה פרק 6"><span aria-hidden="true">📘</span> חוברת</a>
+            <a class="btn quiz" href="Ch6/quiz.html" aria-label="מבדק פרק 6"><span aria-hidden="true">📝</span> מבדק</a>
+          </div>
+        </article></li>
+        <li><article class="card">
+          <span class="num">פרק 7</span>
+          <h3>פעולות</h3>
+          <p class="meta">דוגמאות 66 עד 84</p>
+          <div class="actions">
+            <a class="btn code" href="https://github.com/ciznerguy/yesodot/blob/main/Ch7/Chapter7.cs" aria-label="קוד פרק 7 (בגיטהאב)"><span aria-hidden="true">💻</span> קוד</a>
+            <a class="btn book" href="Ch7/Summary_Ch7.html" aria-label="חוברת מלווה פרק 7"><span aria-hidden="true">📘</span> חוברת</a>
+            <a class="btn quiz" href="Ch7/quiz.html" aria-label="מבדק פרק 7"><span aria-hidden="true">📝</span> מבדק</a>
+          </div>
+        </article></li>
+        <li><article class="card">
+          <span class="num">פרק 8</span>
+          <h3>מחרוזות</h3>
+          <p class="meta">דוגמאות 85 עד 100</p>
+          <div class="actions">
+            <a class="btn code" href="https://github.com/ciznerguy/yesodot/blob/main/Ch8/Chapter8.cs" aria-label="קוד פרק 8 (בגיטהאב)"><span aria-hidden="true">💻</span> קוד</a>
+            <a class="btn book" href="Ch8/Summary_Ch8.html" aria-label="חוברת מלווה פרק 8"><span aria-hidden="true">📘</span> חוברת</a>
+            <a class="btn quiz" href="Ch8/quiz.html" aria-label="מבדק פרק 8"><span aria-hidden="true">📝</span> מבדק</a>
+          </div>
+        </article></li>
+        <li><article class="card">
+          <span class="num">פרק 9</span>
+          <h3>מערך חד ממדי</h3>
+          <p class="meta">דוגמאות 101 עד 121</p>
+          <div class="actions">
+            <a class="btn code" href="https://github.com/ciznerguy/yesodot/blob/main/Ch9/Chapter9.cs" aria-label="קוד פרק 9 (בגיטהאב)"><span aria-hidden="true">💻</span> קוד</a>
+            <a class="btn book" href="Ch9/Summary_Ch9.html" aria-label="חוברת מלווה פרק 9"><span aria-hidden="true">📘</span> חוברת</a>
+            <a class="btn quiz" href="Ch9/quiz.html" aria-label="מבדק פרק 9"><span aria-hidden="true">📝</span> מבדק</a>
+          </div>
+        </article></li>
+      </ul>
+    </section>
+
+    <section class="block" id="exams" aria-labelledby="exams-title">
+      <h2 id="exams-title"><span aria-hidden="true">🧪</span> מבחני תרגול</h2>
+      <p class="lead">קודם פותרים את המבחן לבד, ורק אחר כך בודקים במצגת הפתרון. במצגת מתקדמים בלחיצה או בחיצים במקלדת.</p>
+      <ul class="rows">
+        <li class="row">
+          <h3>מבחן תרגול 1</h3>
+          <p>קריאת קוד עם <bdi dir="ltr">Random</bdi>, <code>%</code> ו-<code>/</code>, תמחור כניסה לגן חיות עם <code>if</code> ו-<code>else if</code>, לולאת <code>while</code> עם הגרלה וצובר</p>
+          <div class="actions">
+            <a class="btn exam" href="Exams/Practice_Exam_1.pdf" aria-label="מבחן תרגול 1 (קובץ PDF)"><span aria-hidden="true">📄</span> מבחן <span class="ext">(PDF)</span></a>
+            <a class="btn quiz" href="Exams/Practice_Exam_1_Solution.html" aria-label="מצגת פתרון מבחן תרגול 1"><span aria-hidden="true">✅</span> מצגת פתרון</a>
+          </div>
+        </li>
+        <li class="row">
+          <h3>מבחן ביסודות</h3>
+          <p>קריאת קוד עם <bdi dir="ltr">Random</bdi>, <code>Math.Abs</code> ו-<code>Math.Pow</code>, תמחור השכרת אופניים עם הנחת מועדון, לולאת <code>while</code> עם הגרלה וסכום זוגיים</p>
+          <div class="actions">
+            <a class="btn exam" href="Exams/Exam_Yesodot.pdf" aria-label="מבחן ביסודות (קובץ PDF)"><span aria-hidden="true">📄</span> מבחן <span class="ext">(PDF)</span></a>
+            <a class="btn quiz" href="Exams/Exam_Yesodot_Solution.html" aria-label="מצגת פתרון מבחן ביסודות"><span aria-hidden="true">✅</span> מצגת פתרון</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="block" id="worksheets" aria-labelledby="worksheets-title">
+      <h2 id="worksheets-title"><span aria-hidden="true">✏️</span> דפי עבודה</h2>
+      <p class="lead">שאלות מהקלה לקשה, לכתיבת קוד ב-OnlineGDB.</p>
+      <ul class="rows">
+        <li class="row">
+          <h3>דף עבודה 1 <span class="tag">פרקים 1–6</span></h3>
+          <p>6 שאלות ושאלת בונוס: משפטי תנאי, לולאת <code>for</code> ולולאת <code>while</code>, בלי לולאות מקוננות</p>
+          <div class="actions">
+            <a class="btn book" href="Worksheets/Worksheet_1.html" aria-label="פתיחת דף עבודה 1"><span aria-hidden="true">✏️</span> לדף העבודה</a>
+          </div>
+        </li>
+        <li class="row">
+          <h3>דף עבודה 2 <span class="tag">פרק 7</span></h3>
+          <p>5 שאלות ושאלת בונוס על פעולות בלי ערך מוחזר (<code>void</code>), עם פרמטרים ובלי פרמטרים</p>
+          <div class="actions">
+            <a class="btn book" href="Worksheets/Worksheet_2.html" aria-label="פתיחת דף עבודה 2"><span aria-hidden="true">✏️</span> לדף העבודה</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="block" id="appendices" aria-labelledby="appendices-title">
+      <h2 id="appendices-title"><span aria-hidden="true">📎</span> נספחים</h2>
+      <ul class="rows">
+        <li class="row">
+          <h3>מדריך התחלה</h3>
+          <p>איך פותחים חשבון ב-OnlineGDB, איך משתפים קוד עם המורה, ואיך משתמשים ב-Gemini של משרד החינוך כמורה פרטי</p>
+          <div class="actions">
+            <a class="btn book" href="Appendices/Getting_Started.html" aria-label="פתיחת מדריך ההתחלה"><span aria-hidden="true">🚀</span> למדריך</a>
+          </div>
+        </li>
+        <li class="row">
+          <h3>סוגי פעולות</h3>
+          <p>מדריך מקוצר לארבעת סוגי הפעולות: איך מזהים כל סוג לפי הניסוח בשאלה, דוגמה קצרה לכל סוג וטבלת סיכום</p>
+          <div class="actions">
+            <a class="btn book" href="Appendices/Methods_Guide.html" aria-label="פתיחת המדריך לסוגי פעולות"><span aria-hidden="true">🧩</span> למדריך</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="block" id="run" aria-labelledby="run-title">
+      <h2 id="run-title"><span aria-hidden="true">▶️</span> איך מריצים דוגמה</h2>
+      <p class="lead">כל הקוד נמצא בפרויקט אחד בשם <bdi dir="ltr">Yesodot</bdi>, ולכל פרק יש בו תיקייה משלו.</p>
+      <ol class="run">
+        <li>פותחים ב-Visual Studio את הקובץ <code>Yesodot.slnx</code>.</li>
+        <li>בקובץ <code>Program.cs</code> מוחקים את שני הלוכסנים בתחילת השורה של הפרק הרצוי, למשל <code>// Chapter5.Run();</code></li>
+        <li>פותחים את קובץ הפרק. בפעולה <code>Run</code> שבראשו מוחקים את שני הלוכסנים בשורה של הדוגמה, למשל <code>// example45();</code></li>
+        <li>מריצים.</li>
+      </ol>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    כל הקבצים זמינים גם בגיטהאב: <a href="https://github.com/ciznerguy/yesodot">github.com/ciznerguy/yesodot</a>
+  </div>
+</footer>
+</body>
+</html>
