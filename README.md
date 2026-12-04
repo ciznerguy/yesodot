@@ -32,6 +32,7 @@
 |---|---|---|
 | [דף עבודה 1](https://ciznerguy.github.io/yesodot/Worksheets/Worksheet_1.html) | פרקים 1–6 | <div dir="rtl" align="right">6 שאלות מהקלה לקשה ושאלת בונוס: משפטי תנאי, לולאת for ולולאת while, בלי לולאות מקוננות</div> |
 | [דף עבודה 2](https://ciznerguy.github.io/yesodot/Worksheets/Worksheet_2.html) | פרק 7 | <div dir="rtl" align="right">5 שאלות מהקלה לקשה ושאלת בונוס על פעולות בלי ערך מוחזר (void), עם פרמטרים ובלי פרמטרים. כל השאלות בתוכנית אחת ובקישור אחד</div> |
+| [דף עבודה 3](https://ciznerguy.github.io/yesodot/Worksheets/Worksheet_3.html) | פרקים 5–8 | <div dir="rtl" align="right">8 שאלות: 2 על פעולות, 2 מאתגרות יותר על לולאות, ו-4 פעולות על מחרוזות בלי ערך מוחזר</div> |
 
 ## 📎 נספחים
 

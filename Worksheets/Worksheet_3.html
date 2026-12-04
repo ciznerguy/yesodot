@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דף עבודה 3: פעולות, לולאות ומחרוזות</title>
+<style>
+  :root {
+    --ink: #1d2433;
+    --muted: #5b6475;
+    --line: #d9dde5;
+    --paper: #ffffff;
+    --bg: #f4f6f9;
+    --accent: #1f5f99;
+    --accent-soft: #e8f0f8;
+    --warn: #9a5a00;
+    --warn-soft: #fff5e6;
+    --code-bg: #f6f8fa;
+    --out-bg: #1e1e1e;
+    --out-ink: #e6e6e6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", Arial, "David", sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .page { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+  header.cover {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 28px 28px 20px;
+    margin-bottom: 24px;
+  }
+  header.cover h1 { margin: 0 0 6px; font-size: 28px; }
+  header.cover p { margin: 4px 0; color: var(--muted); }
+  h2.chapter {
+    margin: 40px 0 14px;
+    padding: 10px 16px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 8px;
+    font-size: 22px;
+  }
+  .intro {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 22px;
+    margin-bottom: 16px;
+  }
+  section.ex {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 22px 14px;
+    margin-bottom: 16px;
+    break-inside: avoid;
+  }
+  section.ex h3 { margin: 0 0 8px; font-size: 19px; }
+  section.ex h3 .num {
+    display: inline-block;
+    min-width: 30px;
+    padding: 0 8px;
+    margin-left: 8px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    text-align: center;
+  }
+  .label { font-weight: 700; color: var(--muted); font-size: 14px; margin: 12px 0 4px; }
+  code, pre {
+    font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  code {
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0 5px;
+    font-size: 14px;
+  }
+  pre {
+    text-align: left;
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  pre.code { background: var(--code-bg); border: 1px solid var(--line); color: var(--ink); }
+  pre.out { background: var(--out-bg); color: var(--out-ink); }
+  pre.out b { color: #9cdcfe; font-weight: 400; }
+  .note {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: var(--warn-soft);
+    border-right: 4px solid var(--warn);
+    border-radius: 6px;
+  }
+  .note strong { color: var(--warn); }
+  ul, ol { margin: 6px 0; padding-right: 22px; }
+  li { margin: 3px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 8px 0 16px;
+    font-size: 15px;
+  }
+  th, td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+  th { background: var(--accent-soft); color: var(--accent); }
+  tr:last-child td { border-bottom: none; }
+  .howto { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 16px 22px; }
+  @media print {
+    body { background: #fff; font-size: 13px; }
+    .page { padding: 0; max-width: none; }
+    h2.chapter { break-before: page; }
+    h2.chapter.first { break-before: auto; }
+    section.ex, header.cover, .howto, .intro, table { border-color: #bbb; }
+    pre.out { background: #f2f2f2; color: #000; border: 1px solid #bbb; }
+    pre.out b { color: #000; font-weight: 700; }
+  }
+  @media (max-width: 600px) {
+    header.cover, section.ex, .intro { padding: 16px; }
+    th, td { padding: 6px 8px; }
+  }
+</style>
+<style>
+  pre.prompt {
+    direction: rtl;
+    text-align: right;
+    white-space: pre-wrap;
+    unicode-bidi: isolate;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    background: var(--accent-soft);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 18px;
+  }
+  .actions { margin: 12px 0 4px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .actions button {
+    font: inherit; font-weight: 700; padding: 10px 20px; border: none; border-radius: 8px;
+    background: var(--accent); color: #fff; cursor: pointer;
+  }
+  #copyMsg { color: var(--accent); font-weight: 600; }
+  a { color: var(--accent); }
+  @media print { .actions { display: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="cover">
+  <h1>דף עבודה 3: פעולות, לולאות ומחרוזות</h1>
+  <p>יסודות מדעי המחשב, שפת #C</p>
+  <p>חומר: פרקים 5 עד 8 (לולאות, פעולות ומחרוזות)</p>
+</header>
+
+<div class="intro">
+  <p style="margin:0 0 6px"><strong>הוראות:</strong></p>
+  <ul>
+    <li>כל השאלות נכתבות בתוכנית אחת ב-OnlineGDB, עם <code>Main</code> אחד שמריץ את כל השאלות לפי הסדר.</li>
+    <li>שאלות 1–2: פעולות פשוטות. שאלות 3–4: לולאות. שאלות 5–8: פעולות על מחרוזות.</li>
+    <li>בשאלות 5–8 אף פעולה לא מחזירה מחרוזת: הפעולה מדפיסה (<code>void</code>) או מחזירה מספר או ערך בוליאני.</li>
+    <li>בסיום שומרים (<strong>Save</strong>), לוחצים <strong>Share</strong> ושולחים למורה קישור אחד לכל דף העבודה.</li>
+  </ul>
+  <p style="margin:8px 0 0">בדוגמאות ההרצה, מה שהמשתמש מקליד מופיע <b style="color:#1f5f99">מודגש</b>.</p>
+</div>
+
+<h2 class="chapter first">חלק א': פעולות</h2>
+
+<section class="ex">
+  <h3><span class="num">1</span>הערכת ציון</h3>
+  <p>כתבו פעולה בשם <code>PrintGrade</code> שמקבלת ציון (מספר שלם) ולא מחזירה ערך. הפעולה מדפיסה:</p>
+  <ul>
+    <li><code>Excellent</code> אם הציון 90 ומעלה.</li>
+    <li><code>Pass</code> אם הציון בין 55 ל-89.</li>
+    <li><code>Fail</code> אם הציון נמוך מ-55.</li>
+  </ul>
+  <p>ב-<code>Main</code> קולטים ציון ושולחים אותו לפעולה.</p>
+  <div class="label">דוגמת הרצה</div>
+<pre class="out">Enter a grade: <b>93</b>
+Excellent</pre>
+</section>
+
+<section class="ex">
+  <h3><span class="num">2</span>ממוצע של שלושה מספרים</h3>
+  <p>כתבו פעולה בשם <code>Average</code> שמקבלת שלושה מספרים שלמים ומחזירה את הממוצע שלהם כמספר ממשי (<code>double</code>).<br>
+  ב-<code>Main</code> קולטים שלושה מספרים, קוראים לפעולה ומדפיסים את הממוצע שהיא החזירה.</p>
+  <div class="label">דוגמת הרצה</div>
+<pre class="out">Enter 3 numbers:
+<b>80</b>
+<b>90</b>
+<b>76</b>
+Average: 82</pre>
+  <div class="note"><strong>שימו לב:</strong> חילוק של שלם בשלם נותן שלם. כדי לקבל ממוצע מדויק מחלקים ב-<code>3.0</code>.</div>
+</section>
+
+<h2 class="chapter">חלק ב': לולאות</h2>
+
+<section class="ex">
+  <h3><span class="num">3</span>ציונים עד מינוס 1</h3>
+  <p>קולטים ציונים עד שמוקלד <code>-1</code>.</p>
+  <ul>
+    <li>ציון שקטן מ-0 או גדול מ-100 אינו תקין: מדפיסים <code>Invalid grade</code> והוא לא נספר.</li>
+    <li>בסוף מדפיסים את מספר הציונים התקינים, את הממוצע שלהם ואת הציון הגבוה ביותר.</li>
+    <li>אם לא הוקלד אף ציון תקין, מדפיסים <code>No grades</code>.</li>
+  </ul>
+  <div class="label">דוגמת הרצה</div>
+<pre class="out">Enter grades, -1 to stop:
+<b>80</b>
+<b>120</b>
+Invalid grade
+<b>70</b>
+<b>90</b>
+<b>-1</b>
+Valid grades: 3
+Average: 80
+Highest: 90</pre>
+</section>
+
+<section class="ex">
+  <h3><span class="num">4</span>מספר מושלם</h3>
+  <p>מספר מושלם הוא מספר ששווה לסכום המחלקים שלו, לא כולל את המספר עצמו. למשל: 6 = 1 + 2 + 3.<br>
+  קולטים מספר שלם חיובי. מדפיסים את כל המחלקים שלו (בלי המספר עצמו) בשורה אחת, את סכומם, והודעה אם המספר מושלם או לא.</p>
+  <div class="label">דוגמת הרצה 1</div>
+<pre class="out">Enter a positive number: <b>28</b>
+Divisors: 1 2 4 7 14
+Sum: 28
+28 is a perfect number</pre>
+  <div class="label">דוגמת הרצה 2</div>
+<pre class="out">Enter a positive number: <b>12</b>
+Divisors: 1 2 3 4 6
+Sum: 16
+12 is not a perfect number</pre>
+</section>
+
+<h2 class="chapter">חלק ג': פעולות על מחרוזות</h2>
+
+<section class="ex">
+  <h3><span class="num">5</span>פרטי מילה</h3>
+  <p>כתבו פעולה בשם <code>PrintWordInfo</code> שמקבלת מחרוזת ולא מחזירה ערך. הפעולה מדפיסה את אורך המחרוזת, את התו הראשון ואת התו האחרון.<br>
+  ב-<code>Main</code> קולטים מילה ושולחים אותה לפעולה.</p>
+  <div class="label">דוגמת הרצה</div>
+<pre class="out">Enter a word: <b>computer</b>
+Length: 8, First: c, Last: r</pre>
+</section>
+
+<section class="ex">
+  <h3><span class="num">6</span>ספירת תנועות</h3>
+  <p>כתבו פעולה בשם <code>CountVowels</code> שמקבלת מחרוזת ומחזירה את מספר התנועות שבה (a, e, i, o, u). סופרים גם אותיות גדולות וגם קטנות.<br>
+  ב-<code>Main</code> קולטים מילה, קוראים לפעולה ומדפיסים את התוצאה.</p>
+  <div class="label">דוגמת הרצה</div>
+<pre class="out">Enter a word: <b>Education</b>
+Vowels: 5</pre>
+  <div class="note"><strong>רמז:</strong> עוברים על התווים בלולאה ובודקים כל תו מול התנועות הקטנות ומול התנועות הגדולות.</div>
+</section>
+
+<section class="ex">
+  <h3><span class="num">7</span>בדיקת סיסמה</h3>
+  <p>כתבו פעולה בשם <code>IsValidPassword</code> שמקבלת סיסמה ומחזירה <code>true</code> אם היא תקינה, אחרת <code>false</code>. סיסמה תקינה מקיימת את כל התנאים:</p>
+  <ul>
+    <li>יש בה לפחות 8 תווים.</li>
+    <li>יש בה לפחות ספרה אחת.</li>
+    <li>יש בה לפחות אות גדולה אחת.</li>
+  </ul>
+  <p>ב-<code>Main</code> קולטים סיסמה ומדפיסים <code>Strong password</code> או <code>Weak password</code> לפי מה שהפעולה החזירה.</p>
+  <div class="label">דוגמת הרצה 1</div>
+<pre class="out">Enter a password: <b>hello123</b>
+Weak password</pre>
+  <div class="label">דוגמת הרצה 2</div>
+<pre class="out">Enter a password: <b>Hello2024</b>
+Strong password</pre>
+  <div class="note"><strong>רמז:</strong> תו הוא ספרה אם הוא בין <code>'0'</code> ל-<code>'9'</code>, ואות גדולה אם הוא בין <code>'A'</code> ל-<code>'Z'</code>.</div>
+</section>
+
+<section class="ex">
+  <h3><span class="num">8</span>פירוק כתובת מייל</h3>
+  <p>כתבו פעולה בשם <code>PrintEmailParts</code> שמקבלת כתובת מייל ולא מחזירה ערך.</p>
+  <ul>
+    <li>הכתובת תקינה אם יש בה בדיוק תו <code>@</code> אחד, והוא לא התו הראשון וגם לא התו האחרון.</li>
+    <li>אם הכתובת תקינה, הפעולה מדפיסה את שם המשתמש (החלק שלפני <code>@</code>) ואת שם הדומיין (החלק שאחריו).</li>
+    <li>אם הכתובת לא תקינה, הפעולה מדפיסה <code>Invalid email</code>.</li>
+  </ul>
+  <p>ב-<code>Main</code> קולטים כתובת ושולחים אותה לפעולה.</p>
+  <div class="label">דוגמת הרצה 1</div>
+<pre class="out">Enter an email: <b>dana@gmail.com</b>
+User: dana
+Domain: gmail.com</pre>
+  <div class="label">דוגמת הרצה 2</div>
+<pre class="out">Enter an email: <b>dana@@gmail.com</b>
+Invalid email</pre>
+  <div class="note"><strong>רמז:</strong> עוברים על המחרוזת בלולאה, סופרים כמה פעמים מופיע <code>'@'</code> ושומרים את המיקום שלו. אחר כך מדפיסים בלולאה את התווים שלפני המיקום, ובלולאה נוספת את התווים שאחריו.</div>
+</section>
+
+</div>
+</body>
+</html>
