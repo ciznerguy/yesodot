@@ -704,6 +704,14 @@ namespace Yesodot
             Console.WriteLine("Double of " + num + " is " + (num * 2));
         }
 
+        static int ReturnDouble(int num)
+        {
+            int kaful = num * 2;
+            return kaful;
+        }
+
+
+
         // דוגמה 83: פעולה שמקבלת שני ערכים מאותו טיפוס
         // שני הפרמטרים הם מספרים שלמים, וכותבים טיפוס לכל אחד מהם.
         // בקריאה שולחים שני ערכים, מופרדים בפסיק.
