@@ -69,6 +69,7 @@
     <None Include="Ch8\quiz.html" />
     <None Include="Ch9\Summary_Ch9.html" />
     <None Include="Ch9\quiz.html" />
+    <None Include="Examples\Methods_Arrays_1.cs" />
     <None Include="Exams\Practice_Exam_1.pdf" />
     <None Include="Exams\Practice_Exam_1_Solution.html" />
     <None Include="Exams\Exam_Yesodot.pdf" />
