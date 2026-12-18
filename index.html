@@ -193,6 +193,24 @@
   .btn.quiz { background: var(--green-soft); color: var(--green); border-color: #c5e0cc; }
   .btn.exam { background: var(--orange-soft); color: var(--orange); border-color: #f0d6ad; }
   .btn:hover { filter: brightness(.95); text-decoration: underline; }
+  button.btn { font-family: inherit; cursor: pointer; }
+  .btn.run { background: #2d2f36; color: #fff; border-color: #2d2f36; }
+  .run-panel {
+    margin-top: 14px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 18px;
+  }
+  .run-panel h3 { margin: 0 0 4px; font-size: 19px; }
+  .run-panel p { margin: 0 0 10px; color: var(--muted); font-size: 15.5px; }
+  .run-box {
+    max-height: 620px;
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .run-box .ogdb_iframe { height: 1900px !important; display: block; }
   .ext { font-size: 13px; font-weight: 400; }
 
   /* lists of rows */
@@ -362,9 +380,38 @@
             <a class="btn code" href="https://github.com/ciznerguy/yesodot/blob/main/Ch9/Chapter9.cs" aria-label="קוד פרק 9 (בגיטהאב)"><span aria-hidden="true">💻</span> קוד</a>
             <a class="btn book" href="Ch9/Summary_Ch9.html" aria-label="חוברת מלווה פרק 9"><span aria-hidden="true">📘</span> חוברת</a>
             <a class="btn quiz" href="Ch9/quiz.html" aria-label="מבדק פרק 9"><span aria-hidden="true">📝</span> מבדק</a>
+            <button type="button" class="btn run" id="run9-btn" aria-expanded="false" aria-controls="run9"><span aria-hidden="true">▶</span> הרצה</button>
           </div>
         </article></li>
       </ul>
+      <div class="run-panel" id="run9" hidden>
+        <h3>פרק 9: הרצה אונליין, פעולות ומערכים</h3>
+        <p>פעולת <code>void</code> שמעדכנת את המערך המקורי, ופעולה שמחזירה מערך חדש עם הזוגיים בלבד. כפתור Run נמצא מתחת לקוד: יש לגלול בתוך החלון עד סוף הקוד. לעריכת הקוד אפשר <a href="https://onlinegdb.com/ZFhS9Frin" target="_blank" rel="noopener">לפתוח אותו ב-OnlineGDB</a>.</p>
+        <div class="run-box" id="run9-editor"></div>
+      </div>
+      <script>
+        (function () {
+          var btn = document.getElementById("run9-btn");
+          var panel = document.getElementById("run9");
+          var loaded = false;
+          btn.addEventListener("click", function () {
+            if (panel.hidden) {
+              panel.hidden = false;
+              btn.setAttribute("aria-expanded", "true");
+              if (!loaded) {
+                var s = document.createElement("script");
+                s.src = "https://onlinegdb.com/embed/js/ZFhS9Frin?theme=dark";
+                document.getElementById("run9-editor").appendChild(s);
+                loaded = true;
+              }
+              panel.scrollIntoView({ behavior: "smooth", block: "start" });
+            } else {
+              panel.hidden = true;
+              btn.setAttribute("aria-expanded", "false");
+            }
+          });
+        })();
+      </script>
     </section>
 
     <section class="block" id="examples" aria-labelledby="examples-title">
