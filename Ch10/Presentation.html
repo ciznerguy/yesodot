@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מחלקות ועצמים</title>
+<link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&display=swap" rel="stylesheet">
+<style>
+  :root{--chalk:#f3f1e7;--yellow:#ffe27a;--blue:#9fd8ff;--pink:#ffb0b8;--green:#b9f2a6;--orange:#ffc48a}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;overflow:hidden;background:#3b2a1a}
+  body{cursor:pointer;user-select:none}
+  #stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;
+    border:16px solid #7a5230;border-radius:12px;box-shadow:inset 0 0 90px rgba(0,0,0,.55),0 0 40px #0008;
+    background:radial-gradient(ellipse at 22% 28%,#ffffff12,transparent 42%),radial-gradient(ellipse at 76% 68%,#ffffff0e,transparent 46%),#1f4136;
+    color:var(--chalk);font-family:"Gveret Levin","Guttman Yad-Brush","Segoe Print",Arial,sans-serif;overflow:hidden}
+  .slide{position:absolute;inset:0;display:none;direction:ltr}
+  .slide.on{display:block}
+  h1{position:absolute;right:44px;top:18px;font-size:46px;font-weight:400;color:var(--yellow);border-bottom:3px solid #ffe27a90;direction:rtl}
+  .a{position:absolute}
+  .v{opacity:0;transform:scale(.85);transition:opacity .45s,transform .45s,left .95s ease-in-out,top .95s ease-in-out,background .4s,border-color .4s,color .4s;pointer-events:none}
+  .v.on{opacity:1;transform:none}
+  .m,.c{font-family:"Cascadia Mono",Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+  .c{font-size:.8em;color:var(--blue)}
+  .code{font-family:"Cascadia Mono",Consolas,monospace;white-space:pre;direction:ltr}
+  .code div{padding:0 12px;border-radius:7px;transition:background .3s,opacity .4s;opacity:0}
+  .code div.on{opacity:1}
+  .code div.hl{background:#ffe27a33;box-shadow:inset 5px 0 0 var(--yellow)}
+  .kw{color:var(--blue)} .str{color:var(--green)} .num{color:var(--orange)} .com{color:#a9c4b8} .ty{color:var(--yellow)}
+  .txt{direction:rtl;text-align:right;line-height:1.35}
+  .var{border:3px solid var(--chalk);border-radius:10px;background:#00000026;height:66px;display:flex;align-items:center;justify-content:center;font-size:30px}
+  .var>b{position:absolute;bottom:100%;left:0;right:0;text-align:center;font-weight:400;font-size:24px;color:var(--yellow);margin-bottom:3px;white-space:nowrap}
+  .obj{border:3px solid var(--blue);border-radius:18px;background:#9fd8ff1c;padding:6px 16px 10px}
+  .obj>h3{font-weight:400;font-size:25px;color:var(--blue);text-align:center;border-bottom:2px solid #9fd8ff66;margin-bottom:6px;font-family:"Cascadia Mono",Consolas,monospace}
+  .obj .f{display:flex;justify-content:space-between;align-items:center;font-size:27px;line-height:42px}
+  .obj .f span:first-child{color:var(--yellow)}
+  .a i{font-style:normal}
+  .flash{animation:fl 1s}
+  @keyframes fl{0%{background:#ffe27a;color:#1f4136;transform:scale(1.35)}100%{background:transparent}}
+  .f span:last-child,.var i{font-style:normal;border-radius:7px;padding:0 9px;display:inline-block}
+  .cell{border:2px solid #f3f1e7aa;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;background:#1f4136}
+  .bad{border-color:var(--pink)!important;color:var(--pink);background:#5a2b34!important}
+  .good{border-color:var(--green)!important;color:var(--green);background:#2d5a36!important}
+  .zone{border:2px dashed #f3f1e74d;border-radius:20px}
+  .zone>b{position:absolute;top:5px;left:0;right:0;text-align:center;font-weight:400;font-size:25px;color:#f3f1e7b0;direction:rtl}
+  .out{background:#0a0f0d;border:2px solid #f3f1e766;border-radius:10px;padding:8px 18px;font-size:27px;color:var(--green)}
+  .cap{position:absolute;right:44px;left:44px;top:690px;height:125px;direction:rtl;text-align:right;font-size:36px;line-height:1.35;display:flex;align-items:center}
+  .cap>div{border-right:6px solid var(--yellow);padding-right:20px}
+  .y{color:var(--yellow)} .b{color:var(--blue)} .p{color:var(--pink)} .g{color:var(--green)}
+  svg.ar{position:absolute;inset:0;width:1568px;height:868px;pointer-events:none;overflow:visible}
+  svg.ar path{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .75s ease-in-out}
+  svg.ar polygon{opacity:0;transition:opacity .2s .6s}
+  svg.ar .on path{stroke-dashoffset:0} svg.ar .on polygon{opacity:1}
+  .fly{position:absolute;opacity:0;font-size:32px;padding:3px 15px;border-radius:10px;background:var(--yellow);color:#1f4136;z-index:5;pointer-events:none}
+  .still *{transition:none!important;animation:none!important}
+  #count,#more{position:absolute;bottom:8px;font:18px Arial;color:#ffffff80} #count{left:18px;direction:ltr} #more{right:20px}
+  #nav{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:flex;gap:14px;z-index:6}
+  #nav button{font:18px Arial;color:#f3f1e7;background:#00000040;border:2px solid #f3f1e770;border-radius:20px;padding:5px 18px;cursor:pointer}
+  #nav button:hover{border-color:#ffe27a;color:#ffe27a} #nav button:disabled{opacity:.3;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage"><div id="slides"></div><div id="count"></div><div id="more"></div>
+<div id="nav"><button id="prevSlide" type="button">→ שקף קודם</button><button id="nextSlide" type="button">שקף הבא ←</button></div></div>
+<script>
+"use strict";
+/* ---------- כלי בנייה ----------
+   s = השלב שבו האלמנט מופיע, e = השלב שבו הוא נעלם.
+   ערך או מיקום שמשתנה נכתב כאובייקט: { שלב: ערך } */
+const slides = [];
+let H = [];
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const J = o => esc(JSON.stringify(o)).replace(/"/g, "&quot;");
+const rich = s => s.replace(/`([^`]+)`/g, (m, c) => '<bdi class="c" dir="ltr">' + esc(c) + "</bdi>");
+const hl = s => s.replace(/(\/\/.*$)|("[^"]*"|'[^']*')|\b(public|private|class|static|void|int|double|char|bool|string|new|return|this|true|false)\b|\b(Point|Student)\b|\b(\d+(?:\.\d+)?)\b|([&<>])/g,
+  (m, com, str, kw, ty, num, sym) => com ? '<span class="com">' + esc(com) + "</span>" : str ? '<span class="str">' + esc(str) + "</span>" : kw ? '<span class="kw">' + kw + "</span>" : ty ? '<span class="ty">' + ty + "</span>" : num ? '<span class="num">' + num + "</span>" : esc(sym));
+const at = (o, k) => { let r; for (const n in o) { if (+n <= k) { r = o[n]; } } return r; };
+function pos(x, y, o) {
+  o = o || {};
+  return ' data-s="' + (o.s || 0) + '" data-e="' + (o.e || 999) + '"' + (o.pos ? ' data-pos="' + J(o.pos) + '"' : "") + (o.cls ? ' data-cls="' + J(o.cls) + '"' : "") +
+    ' style="left:' + x + "px;top:" + y + "px;" + (o.w ? "width:" + o.w + "px;" : "") + (o.h ? "height:" + o.h + "px;" : "") + (o.d ? "transition-delay:" + o.d + "ms;" : "") + (o.css || "") + '"';
+}
+const val = v => typeof v === "object" ? "<i data-v=\"" + J(v) + "\"></i>" : "<i>" + esc(v) + "</i>";
+function T(x, y, w, html, o) { o = Object.assign({ w: w }, o); H.push('<div class="a v txt"' + pos(x, y, o) + ">" + rich(html) + "</div>"); }
+function V(x, y, w, name, v, o) { o = Object.assign({ w: w }, o); H.push('<div class="a v var m"' + pos(x, y, o) + "><b>" + name + "</b>" + val(v) + "</div>"); }
+function OBJ(x, y, w, name, fields, o) {
+  o = Object.assign({ w: w }, o);
+  H.push('<div class="a v obj"' + pos(x, y, o) + "><h3>" + name + "</h3>" + fields.map(f => '<div class="f m"><span>' + f[0] + "</span><span" + (typeof f[1] === "object" ? ' data-v="' + J(f[1]) + '"' : "") + ">" + (typeof f[1] === "object" ? "" : esc(f[1])) + "</span></div>").join("") + "</div>");
+}
+function CELL(x, y, w, h, t, o) { o = Object.assign({ w: w, h: h }, o); H.push('<div class="a v cell m"' + pos(x, y, o) + ">" + (typeof t === "object" ? val(t) : esc(t)) + "</div>"); }
+function ZONE(x, y, w, h, t, o) { o = Object.assign({ w: w, h: h }, o); H.push('<div class="a v zone"' + pos(x, y, o) + "><b>" + t + "</b></div>"); }
+function OUT(x, y, w, t, o) { o = Object.assign({ w: w }, o); H.push('<div class="a v out m"' + pos(x, y, o) + ">" + t + "</div>"); }
+/* שורות קוד: [טקסט, שלב הופעה, [שלבים שבהם השורה מודגשת]] */
+function CODE(x, y, size, lines) {
+  H.push('<div class="a code" style="left:' + x + "px;top:" + y + "px;font-size:" + size + "px;line-height:" + Math.round(size * 1.4) + 'px">' +
+    lines.map(l => '<div data-s="' + (l[1] || 0) + '" data-hl="' + J(l[2] || []) + '">' + (hl(l[0]) || " ") + "</div>").join("") + "</div>");
+}
+function ARROW(x1, y1, x2, y2, color, o) {
+  o = o || {};
+  const dx = (x2 - x1) * 0.5, vert = o.vert, bx = vert ? x2 : x2 - 14, by = vert ? y2 - 14 : y2;
+  const d = vert ? "M" + x1 + " " + y1 + " L" + bx + " " + by : "M" + x1 + " " + y1 + " C" + (x1 + dx) + " " + y1 + "," + (x2 - dx) + " " + y2 + "," + bx + " " + by;
+  const head = vert ? (x2 - 9) + "," + (y2 - 16) + " " + (x2 + 9) + "," + (y2 - 16) + " " + x2 + "," + y2 : (x2 - 20) + "," + (y2 - 12) + " " + (x2 - 20) + "," + (y2 + 12) + " " + x2 + "," + y2;
+  H.push('<svg class="ar"><g data-s="' + (o.s || 0) + '" data-e="' + (o.e || 999) + '"><path pathLength="1" d="' + d + '" stroke="' + color + '"/><circle cx="' + x1 + '" cy="' + y1 + '" r="7" fill="' + color + '" class="dot" style="opacity:0"/><polygon points="' + head + '" fill="' + color + '"/></g></svg>');
+}
+/* ערך שעף ממקום למקום בזמן השמה */
+function FLY(s, t, x1, y1, x2, y2) { H.push('<div class="fly m" data-fly="' + J([s, x1, y1, x2, y2]) + '">' + esc(t) + "</div>"); }
+function SLIDE(title, caps, build) {
+  H = []; build();
+  const e = document.createElement("section"); e.className = "slide";
+  e.innerHTML = (title ? "<h1>" + rich(title) + "</h1>" : "") + H.join("") + '<div class="cap"></div>';
+  document.getElementById("slides").append(e);
+  slides.push({ el: e, caps: caps, n: caps.length - 1 });
+}
+const YEL = "#ffe27a", PNK = "#ffb0b8", GRN = "#b9f2a6", BLU = "#9fd8ff";
+
+/* ---------- השקפים ---------- */
+SLIDE("", ["", ""], () => {
+  T(284, 190, 1000, '<div style="text-align:center;font-size:110px;color:var(--yellow)">מחלקות ועצמים</div>');
+  T(284, 370, 1000, '<div style="text-align:center;font-size:48px">מה עושים כשמשתנה אחד כבר לא מספיק?</div>');
+  OBJ(660, 500, 250, "Point", [["x", 3], ["y", 4]], { s: 1 });
+});
+
+SLIDE("משתנים פרימיטיביים", [
+  "משתנה הוא מקום בזיכרון, עם שם, טיפוס וערך.",
+  "`int` שומר מספר שלם.", "`double` שומר מספר ממשי.", "`char` שומר תו אחד.", "`bool` שומר אמת או שקר.",
+  "כל משתנה פרימיטיבי שומר <span class='y'>ערך אחד</span>, והערך נמצא <span class='y'>בתוך המשתנה עצמו</span>."], () => {
+  CODE(50, 200, 34, [["int age = 16;", 1, [1]], ["", 0], ["double average = 91.5;", 2, [2]], ["", 0], ["char grade = 'A';", 3, [3]], ["", 0], ["bool isPresent = true;", 4, [4]]]);
+  ZONE(720, 120, 800, 520, "הזיכרון");
+  V(800, 250, 260, "age", 16, { s: 1 }); V(1180, 250, 260, "average", 91.5, { s: 2 });
+  V(800, 450, 260, "grade", "'A'", { s: 3 }); V(1180, 450, 260, "isPresent", "true", { s: 4 });
+});
+
+SLIDE("השמה בין משתנים פרימיטיביים", [
+  "המשתנה `a` מקבל את הערך 5.", "ההשמה `b = a` <span class='y'>מעתיקה את הערך</span>. עכשיו יש שני ערכים נפרדים.",
+  "משנים את `b`. מה יודפס עבור `a`?", "`a` נשאר 5. <span class='y'>שינוי בהעתק לא משפיע על המקור.</span>"], () => {
+  CODE(50, 200, 36, [["int a = 5;", 0, [0]], ["int b = a;", 1, [1]], ["b = 9;", 2, [2]], ["", 0], ["Console.WriteLine(a);", 2, [3]]]);
+  ZONE(720, 120, 800, 400, "הזיכרון");
+  V(800, 290, 240, "a", 5, { cls: { 3: "good" } }); V(1200, 290, 240, "b", { 1: "5", 2: "9" }, { s: 1 });
+  FLY(1, "5", 890, 300, 1290, 300);
+  OUT(50, 500, 420, "5", { s: 3 });
+});
+
+SLIDE("מערך: עצם עם הפניה בזיכרון", [
+  "מערך כבר הכרנו. האם גם הוא יושב בתוך המשתנה?",
+  "`new` בונה את המערך במקום אחר בזיכרון. מערך הוא <span class='b'>עצם</span>.",
+  "המשתנה `arr` שומר <span class='y'>הפניה</span>: חץ שמראה איפה העצם נמצא.",
+  "ההשמה `other = arr` מעתיקה את <span class='y'>החץ</span>, לא את המערך.",
+  "משנים דרך `other`...", "...והשינוי נראה גם דרך `arr`. <span class='p'>שני משתנים, עצם אחד.</span>"], () => {
+  CODE(40, 190, 30, [["int[] arr = new int[] { 3, 8, 5 };", 0, [1, 2]], ["int[] other = arr;", 3, [3]], ["other[0] = 100;", 4, [4]], ["", 0], ["Console.WriteLine(arr[0]);", 5, [5]]]);
+  ZONE(730, 120, 250, 520, "משתנים"); ZONE(1010, 120, 520, 520, "עצמים");
+  V(765, 250, 180, "arr", "", { s: 1 }); V(765, 450, 180, "other", "", { s: 3 });
+  [3, 8, 5].forEach((n, i) => { T(1090 + i * 125, 255, 125, '<div style="text-align:center;font-size:24px" class="m y">' + i + "</div>", { s: 1 }); CELL(1090 + i * 125, 295, 125, 90, i ? n : { 1: "3", 4: "100" }, { s: 1, css: "font-size:34px;border-color:var(--blue);border-radius:0" }); });
+  ARROW(855, 283, 1086, 325, YEL, { s: 2 }); ARROW(855, 483, 1086, 360, PNK, { s: 3 });
+  OUT(40, 460, 420, "100", { s: 5 });
+});
+
+SLIDE("תלמיד אחד", [
+  "רוצים לשמור פרטים על תלמיד: שם, גיל, עיר וממוצע.",
+  "ארבעה פרטים, ארבעה משתנים.",
+  "המשתנים <span class='p'>מפוזרים</span>. שום דבר בקוד לא אומר שהם שייכים לאותו תלמיד."], () => {
+  CODE(50, 200, 32, [['string name = "Gal";', 1, [1]], ["int age = 16;", 1, [1]], ['string city = "Haifa";', 1, [1]], ["double average = 84.5;", 1, [1]]]);
+  ZONE(720, 120, 800, 520, "הזיכרון");
+  V(780, 210, 220, "name", '"Gal"', { s: 1, cls: { 2: "bad" } }); V(1230, 270, 220, "age", 16, { s: 1, d: 150, cls: { 2: "bad" } });
+  V(860, 400, 240, "city", '"Haifa"', { s: 1, d: 300, cls: { 2: "bad" } }); V(1190, 520, 240, "average", 84.5, { s: 1, d: 450, cls: { 2: "bad" } });
+});
+
+const NAMES = ["Gal", "Omer", "Lior", "Shir", "Maya", "Ido", "Roni", "Amit", "Ziv", "Tal"], AGES = [16, 17, 16, 16, 17, 16, 17, 16, 16, 17],
+  CITIES = ["Haifa", "Eilat", "Lod", "Yafo", "Arad", "Akko", "Holon", "Ramla", "Safed", "Afula"], AVGS = [84.5, 91, 78, 96, 88, 73.5, 90, 81, 99, 86];
+const ORDER = AVGS.map((a, i) => i).sort((a, b) => AVGS[b] - AVGS[a]); // מהממוצע הגבוה לנמוך
+SLIDE("ועכשיו 10 תלמידים", [
+  "תלמיד אחד: 4 משתנים.", "10 תלמידים: <span class='p'>40 משתנים</span>, כל אחד עם שם אחר.",
+  "רוצים להוסיף טלפון? <span class='p'>עוד 10 משתנים</span>.",
+  "ואי אפשר לעבור עליהם בלולאה. צריך דרך אחרת."], () => {
+  ["name", "age", "city", "average", "phone"].forEach((f, r) => { for (let i = 0; i < 10; i++) {
+    CELL(34 + i * 150, 130 + r * 88, 142, 62, f + (i + 1), { s: r === 4 ? 2 : (i === 0 ? 0 : 1), d: (r === 4 ? i : i * 4 + r) * 35, css: "font-size:" + (f === "average" ? 21 : 24) + "px", cls: r === 4 ? { 2: "bad" } : {} }); } });
+  T(34, 590, 1500, '<div style="text-align:center;font-size:60px" class="y m"><span data-v="' + J({ 0: "4", 1: "40", 2: "50" }) + '"></span></div>');
+});
+
+SLIDE("ניסיון שני: ארבעה מערכים", [
+  "מערך לכל פרט. כבר אפשר לעבור בלולאה.",
+  "הפרטים של Shir נמצאים במקום 3 <span class='y'>בכל אחד</span> מהמערכים.",
+  "ממיינים את מערך הממוצעים מהגבוה לנמוך...",
+  "...והנתונים <span class='p'>התערבבו</span>. עכשיו ליד Gal רשום 99 במקום 84.5."], () => {
+  for (let i = 0; i < 10; i++) { T(200 + i * 133, 118, 125, '<div class="m y" style="text-align:center;font-size:24px">' + i + "</div>"); }
+  [["names", NAMES], ["ages", AGES], ["cities", CITIES], ["averages", AVGS]].forEach((row, r) => {
+    T(24, 172 + r * 115, 160, '<div class="m b" style="font-size:27px;text-align:left">' + row[0] + "</div>");
+    row[1].forEach((x, i) => {
+      const o = { d: 0, cls: {} };
+      if (i === 3) { o.cls[1] = "good"; o.cls[2] = ""; }
+      if (r === 3) { o.pos = { 0: [200 + i * 133, 158 + r * 115], 2: [200 + ORDER.indexOf(i) * 133, 158 + r * 115] }; if (ORDER[0] === i) { o.cls[3] = "bad"; } }
+      else if (i === 0) { o.cls[3] = "bad"; }
+      CELL(200 + i * 133, 158 + r * 115, 125, 72, x, o);
+    });
+  });
+});
+
+SLIDE("הפתרון: מחלקה", [
+  "ארבעת הפרטים מתארים <span class='y'>דבר אחד</span>: תלמיד.",
+  "אורזים אותם יחד.",
+  "<span class='y'>מחלקה</span> היא טיפוס חדש שאנחנו מגדירים. היא קובעת אילו פרטים יש לכל תלמיד.",
+  "<span class='b'>עצם</span>, או <span class='b'>מופע</span>, הוא תלמיד מסוים שנבנה לפי המחלקה, עם ערכים משלו."], () => {
+  CODE(50, 180, 31, [["public class Student", 2, [2]], ["{", 2], ["    private string name;", 2], ["    private int age;", 2], ["    private string city;", 2], ["    private double average;", 2], ["}", 2]]);
+  H.push('<div class="a v obj"' + pos(930, 150, { w: 400, h: 480, s: 1 }) + "><h3>Student</h3></div>");
+  [["name", '"Gal"', 740, 190], ["age", 16, 1300, 240], ["city", '"Haifa"', 760, 440], ["average", 84.5, 1290, 520]].forEach((f, i) =>
+    V(f[2], f[3], 220, f[0], f[1], { pos: { 0: [f[2], f[3]], 1: [1020, 236 + i * 99] } }));
+  T(930, 636, 400, '<div style="text-align:center;font-size:30px" class="b">עצם אחד</div>', { s: 3 });
+});
+
+SLIDE("מחלקה אחת, כמה מופעים", [
+  "בונים תלמיד ראשון. `s1` מפנה אליו.",
+  "אותה מחלקה, `new` נוסף: נבנה תלמיד שני.",
+  "ותלמיד שלישי. <span class='y'>מחלקה אחת, שלושה מופעים</span>. לכולם אותן תכונות, ולכל אחד ערכים משלו.",
+  "משנים את הממוצע של `s2`. <span class='g'>רק המופע שלו משתנה</span>.",
+  "10 תלמידים? <span class='g'>10 משתנים במקום 40</span>, והפרטים של כל תלמיד נשארים יחד.",
+  "להוסיף טלפון? <span class='g'>שורה אחת במחלקה</span>, ולכל מופע יש טלפון."], () => {
+  CODE(40, 90, 27, [['Student s1 = new Student("Gal", 16, "Haifa", 84.5);', 0, [0]], ['Student s2 = new Student("Omer", 17, "Eilat", 91);', 1, [1]], ['Student s3 = new Student("Lior", 16, "Lod", 78);', 2, [2]], ["s2.SetAverage(95);", 3, [3]]]);
+  CODE(1010, 160, 27, [["private string phone;", 5, [5]]]);
+  [["Gal", 16, "Haifa", 84.5], ["Omer", 17, "Eilat", { 1: "91", 3: "95" }], ["Lior", 16, "Lod", 78]].forEach((t, i) => {
+    const x = 90 + i * 510;
+    V(x + 90, 292, 190, "s" + (i + 1), "", { s: i });
+    ARROW(x + 185, 325, x + 185, 400, [YEL, PNK, GRN][i], { s: i, vert: true });
+    OBJ(x, 402, 370, "Student", [["name", '"' + t[0] + '"'], ["age", t[1]], ["city", '"' + t[2] + '"'], ["average", t[3]]], { s: i, cls: i === 1 ? { 3: "good", 4: "" } : {} });
+    CELL(x, 636, 370, 44, "phone", { s: 5, d: i * 150, css: "font-size:25px", cls: { 5: "good" } });
+  });
+  FLY(3, "95", 270, 200, 860, 578);
+});
+
+SLIDE("המחלקה Point: נקודה במישור", [
+  "עכשיו מחלקה אמיתית: נקודה, עם `x` ו-`y`.",
+  "<span class='y'>תכונות</span>: מה כל נקודה שומרת. `private` אומר שניגשים אליהן רק מתוך המחלקה.",
+  "<span class='y'>פעולה בונה</span>: רצה כשבונים נקודה חדשה, ונותנת לתכונות ערכים. שמה כשם המחלקה, ואין לה טיפוס החזרה.",
+  "<span class='y'>פעולות</span>: מה אפשר לעשות עם נקודה. למשל, לקבל את `x` או לשנות אותו."], () => {
+  CODE(50, 100, 25, [["public class Point", 0], ["{", 0], ["    private double x;", 1, [1]], ["    private double y;", 1, [1]], ["", 0], ["    public Point(double x, double y)", 2, [2]], ["    {", 2, [2]], ["        this.x = x;", 2, [2]], ["        this.y = y;", 2, [2]], ["    }", 2, [2]], ["", 0], ["    public double GetX()", 3, [3]], ["    { return this.x; }", 3, [3]], ["", 0], ["    public void SetX(double x)", 3, [3]], ["    { this.x = x; }", 3, [3]], ["}", 0]]);
+  // מערכת צירים
+  H.push('<svg class="ar" style="stroke:#f3f1e799"><g data-s="0" data-e="999" class="on"><path pathLength="1" d="M900 600 L1480 600" stroke="#f3f1e7aa"/><path pathLength="1" d="M940 640 L940 140" stroke="#f3f1e7aa"/></g></svg>');
+  for (let i = 1; i <= 5; i++) { T(920 + i * 100, 606, 40, '<div class="m" style="text-align:center;font-size:22px">' + i + "</div>"); if (i < 5) { T(890, 585 - i * 100, 40, '<div class="m" style="text-align:center;font-size:22px">' + i + "</div>"); } }
+  H.push('<div class="a v"' + pos(1228, 188, { w: 24, h: 24, s: 1, css: "background:var(--yellow);border-radius:50%" }) + "></div>");
+  T(1262, 160, 180, '<div class="m y" style="text-align:left;font-size:32px">(3,4)</div>', { s: 1 });
+  H.push('<svg class="ar"><g data-s="1" data-e="999"><path pathLength="1" d="M1240 214 L1240 598" stroke="#ffe27a88"/><path pathLength="1" d="M1226 200 L942 200" stroke="#ffe27a88"/></g></svg>');
+});
+
+SLIDE("איך נבנה עצם מסוג נקודה", [
+  "שורה אחת, והרבה קורה מאחוריה.",
+  "`Point p1` מגדיר משתנה שיוכל לשמור הפניה לנקודה. עדיין אין נקודה.",
+  "`new` מקצה מקום לעצם חדש בזיכרון. התכונות מתחילות ב-0.",
+  "הערכים 3 ו-4 נשלחים לפעולה הבונה, לפרמטרים `x` ו-`y`.",
+  "`this.x = x`: התכונה <span class='y'>של העצם</span> מקבלת את ערך הפרמטר.",
+  "`this.y = y`: ואותו דבר עבור `y`.",
+  "הבנייה הסתיימה. ההפניה לעצם נשמרת ב-`p1`, והפרמטרים נעלמים."], () => {
+  CODE(40, 130, 32, [["Point p1 = new Point(3, 4);", 0, [0, 1, 2, 3, 6]]]);
+  CODE(40, 240, 27, [["public Point(double x, double y)", 0, [3]], ["{", 0], ["    this.x = x;", 0, [4]], ["    this.y = y;", 0, [5]], ["}", 0]]);
+  ZONE(730, 120, 250, 520, "משתנים"); ZONE(1010, 120, 520, 520, "עצמים");
+  V(765, 230, 180, "p1", "", { s: 1 });
+  OBJ(1140, 210, 290, "Point", [["x", { 2: "0", 4: "3" }], ["y", { 2: "0", 5: "4" }]], { s: 2 });
+  ZONE(60, 480, 560, 170, "פרמטרים של הפעולה הבונה", { s: 3, e: 6 });
+  V(110, 565, 200, "x", { 3: "3" }, { s: 3, e: 6 }); V(370, 565, 200, "y", { 3: "4" }, { s: 3, e: 6 });
+  FLY(3, "3", 445, 130, 185, 575); FLY(3, "4", 505, 130, 445, 575);
+  FLY(4, "3", 185, 575, 1370, 262); FLY(5, "4", 445, 575, 1370, 304);
+  ARROW(855, 263, 1136, 280, YEL, { s: 6 });
+});
+
+SLIDE("שימוש בפעולה פנימית: מרחק", [
+  "שתי נקודות. מה המרחק ביניהן?",
+  "הנקודה `p1` <span class='y'>מפעילה את הפעולה</span>, ולכן היא `this`. הנקודה `p2` נשלחת כפרמטר `p`.",
+  "ההפרש ב-`x`, בריבוע. הפעולה ניגשת גם לתכונות שלה וגם לתכונות של `p`.",
+  "ההפרש ב-`y`, בריבוע.",
+  "מחברים ומוציאים שורש: <span class='g'>משפט פיתגורס</span>.",
+  "הפעולה <span class='y'>מחזירה</span> את המרחק, והוא נשמר ב-`d`. הנקודות לא השתנו.",
+  "ואם הנקודה `p2` מפעילה? עכשיו היא `this`, והנקודה `p1` היא `p`. <span class='g'>המרחק זהה.</span>"], () => {
+  const LINE = (x1, y1, x2, y2, c, s, w) => H.push('<svg class="ar"><g data-s="' + s + '" data-e="999"><path pathLength="1" d="M' + x1 + " " + y1 + " L" + x2 + " " + y2 + '" stroke="' + c + '" style="stroke-width:' + (w || 5) + '"/></g></svg>');
+  const DOT = (x, y, c) => H.push('<div class="a v"' + pos(x - 12, y - 12, { w: 24, h: 24, css: "border-radius:50%;background:" + c }) + "></div>");
+  const NUM = (x, y, t, c, s) => T(x, y, 140, '<div class="m" style="text-align:center;font-size:28px;color:' + c + '">' + t + "</div>", { s: s });
+  CODE(40, 92, 27, [["Point p1 = new Point(1, 1);", 0, [0]], ["Point p2 = new Point(4, 5);", 0, [0]], ["double d = p1.Distance(p2);", 1, [1, 5]], ["Console.WriteLine(d);", 5, [5]], ["Console.WriteLine(p2.Distance(p1));", 6, [6]]]);
+  CODE(40, 310, 22, [["public double Distance(Point p)", 1, [1]], ["{", 1], ["    return Math.Sqrt(Math.Pow((this.x - p.x), 2) +", 1, [2, 4]], ["                     Math.Pow((this.y - p.y), 2));", 1, [3, 4]], ["}", 1]]);
+  const calc = (y, v, s, c) => H.push('<div class="a v m"' + pos(52, y, { s: s, css: "font-size:29px;color:" + c }) + '><span data-v="' + J(v) + '"></span></div>');
+  calc(490, { 2: "(1 - 4)² = 9", 6: "(4 - 1)² = 9" }, 2, BLU);
+  calc(535, { 3: "(1 - 5)² = 16", 6: "(5 - 1)² = 16" }, 3, PNK);
+  calc(580, { 4: "√(9 + 16) = 5" }, 4, GRN);
+  OUT(400, 510, 220, '<span data-v="' + J({ 5: "5", 6: "5\n5" }) + '"></span>', { s: 5, css: "white-space:pre" });
+  [["p1", 1, 1, { 0: "p1", 1: "p1  (this)", 6: "p1  (p)" }, 175], ["p2", 4, 5, { 0: "p2", 1: "p2  (p)", 6: "p2  (this)" }, 430]].forEach(p => {
+    H.push('<div class="a v m y"' + pos(730, p[4] - 42, { w: 230, css: "text-align:center;font-size:28px;white-space:pre" }) + '><span data-v="' + J(p[3]) + '"></span></div>');
+    OBJ(730, p[4], 230, "Point", [["x", p[1]], ["y", p[2]]]);
+  });
+  LINE(1010, 620, 1530, 620, "#f3f1e7aa", 0, 4); LINE(1040, 650, 1040, 120, "#f3f1e7aa", 0, 4);
+  for (let i = 1; i <= 5; i++) { T(1020 + i * 90, 626, 40, '<div class="m" style="text-align:center;font-size:21px">' + i + "</div>"); T(994, 606 - i * 90, 40, '<div class="m" style="text-align:center;font-size:21px">' + i + "</div>"); }
+  LINE(1130, 530, 1400, 530, BLU, 2); LINE(1400, 530, 1400, 170, PNK, 3); LINE(1130, 530, 1400, 170, GRN, 4, 7);
+  NUM(1195, 540, "3", BLU, 2); NUM(1370, 335, "4", PNK, 3); NUM(1165, 300, "5", GRN, 4);
+  DOT(1130, 530, YEL); DOT(1400, 170, YEL);
+  NUM(1040, 482, "p1", YEL, 0); NUM(1405, 135, "p2", YEL, 0);
+});
+
+SLIDE("השמה פשוטה: מהפניה להפניה", [
+  "`p1` מפנה לנקודה (3,4).",
+  "ההשמה `p2 = p1` מעתיקה את <span class='y'>ההפניה</span>. לא נבנה עצם חדש, כי אין כאן `new`.",
+  "`p2.SetX(10)` הולך אחרי החץ של `p2` ומשנה את העצם.",
+  "מה יודפס עבור `p1`?",
+  "גם `p1` השתנה! <span class='p'>שתי הפניות, עצם אחד.</span>"], () => {
+  CODE(40, 180, 31, [["Point p1 = new Point(3, 4);", 0, [0]], ["Point p2 = p1;", 1, [1]], ["p2.SetX(10);", 2, [2]], ["", 0], ["Console.WriteLine(p1);", 3, [3, 4]]]);
+  ZONE(730, 120, 250, 520, "משתנים"); ZONE(1010, 120, 520, 520, "עצמים");
+  V(765, 230, 180, "p1", ""); V(765, 460, 180, "p2", "", { s: 1 });
+  OBJ(1140, 280, 290, "Point", [["x", { 0: "3", 2: "10" }], ["y", "4"]], { cls: { 4: "bad" } });
+  ARROW(855, 263, 1136, 335, YEL); ARROW(855, 493, 1136, 385, PNK, { s: 1 });
+  FLY(2, "10", 855, 470, 1360, 332);
+  OUT(40, 470, 420, "(10,4)", { s: 4 });
+});
+
+SLIDE("פעולה בונה מעתיקה", [
+  "שוב מתחילים מ-`p1` שמפנה לנקודה (3,4).",
+  "הפעם יש `new`, ולכן נבנה <span class='g'>עצם חדש</span>.",
+  "הפרמטר `p` מקבל הפניה ל-`p1`, כדי לדעת ממי להעתיק.",
+  "מעתיקים את הערך של `x`...", "...ואת הערך של `y`.",
+  "`p2` מפנה לעצם החדש. אותם ערכים, <span class='g'>עצמים נפרדים</span>.",
+  "משנים את `p2`. רק העצם שלו משתנה.",
+  "`p1` נשאר (3,4). <span class='g'>שתי הפניות, שני עצמים.</span>"], () => {
+  CODE(40, 120, 30, [["Point p1 = new Point(3, 4);", 0, [0]], ["Point p2 = new Point(p1);", 1, [1, 2, 5]], ["p2.SetX(10);", 6, [6]], ["Console.WriteLine(p1);", 7, [7]]]);
+  CODE(40, 330, 26, [["public Point(Point p)", 1, [2]], ["{", 1], ["    this.x = p.x;", 1, [3]], ["    this.y = p.y;", 1, [4]], ["}", 1]]);
+  ZONE(730, 120, 250, 550, "משתנים"); ZONE(1010, 120, 520, 550, "עצמים");
+  V(765, 210, 180, "p1", ""); V(765, 355, 180, "p  (פרמטר)", "", { s: 2, e: 5, css: "border-style:dashed" }); V(765, 535, 180, "p2", "", { s: 1 });
+  OBJ(1140, 185, 290, "Point", [["x", "3"], ["y", "4"]], { cls: { 7: "good" } });
+  OBJ(1140, 475, 290, "Point", [["x", { 1: "0", 3: "3", 6: "10" }], ["y", { 1: "0", 4: "4" }]], { s: 1 });
+  ARROW(855, 243, 1136, 235, YEL); ARROW(855, 388, 1136, 290, BLU, { s: 2, e: 5 }); ARROW(855, 568, 1136, 550, PNK, { s: 5 });
+  FLY(3, "3", 1360, 236, 1360, 526); FLY(4, "4", 1360, 278, 1360, 568); FLY(6, "10", 855, 545, 1360, 526);
+  OUT(40, 560, 420, "(3,4)", { s: 7 });
+});
+
+SLIDE("זה מול זה", [
+  "אותה נקודה מקורית, שתי דרכים ליצור את `p2`.",
+  "מימין החץ הועתק. משמאל נבנה עצם חדש.",
+  "עכשיו מבצעים בשני הצדדים `p2.SetX(10)`.",
+  "בהשמה פשוטה <span class='p'>גם `p1` השתנה</span>. בפעולה בונה מעתיקה <span class='g'>`p1` נשאר כמו שהיה</span>."], () => {
+  const side = (x, title, code, color, copy) => {
+    ZONE(x, 100, 740, 570, "");
+    T(x, 108, 740, '<div style="text-align:center;font-size:36px;color:' + color + '">' + title + "</div>");
+    CODE(x + 150, 165, 30, [[code, 0, [1]]]);
+    V(x + 50, 270, 140, "p1", ""); V(x + 50, 440, 140, "p2", "", { s: 1 });
+    OBJ(x + 400, copy ? 225 : 290, 260, "Point", [["x", copy ? "3" : { 0: "3", 2: "10" }], ["y", "4"]], { cls: { 3: copy ? "good" : "bad" } });
+    ARROW(x + 120, 303, x + 396, copy ? 285 : 345, YEL);
+    if (copy) { OBJ(x + 400, 420, 260, "Point", [["x", { 1: "3", 2: "10" }], ["y", "4"]], { s: 1 }); ARROW(x + 120, 473, x + 396, 490, PNK, { s: 1 }); }
+    else { ARROW(x + 120, 473, x + 396, 390, PNK, { s: 1 }); }
+    OUT(x + 150, 596, 440, "p1: " + (copy ? "(3,4)" : "(10,4)"), { s: 3 });
+  };
+  side(20, "פעולה בונה מעתיקה: 2 עצמים", "Point p2 = new Point(p1);", GRN, true);
+  side(806, "השמה פשוטה: עצם אחד", "Point p2 = p1;", PNK, false);
+});
+
+SLIDE("בודקים שהבנו: מה יודפס?", [
+  "ציירו במחברת את המשתנים, העצמים והחצים, וכתבו מה יודפס.",
+  "`a` ו-`b` מפנים לאותו עצם.", "`c` הוא העתק: עצם נפרד.",
+  "`b.SetY(7)` משנה את העצם המשותף של `a` ו-`b`.",
+  "`a` ו-`b` מדפיסים (1,7). `c` נשאר (1,2)."], () => {
+  CODE(40, 120, 30, [["Point a = new Point(1, 2);", 0, [1]], ["Point b = a;", 0, [1]], ["Point c = new Point(a);", 0, [2]], ["b.SetY(7);", 0, [3]], ["", 0], ["Console.WriteLine(a);", 0, [4]], ["Console.WriteLine(b);", 0, [4]], ["Console.WriteLine(c);", 0, [4]]]);
+  ZONE(730, 120, 250, 550, "משתנים"); ZONE(1010, 120, 520, 550, "עצמים");
+  V(765, 215, 180, "a", "", { s: 1 }); V(765, 370, 180, "b", "", { s: 1 }); V(765, 545, 180, "c", "", { s: 2 });
+  OBJ(1140, 225, 290, "Point", [["x", "1"], ["y", { 1: "2", 3: "7" }]], { s: 1 }); OBJ(1140, 480, 290, "Point", [["x", "1"], ["y", "2"]], { s: 2 });
+  ARROW(855, 248, 1136, 280, YEL, { s: 1 }); ARROW(855, 403, 1136, 330, PNK, { s: 1 }); ARROW(855, 578, 1136, 555, GRN, { s: 2 });
+  FLY(3, "7", 855, 380, 1360, 318);
+  OUT(40, 510, 420, "(1,7)<br>(1,7)<br>(1,2)", { s: 4 });
+});
+
+SLIDE("סיכום", ["", "", "", "", ""], () => {
+  [["משתנה פרימיטיבי שומר <span class='y'>ערך</span>. מערך ועצם נשמרים דרך <span class='y'>הפניה</span>.", 0],
+   ["<span class='y'>מחלקה</span> מגדירה טיפוס חדש: תכונות, פעולה בונה ופעולות.", 1],
+   ["<span class='y'>`new`</span> בונה עצם חדש. בלי `new` אין עצם חדש.", 2],
+   ["`p2 = p1` מעתיק הפניה: <span class='p'>שני משתנים, עצם אחד</span>.", 3],
+   ["`p2 = new Point(p1)` מעתיק ערכים: <span class='g'>שני עצמים נפרדים</span>.", 4]].forEach((l, i) => T(100, 140 + i * 118, 1400, '<div style="font-size:46px">' + l[0] + "</div>", { s: l[1] }));
+});
+
+/* ---------- מנוע ---------- */
+const stage = document.getElementById("stage");
+let cur = 0, step = 0, pending = null, timer = 0, anims = [];
+function setValues(s, k, flash) {
+  s.el.querySelectorAll("[data-v]").forEach(n => {
+    const v = at(JSON.parse(n.dataset.v), k), t = v === undefined ? "" : v;
+    if (n.textContent !== t) { n.textContent = t; n.classList.remove("flash"); if (flash && t !== "") { void n.offsetWidth; n.classList.add("flash"); } }
+  });
+}
+function render(k, forward) {
+  settle();
+  const s = slides[cur]; step = k;
+  stage.classList.toggle("still", !forward);
+  s.el.querySelectorAll("[data-s]").forEach(n => {
+    const on = k >= +n.dataset.s && k < +(n.dataset.e || 999);
+    n.classList.toggle("on", on);
+    const dot = n.querySelector && n.querySelector(".dot"); if (dot) { dot.style.opacity = on ? 1 : 0; }
+    if (n.dataset.hl) { n.classList.toggle("hl", JSON.parse(n.dataset.hl).includes(k)); }
+    if (n.dataset.pos) { const p = at(JSON.parse(n.dataset.pos), k); n.style.left = p[0] + "px"; n.style.top = p[1] + "px"; }
+    if (n.dataset.cls) { const c = at(JSON.parse(n.dataset.cls), k); n.classList.toggle("bad", c === "bad"); n.classList.toggle("good", c === "good"); }
+  });
+  const cap = s.el.querySelector(".cap"), t = s.caps[k];
+  cap.innerHTML = t ? "<div>" + rich(t) + "</div>" : "";
+  if (forward && t) { cap.firstChild.animate([{ clipPath: "inset(-10% 0 -10% 100%)" }, { clipPath: "inset(-10% -2% -10% 0)" }], { duration: Math.min(1100, 250 + t.length * 9) }); }
+  const flies = forward ? [...s.el.querySelectorAll("[data-fly]")].filter(n => JSON.parse(n.dataset.fly)[0] === k) : [];
+  if (flies.length) {
+    flies.forEach(n => { const f = JSON.parse(n.dataset.fly); n.style.left = f[1] + "px"; n.style.top = f[2] + "px";
+      const dx = f[3] - f[1], dy = f[4] - f[2];
+      anims.push(n.animate([{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "scale(1.15)", offset: .2 }, { opacity: 1, transform: "translate(" + dx / 2 + "px," + (dy / 2 - 40) + "px) scale(1.15)", offset: .6 }, { opacity: 1, transform: "translate(" + dx + "px," + dy + "px)" }], { duration: 1200, easing: "ease-in-out" })); });
+    pending = () => setValues(s, k, true);
+    timer = setTimeout(settle, 1200);
+  } else { setValues(s, k, forward); }
+  document.getElementById("count").textContent = (cur + 1) + " / " + slides.length;
+  document.getElementById("more").textContent = k === s.n && cur < slides.length - 1 ? "● לחיצה לשקף הבא" : "";
+  document.getElementById("prevSlide").disabled = cur === 0;
+  document.getElementById("nextSlide").disabled = cur === slides.length - 1;
+}
+function settle() { clearTimeout(timer); anims.forEach(a => a.cancel()); anims = []; if (pending) { const p = pending; pending = null; p(); return true; } return false; }
+function show(i, k, forward) {
+  settle(); slides[cur].el.classList.remove("on"); cur = i;
+  const e = slides[cur].el; stage.classList.add("still"); e.querySelectorAll(".on").forEach(n => n.classList.remove("on")); e.classList.add("on"); void e.offsetWidth;
+  render(k, forward);
+}
+function next() { if (settle()) { return; } if (step < slides[cur].n) { render(step + 1, true); } else if (cur < slides.length - 1) { show(cur + 1, 0, true); } }
+function back() { settle(); if (step > 0) { render(step - 1, false); } else if (cur > 0) { show(cur - 1, slides[cur - 1].n, false); } }
+function fit() { stage.style.transform = "translate(-50%,-50%) scale(" + Math.min(innerWidth / 1600, innerHeight / 900) + ")"; }
+addEventListener("resize", fit); fit();
+const nav = document.getElementById("nav");
+nav.addEventListener("click", e => e.stopPropagation()); nav.addEventListener("mousedown", e => e.preventDefault());
+document.getElementById("prevSlide").onclick = () => { if (cur > 0) { show(cur - 1, slides[cur - 1].n, false); } };
+document.getElementById("nextSlide").onclick = () => { if (cur < slides.length - 1) { show(cur + 1, 0, true); } };
+addEventListener("click", next);
+addEventListener("contextmenu", e => { e.preventDefault(); back(); });
+addEventListener("keydown", e => {
+  if (e.repeat) { return; }
+  if (["ArrowLeft", "ArrowDown", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); next(); }
+  else if (["ArrowRight", "ArrowUp", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); back(); }
+  else if (e.key === "Home") { show(0, 0, true); }
+  else if (e.code === "KeyF") { if (document.fullscreenElement) { document.exitFullscreen(); } else { document.documentElement.requestFullscreen(); } }
+});
+const jump = /^#(\d+)(?:\.(\d+))?$/.exec(location.hash);
+if (jump) { const i = Math.min(slides.length, Math.max(1, +jump[1])) - 1; show(i, jump[2] === undefined ? slides[i].n : Math.min(slides[i].n, +jump[2]), false); }
+else { show(0, 0, true); }
+</script>
+</body>
+</html>

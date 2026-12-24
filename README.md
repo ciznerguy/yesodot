@@ -15,7 +15,7 @@
 | [📝 מבדק](https://ciznerguy.github.io/yesodot/Ch7/quiz.html) | [📘 חוברת](https://ciznerguy.github.io/yesodot/Ch7/Summary_Ch7.html) | [💻 קוד](Ch7/Chapter7.cs) | [📁 Ch7](Ch7) | מ-66 עד 84 | פעולות | 7 |
 | [📝 מבדק](https://ciznerguy.github.io/yesodot/Ch8/quiz.html) | [📘 חוברת](https://ciznerguy.github.io/yesodot/Ch8/Summary_Ch8.html) | [💻 קוד](Ch8/Chapter8.cs) | [📁 Ch8](Ch8) | מ-85 עד 100 | מחרוזות | 8 |
 | [📝 מבדק](https://ciznerguy.github.io/yesodot/Ch9/quiz.html) | [📘 חוברת](https://ciznerguy.github.io/yesodot/Ch9/Summary_Ch9.html) | [💻 קוד](Ch9/Chapter9.cs) | [📁 Ch9](Ch9) | מ-101 עד 121 | מערך חד ממדי | 9 |
-| [📝 מבדק](https://ciznerguy.github.io/yesodot/Ch10/quiz.html) | אין | [💻 קוד](Ch10/Chapter10.cs) | [📁 Ch10](Ch10) | מ-122 עד 129 | מחלקות, מבוא | 10 |
+| [📝 מבדק](https://ciznerguy.github.io/yesodot/Ch10/quiz.html) | [📘 חוברת](https://ciznerguy.github.io/yesodot/Ch10/Summary_Ch10.html) | [💻 קוד](Ch10/Chapter10.cs) | [📁 Ch10](Ch10) | מ-122 עד 129 | מחלקות, מבוא ([🎬 מצגת](https://ciznerguy.github.io/yesodot/Ch10/Presentation.html)) | 10 |
 
 - **חוברת מלווה:** הסבר, דוגמת הרצה ונקודות חשובות לכל דוגמה בקוד. אפשר גם להדפיס אותה מהדפדפן.
 - **מבדק:** בסוף מקבלים ציון ורשימה של הנושאים שכדאי לחזור עליהם.

@@ -222,7 +222,7 @@
 </div>
 
 <script>
-var CODE_URL = "https://github.com/ciznerguy/yesodot/blob/main/Ch10/Chapter10.cs";
+var BOOKLET = "Summary_Ch10.html";
 
 var TOPICS = {
   "concept": {
@@ -694,10 +694,10 @@ function grade() {
     r += '<div class="review"><strong>נושאים שכדאי לחזור עליהם:</strong><ul>';
     keys.forEach(function (k) {
       var tp = TOPICS[k];
-      r += '<li>' + esc(tp.name) + ' <span class="ex">(טעויות: ' + wrongByTopic[k] + '. לחזור על דוגמה ' + tp.ex.join(", ") + ' בקוד)</span></li>';
+      r += '<li>' + esc(tp.name) + ' <span class="ex">(טעויות: ' + wrongByTopic[k] + '. לחזור על דוגמה ' + tp.ex.join(", ") + ' בקוד ובחוברת)</span></li>';
     });
     r += '</ul>';
-    r += '<div>הקוד של הפרק: <a href="' + CODE_URL + '" target="_blank" rel="noopener">לפתיחת הקוד</a></div>';
+    r += '<div>החוברת המלווה: <a href="' + BOOKLET + '" target="_blank" rel="noopener">לפתיחת החוברת</a></div>';
     r += '</div>';
   }
   r += '<p style="margin:14px 0 0;color:var(--muted)">למטה מופיעות כל השאלות עם התשובה הנכונה והסבר.</p>';
