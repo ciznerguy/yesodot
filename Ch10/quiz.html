@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מבדק פרק 10</title>
+<style>
+  :root {
+    --ink: #1d2433;
+    --muted: #5b6475;
+    --line: #d9dde5;
+    --paper: #ffffff;
+    --bg: #f4f6f9;
+    --accent: #1f5f99;
+    --accent-soft: #e8f0f8;
+    --ok: #2e7d32;
+    --ok-soft: #e8f5e9;
+    --bad: #c62828;
+    --bad-soft: #fdecea;
+    --warn: #9a5a00;
+    --warn-soft: #fff5e6;
+    --code-bg: #f6f8fa;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #e6e9ef;
+      --muted: #a3abba;
+      --line: #343a46;
+      --paper: #1c2029;
+      --bg: #12151b;
+      --accent: #6aa8e0;
+      --accent-soft: #1d2b3a;
+      --ok: #81c784;
+      --ok-soft: #1c2e1f;
+      --bad: #ef9a9a;
+      --bad-soft: #3a1f1f;
+      --warn: #ffb74d;
+      --warn-soft: #33281a;
+      --code-bg: #232833;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .page { max-width: 780px; margin: 0 auto; padding: 24px 16px 80px; }
+  header {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 18px;
+  }
+  header h1 { margin: 0 0 6px; font-size: 26px; }
+  header p { margin: 4px 0; color: var(--muted); }
+  .name-row { margin-top: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .name-row input {
+    font: inherit;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    min-width: 0;
+    flex: 1 1 200px;
+  }
+  .progress {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--bg);
+    padding: 8px 0 10px;
+  }
+  .bar { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  .progress small { color: var(--muted); }
+  .q {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .q .head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .q .qnum { font-weight: 700; color: var(--accent); }
+  .q .topic { font-size: 13px; color: var(--muted); }
+  .q .text { margin: 6px 0 10px; font-weight: 600; }
+  code, pre {
+    font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  code {
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0 5px;
+    font-size: 15px;
+  }
+  pre.code {
+    text-align: left;
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 0 0 12px;
+    font-size: 15px;
+    overflow-x: auto;
+  }
+  .opts { display: grid; gap: 8px; }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    cursor: pointer;
+    background: var(--paper);
+  }
+  .opt:hover { border-color: var(--accent); }
+  .opt input { margin: 0; flex: none; width: 18px; height: 18px; accent-color: var(--accent); }
+  .opt pre { margin: 0; text-align: left; white-space: pre; font-size: 15px; }
+  .opt.correct { background: var(--ok-soft); border-color: var(--ok); }
+  .opt.wrong { background: var(--bad-soft); border-color: var(--bad); }
+  .explain {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    font-size: 15px;
+  }
+  .done .explain { display: block; }
+  .done .opt { cursor: default; }
+  .verdict { font-weight: 700; margin-left: 6px; }
+  .verdict.ok { color: var(--ok); }
+  .verdict.bad { color: var(--bad); }
+  button {
+    font: inherit;
+    font-weight: 700;
+    padding: 12px 22px;
+    border-radius: 10px;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+  }
+  button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+  .msg { color: var(--warn); font-weight: 600; margin: 8px 0; }
+  #result {
+    display: none;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 18px;
+  }
+  .score { font-size: 54px; font-weight: 800; line-height: 1.1; }
+  .score.high { color: var(--ok); }
+  .score.mid { color: var(--warn); }
+  .score.low { color: var(--bad); }
+  .review {
+    margin-top: 14px;
+    padding: 12px 16px;
+    background: var(--warn-soft);
+    border-right: 4px solid var(--warn);
+    border-radius: 8px;
+  }
+  .review ul { margin: 6px 0; padding-right: 20px; }
+  .review li { margin: 6px 0; }
+  .review .ex { color: var(--muted); font-size: 15px; }
+  .allgood {
+    margin-top: 14px;
+    padding: 12px 16px;
+    background: var(--ok-soft);
+    border-right: 4px solid var(--ok);
+    border-radius: 8px;
+  }
+  a { color: var(--accent); }
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    .q { padding: 14px; }
+    header { padding: 16px; }
+    .score { font-size: 44px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <h1>מבדק: פרק 10</h1>
+  <p>מחלקות, מבוא: שימוש במחלקה נקודה</p>
+  <p>יש במבדק 25 שאלות. יש לבחור תשובה אחת בכל שאלה, ובסוף ללחוץ על "בדיקת המבדק".</p>
+  <p>אפשר להיעזר בטבלת מעקב על דף, אבל בלי להריץ את הקוד.</p>
+  <div class="name-row">
+    <label for="name">שם:</label>
+    <input id="name" type="text" autocomplete="off" placeholder="לא חובה">
+  </div>
+</header>
+
+<div class="progress">
+  <div class="bar"><div id="barFill"></div></div>
+  <small id="progressText"></small>
+</div>
+
+<div id="result"></div>
+<div id="quiz"></div>
+
+<div class="actions" id="actions">
+  <button id="submitBtn" type="button">בדיקת המבדק</button>
+</div>
+<div class="msg" id="msg"></div>
+
+</div>
+
+<script>
+var CODE_URL = "https://github.com/ciznerguy/yesodot/blob/main/Ch10/Chapter10.cs";
+
+var TOPICS = {
+  "concept": {
+    "name": "מחלקה, עצם והפניה",
+    "ex": [
+      122
+    ]
+  },
+  "create": {
+    "name": "בניית נקודה והדפסה",
+    "ex": [
+      122
+    ]
+  },
+  "get": {
+    "name": "קבלת הערכים של נקודה",
+    "ex": [
+      123
+    ]
+  },
+  "set": {
+    "name": "שינוי הערכים של נקודה",
+    "ex": [
+      124
+    ]
+  },
+  "assign": {
+    "name": "השמה של נקודה לנקודה",
+    "ex": [
+      125
+    ]
+  },
+  "copy": {
+    "name": "פעולה בונה מעתיקה",
+    "ex": [
+      126
+    ]
+  },
+  "distance": {
+    "name": "מרחק בין נקודות",
+    "ex": [
+      127,
+      129
+    ]
+  },
+  "middle": {
+    "name": "אמצע הקטע",
+    "ex": [
+      128
+    ]
+  }
+};
+
+// כל שאלה: נושא, טקסט, קוד (לא חובה), אפשרויות, אינדקס התשובה הנכונה, הסבר
+// אפשרות שמתחילה ב-"$" מוצגת כקוד
+var QUESTIONS = [
+  {
+    "t": "concept",
+    "text": "מהי מחלקה?",
+    "opts": [
+      "משתנה ששומר מספר אחד",
+      "מערך של מספרים ממשיים",
+      "תבנית שמגדירה טיפוס חדש, עם תכונות ופעולות",
+      "פעולה שמדפיסה ערכים"
+    ],
+    "a": 2,
+    "exp": "המחלקה קובעת אילו תכונות ופעולות יהיו לכל עצם. ממחלקה אחת אפשר לבנות עצמים רבים."
+  },
+  {
+    "t": "create",
+    "text": "מה יודפס?",
+    "code": "Point p = new Point();\nConsole.WriteLine(p);",
+    "opts": [
+      "(0,0)",
+      "(1,1)",
+      "(x,y)",
+      "לא יודפס כלום"
+    ],
+    "a": 0,
+    "exp": "הפעולה הבונה בלי פרמטרים נותנת לשתי התכונות את הערך 0."
+  },
+  {
+    "t": "create",
+    "text": "מה יודפס?",
+    "code": "Point p = new Point(5, 2);\nConsole.WriteLine(p);",
+    "opts": [
+      "(2,5)",
+      "(5,2)",
+      "7",
+      "(0,0)"
+    ],
+    "a": 1,
+    "exp": "הערך הראשון הוא x והערך השני הוא y."
+  },
+  {
+    "t": "concept",
+    "text": "מה שמור במשתנה p אחרי השורה הזאת?",
+    "code": "Point p = new Point(3, 4);",
+    "opts": [
+      "המספר 3 בלבד",
+      "הסכום של 3 ו-4",
+      "המחרוזת Point",
+      "הפניה לעצם מסוג נקודה"
+    ],
+    "a": 3,
+    "exp": "העצם נמצא במקום אחר בזיכרון, והמשתנה p שומר הפניה אליו."
+  },
+  {
+    "t": "create",
+    "text": "איזו שורה בונה נקודה שבה x הוא 2 ו-y הוא 7?",
+    "opts": [
+      "$Point p = Point(2, 7);",
+      "$Point p = new Point(2, 7);",
+      "$Point p = new Point(7, 2);",
+      "$new p = Point(2, 7);"
+    ],
+    "a": 1,
+    "exp": "כדי לבנות עצם צריך new, ואחריו שם המחלקה והערכים לפי הסדר: קודם x ואחר כך y."
+  },
+  {
+    "t": "get",
+    "text": "מה יודפס?",
+    "code": "Point p = new Point(6, 9);\nConsole.WriteLine(p.GetY());",
+    "opts": [
+      "6",
+      "(6,9)",
+      "9",
+      "15"
+    ],
+    "a": 2,
+    "exp": "GetY מחזירה רק את הערך של y."
+  },
+  {
+    "t": "get",
+    "text": "מה יודפס?",
+    "code": "Point p = new Point(4, 3);\nConsole.WriteLine(p.GetX() + p.GetY());",
+    "opts": [
+      "7",
+      "43",
+      "(4,3)",
+      "12"
+    ],
+    "a": 0,
+    "exp": "שתי הפעולות מחזירות מספרים, ולכן הסימן + מחבר אותם: 4 + 3 = 7."
+  },
+  {
+    "t": "get",
+    "text": "מדוע השורה האחרונה גורמת לשגיאה בתוכנית הראשית?",
+    "code": "Point p = new Point(4, 3);\nConsole.WriteLine(p.x);",
+    "opts": [
+      "לנקודה אין ערך x",
+      "אי אפשר להדפיס מספר ממשי",
+      "חסר new לפני p.x",
+      "התכונה x היא פרטית, ויש להשתמש ב-GetX"
+    ],
+    "a": 3,
+    "exp": "התכונות הוגדרו private, ולכן אפשר לפנות אליהן רק מתוך המחלקה. מבחוץ משתמשים בפעולות."
+  },
+  {
+    "t": "set",
+    "text": "מה יודפס?",
+    "code": "Point p = new Point(1, 2);\np.SetX(8);\nConsole.WriteLine(p);",
+    "opts": [
+      "(1,8)",
+      "(8,2)",
+      "(1,2)",
+      "(9,2)"
+    ],
+    "a": 1,
+    "exp": "SetX מחליפה את הערך של x ב-8. הערך של y לא משתנה."
+  },
+  {
+    "t": "set",
+    "text": "מה יודפס?",
+    "code": "Point p = new Point(3, 5);\np.SetX(p.GetX() + 2);\np.SetY(p.GetY() * 2);\nConsole.WriteLine(p);",
+    "opts": [
+      "(2,2)",
+      "(3,5)",
+      "(5,5)",
+      "(5,10)"
+    ],
+    "a": 3,
+    "exp": "x הופך ל-3 + 2 = 5, ו-y הופך ל-5 * 2 = 10."
+  },
+  {
+    "t": "set",
+    "text": "מה יודפס?",
+    "code": "Point p = new Point(2, 3);\np.SetX(p.GetY());\np.SetY(p.GetX());\nConsole.WriteLine(p);",
+    "opts": [
+      "(3,2)",
+      "(2,2)",
+      "(3,3)",
+      "(2,3)"
+    ],
+    "a": 2,
+    "exp": "אחרי השורה השנייה x הוא כבר 3, ולכן גם y מקבל 3. כדי להחליף בין הערכים צריך משתנה עזר."
+  },
+  {
+    "t": "assign",
+    "text": "מה יודפס?",
+    "code": "Point a = new Point(3, 4);\nPoint b = a;\nb.SetX(10);\nConsole.WriteLine(a);",
+    "opts": [
+      "(10,4)",
+      "(3,4)",
+      "(10,10)",
+      "(13,4)"
+    ],
+    "a": 0,
+    "exp": "ההשמה העתיקה את ההפניה. a ו-b מפנים לאותו עצם, ולכן השינוי נראה דרך שניהם."
+  },
+  {
+    "t": "concept",
+    "text": "כמה עצמים מסוג נקודה נבנו?",
+    "code": "Point a = new Point(1, 2);\nPoint b = new Point(1, 2);\nPoint c = a;",
+    "opts": [
+      "3",
+      "1",
+      "0",
+      "2"
+    ],
+    "a": 3,
+    "exp": "כל new בונה עצם אחד. בשורה השלישית אין new, ולכן c רק מפנה לעצם של a."
+  },
+  {
+    "t": "assign",
+    "text": "מה יודפס?",
+    "code": "Point a = new Point(1, 1);\nPoint b = new Point(2, 2);\na = b;\nb.SetY(9);\nConsole.WriteLine(a);",
+    "opts": [
+      "(1,1)",
+      "(2,9)",
+      "(2,2)",
+      "(1,9)"
+    ],
+    "a": 1,
+    "exp": "אחרי a = b שני המשתנים מפנים לעצם של b, ולכן השינוי ל-9 נראה גם דרך a."
+  },
+  {
+    "t": "assign",
+    "text": "מה יודפס?",
+    "code": "Point a = new Point(1, 2);\nPoint b = a;\nb = new Point(5, 5);\nConsole.WriteLine(a);",
+    "opts": [
+      "(5,5)",
+      "(5,2)",
+      "(1,2)",
+      "(0,0)"
+    ],
+    "a": 2,
+    "exp": "בשורה השלישית b מתחיל להפנות לעצם חדש. העצם של a לא השתנה."
+  },
+  {
+    "t": "copy",
+    "text": "מה יודפס?",
+    "code": "Point a = new Point(3, 4);\nPoint b = new Point(a);\nb.SetX(10);\nConsole.WriteLine(a);",
+    "opts": [
+      "(3,4)",
+      "(10,4)",
+      "(0,0)",
+      "(10,10)"
+    ],
+    "a": 0,
+    "exp": "הפעולה הבונה המעתיקה בנתה עצם חדש. השינוי ב-b לא משפיע על a."
+  },
+  {
+    "t": "copy",
+    "text": "איזו שורה יוצרת העתק נפרד של p1?",
+    "opts": [
+      "$Point p2 = p1;",
+      "$Point p2 = new Point();",
+      "$Point p2 = new Point(p1);",
+      "$p1 = new Point(p2);"
+    ],
+    "a": 2,
+    "exp": "רק כאן נבנה עצם חדש שמקבל את הערכים של p1. ההשמה p2 = p1 מעתיקה רק את ההפניה."
+  },
+  {
+    "t": "copy",
+    "text": "מה יודפס?",
+    "code": "Point a = new Point(2, 6);\nPoint b = new Point(a);\na.SetY(0);\nConsole.WriteLine(b);",
+    "opts": [
+      "(2,0)",
+      "(0,6)",
+      "(0,0)",
+      "(2,6)"
+    ],
+    "a": 3,
+    "exp": "b הוא העתק נפרד שנבנה לפני השינוי, ולכן הוא שומר על הערכים המקוריים."
+  },
+  {
+    "t": "copy",
+    "text": "מה יודפס?",
+    "code": "Point a = new Point(1, 1);\nPoint b = a;\nPoint c = new Point(a);\na.SetX(7);\nConsole.WriteLine(b.GetX() + c.GetX());",
+    "opts": [
+      "8",
+      "14",
+      "2",
+      "7"
+    ],
+    "a": 0,
+    "exp": "b מפנה לעצם של a, ולכן x שלו 7. c הוא העתק נפרד, ולכן x שלו נשאר 1. יחד: 8."
+  },
+  {
+    "t": "distance",
+    "text": "מה יודפס?",
+    "code": "Point p1 = new Point();\nPoint p2 = new Point(3, 4);\nConsole.WriteLine(p1.Distance(p2));",
+    "opts": [
+      "7",
+      "5",
+      "25",
+      "(3,4)"
+    ],
+    "a": 1,
+    "exp": "לפי משפט פיתגורס: השורש של 9 + 16 הוא 5."
+  },
+  {
+    "t": "distance",
+    "text": "מה יודפס?",
+    "code": "Point p1 = new Point(2, 1);\nPoint p2 = new Point(2, 9);\nConsole.WriteLine(p1.Distance(p2));",
+    "opts": [
+      "64",
+      "10",
+      "0",
+      "8"
+    ],
+    "a": 3,
+    "exp": "ערכי x שווים, ולכן המרחק הוא ההפרש בין ערכי y: 9 - 1 = 8."
+  },
+  {
+    "t": "distance",
+    "text": "ידוע ש-p1.Distance(p2) מחזירה 5. מה תחזיר p2.Distance(p1)?",
+    "opts": [
+      "5",
+      "$-5",
+      "0",
+      "אי אפשר לדעת"
+    ],
+    "a": 0,
+    "exp": "המרחק זהה בשני הכיוונים. ההפרשים מועלים בריבוע, ולכן הסימן שלהם לא משפיע."
+  },
+  {
+    "t": "middle",
+    "text": "מה יודפס?",
+    "code": "Point p1 = new Point();\nPoint p2 = new Point(4, 6);\nConsole.WriteLine(p1.Middle(p2));",
+    "opts": [
+      "(4,6)",
+      "5",
+      "(2,3)",
+      "(2,6)"
+    ],
+    "a": 2,
+    "exp": "הממוצע של 0 ו-4 הוא 2, והממוצע של 0 ו-6 הוא 3."
+  },
+  {
+    "t": "middle",
+    "text": "מה יודפס?",
+    "code": "Point a = new Point(2, 2);\nPoint b = new Point(6, 4);\nPoint m = a.Middle(b);\nm.SetX(0);\nConsole.WriteLine(a);",
+    "opts": [
+      "(0,3)",
+      "(2,2)",
+      "(0,2)",
+      "(4,3)"
+    ],
+    "a": 1,
+    "exp": "Middle מחזירה נקודה חדשה. השינוי ב-m לא משפיע על a."
+  },
+  {
+    "t": "distance",
+    "text": "מה יודפס?",
+    "code": "Point origin = new Point();\nPoint a = new Point(1, 1);\nPoint b = new Point(0, 3);\nif (a.Distance(origin) < b.Distance(origin))\n{\n    Console.WriteLine(a);\n}\nelse\n{\n    Console.WriteLine(b);\n}",
+    "opts": [
+      "(0,3)",
+      "(0,0)",
+      "(1,1)",
+      "3"
+    ],
+    "a": 2,
+    "exp": "המרחק של a מהראשית הוא השורש של 2, בערך 1.41. המרחק של b הוא 3. לכן התנאי מתקיים ומודפסת a."
+  }
+];
+
+function esc(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function optHtml(o) {
+  if (o.charAt(0) === "$") return "<pre>" + esc(o.slice(1)) + "</pre>";
+  return "<span>" + esc(o) + "</span>";
+}
+
+function render() {
+  var html = "";
+  QUESTIONS.forEach(function (q, i) {
+    html += '<div class="q" id="q' + i + '">';
+    html += '<div class="head"><span class="qnum">שאלה ' + (i + 1) + '</span>';
+    html += '<span class="topic">' + esc(TOPICS[q.t].name) + '</span></div>';
+    html += '<div class="text">' + esc(q.text) + '</div>';
+    if (q.code) html += '<pre class="code">' + esc(q.code) + '</pre>';
+    html += '<div class="opts">';
+    q.opts.forEach(function (o, j) {
+      html += '<label class="opt" id="q' + i + 'o' + j + '"><input type="radio" name="q' + i + '" value="' + j + '">' + optHtml(o) + '</label>';
+    });
+    html += '</div>';
+    html += '<div class="explain" id="e' + i + '"></div>';
+    html += '</div>';
+  });
+  document.getElementById("quiz").innerHTML = html;
+  document.querySelectorAll('#quiz input[type=radio]').forEach(function (r) {
+    r.addEventListener("change", updateProgress);
+  });
+  updateProgress();
+}
+
+function answers() {
+  return QUESTIONS.map(function (q, i) {
+    var c = document.querySelector('input[name="q' + i + '"]:checked');
+    return c ? parseInt(c.value, 10) : -1;
+  });
+}
+
+function updateProgress() {
+  var n = answers().filter(function (a) { return a >= 0; }).length;
+  document.getElementById("barFill").style.width = (n / QUESTIONS.length * 100) + "%";
+  document.getElementById("progressText").textContent = "נענו " + n + " מתוך " + QUESTIONS.length + " שאלות";
+}
+
+var submittedOnce = false;
+
+function grade() {
+  var ans = answers();
+  var missing = ans.filter(function (a) { return a < 0; }).length;
+  var msg = document.getElementById("msg");
+  if (missing > 0 && !submittedOnce) {
+    msg.textContent = (missing === 1 ? "נשארה שאלה אחת בלי תשובה." : "נשארו " + missing + " שאלות בלי תשובה.") + " אפשר לחזור ולענות, או ללחוץ שוב כדי לבדוק בכל זאת.";
+    submittedOnce = true;
+    var first = ans.indexOf(-1);
+    document.getElementById("q" + first).scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  msg.textContent = "";
+
+  var correct = 0;
+  var wrongByTopic = {};
+  QUESTIONS.forEach(function (q, i) {
+    var box = document.getElementById("q" + i);
+    box.classList.add("done");
+    box.querySelectorAll("input").forEach(function (r) { r.disabled = true; });
+    var ok = ans[i] === q.a;
+    if (ok) correct++;
+    else wrongByTopic[q.t] = (wrongByTopic[q.t] || 0) + 1;
+    document.getElementById("q" + i + "o" + q.a).classList.add("correct");
+    if (ans[i] >= 0 && !ok) document.getElementById("q" + i + "o" + ans[i]).classList.add("wrong");
+    var verdict = ok ? '<span class="verdict ok">נכון.</span>'
+                     : (ans[i] < 0 ? '<span class="verdict bad">לא נענתה.</span>' : '<span class="verdict bad">לא נכון.</span>');
+    document.getElementById("e" + i).innerHTML = verdict + " " + esc(q.exp);
+  });
+
+  var total = QUESTIONS.length;
+  var score = Math.round(correct / total * 100);
+  var level = score >= 85 ? "high" : (score >= 60 ? "mid" : "low");
+  var name = document.getElementById("name").value.trim();
+
+  var r = '<div>' + (name ? esc(name) + ", " : "") + 'הציון:</div>';
+  r += '<div class="score ' + level + '">' + score + '</div>';
+  r += '<div>תשובות נכונות: ' + correct + ' מתוך ' + total + '.</div>';
+
+  var keys = Object.keys(TOPICS).filter(function (k) { return wrongByTopic[k]; });
+  if (keys.length === 0) {
+    r += '<div class="allgood"><strong>כל הכבוד!</strong> כל התשובות נכונות. אפשר להמשיך לפרק הבא.</div>';
+  } else {
+    r += '<div class="review"><strong>נושאים שכדאי לחזור עליהם:</strong><ul>';
+    keys.forEach(function (k) {
+      var tp = TOPICS[k];
+      r += '<li>' + esc(tp.name) + ' <span class="ex">(טעויות: ' + wrongByTopic[k] + '. לחזור על דוגמה ' + tp.ex.join(", ") + ' בקוד)</span></li>';
+    });
+    r += '</ul>';
+    r += '<div>הקוד של הפרק: <a href="' + CODE_URL + '" target="_blank" rel="noopener">לפתיחת הקוד</a></div>';
+    r += '</div>';
+  }
+  r += '<p style="margin:14px 0 0;color:var(--muted)">למטה מופיעות כל השאלות עם התשובה הנכונה והסבר.</p>';
+
+  var res = document.getElementById("result");
+  res.innerHTML = r;
+  res.style.display = "block";
+
+  document.getElementById("actions").innerHTML = '<button id="againBtn" type="button" class="secondary">התחלה מחדש</button>';
+  document.getElementById("againBtn").addEventListener("click", restart);
+  res.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function restart() {
+  submittedOnce = false;
+  var res = document.getElementById("result");
+  res.style.display = "none";
+  res.innerHTML = "";
+  document.getElementById("actions").innerHTML = '<button id="submitBtn" type="button">בדיקת המבדק</button>';
+  document.getElementById("submitBtn").addEventListener("click", grade);
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.getElementById("submitBtn").addEventListener("click", grade);
+render();
+</script>
+</body>
+</html>
