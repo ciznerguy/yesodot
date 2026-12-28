@@ -52,6 +52,7 @@
     <Compile Include="Ch8\Chapter8.cs" />
     <Compile Include="Ch9\Chapter9.cs" />
     <Compile Include="Ch11\Chapter11.cs" />
+    <Compile Include="Ch11\Chapter11_B.cs" />
     <Compile Include="Ch11\Point.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -72,6 +73,7 @@
     <None Include="Ch9\Summary_Ch9.html" />
     <None Include="Ch9\quiz.html" />
     <None Include="Ch11\Summary_Ch11.html" />
+    <None Include="Ch11\Summary_Ch11_B.html" />
     <None Include="Ch11\quiz.html" />
     <None Include="Ch11\quiz_A.html" />
     <None Include="Ch11\quiz_B.html" />

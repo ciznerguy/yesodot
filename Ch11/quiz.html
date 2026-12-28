@@ -240,38 +240,39 @@ var TOPICS = {
   "get": {
     "name": "קבלת הערכים של נקודה",
     "ex": [
-      123
+      128
     ]
   },
   "set": {
     "name": "שינוי הערכים של נקודה",
     "ex": [
-      124
+      129
     ]
   },
   "assign": {
     "name": "השמה של נקודה לנקודה",
     "ex": [
-      125
+      123
     ]
   },
   "copy": {
     "name": "פעולה בונה מעתיקה",
     "ex": [
-      126
+      124,
+      131
     ]
   },
   "distance": {
     "name": "מרחק בין נקודות",
     "ex": [
-      127,
-      129
+      125,
+      132
     ]
   },
   "middle": {
     "name": "אמצע הקטע",
     "ex": [
-      128
+      126
     ]
   }
 };
@@ -697,7 +698,7 @@ function grade() {
       r += '<li>' + esc(tp.name) + ' <span class="ex">(טעויות: ' + wrongByTopic[k] + '. לחזור על דוגמה ' + tp.ex.join(", ") + ' בקוד ובחוברת)</span></li>';
     });
     r += '</ul>';
-    r += '<div>החוברת המלווה: <a href="' + BOOKLET + '" target="_blank" rel="noopener">לפתיחת החוברת</a></div>';
+    r += '<div>החוברת המלווה: <a href="' + BOOKLET + '" target="_blank" rel="noopener">11א</a>, <a href="Summary_Ch11_B.html" target="_blank" rel="noopener">11ב</a></div>';
     r += '</div>';
   }
   r += '<p style="margin:14px 0 0;color:var(--muted)">למטה מופיעות כל השאלות עם התשובה הנכונה והסבר.</p>';

@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סיכום דוגמאות: פרק 11ב, פעולות בונות, גט וסט</title>
+<style>
+  :root {
+    --ink: #1d2433;
+    --muted: #5b6475;
+    --line: #d9dde5;
+    --paper: #ffffff;
+    --bg: #f4f6f9;
+    --accent: #1f5f99;
+    --accent-soft: #e8f0f8;
+    --warn: #9a5a00;
+    --warn-soft: #fff5e6;
+    --code-bg: #f6f8fa;
+    --out-bg: #1e1e1e;
+    --out-ink: #e6e6e6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", Arial, "David", sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .page { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+  header.cover {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 28px 28px 20px;
+    margin-bottom: 24px;
+  }
+  header.cover h1 { margin: 0 0 6px; font-size: 28px; }
+  header.cover p { margin: 4px 0; color: var(--muted); }
+  h2.chapter {
+    margin: 40px 0 14px;
+    padding: 10px 16px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 8px;
+    font-size: 22px;
+  }
+  .intro {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 22px;
+    margin-bottom: 16px;
+  }
+  section.ex {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 22px 14px;
+    margin-bottom: 16px;
+    break-inside: avoid;
+  }
+  section.ex h3 { margin: 0 0 8px; font-size: 19px; }
+  section.ex h3 .num {
+    display: inline-block;
+    min-width: 30px;
+    padding: 0 8px;
+    margin-left: 8px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    text-align: center;
+  }
+  .label { font-weight: 700; color: var(--muted); font-size: 14px; margin: 12px 0 4px; }
+  code, pre {
+    font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  code {
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0 5px;
+    font-size: 14px;
+  }
+  pre {
+    text-align: left;
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  pre.code { background: var(--code-bg); border: 1px solid var(--line); color: var(--ink); }
+  pre.out { background: var(--out-bg); color: var(--out-ink); }
+  pre.out b { color: #9cdcfe; font-weight: 400; }
+  .note {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: var(--warn-soft);
+    border-right: 4px solid var(--warn);
+    border-radius: 6px;
+  }
+  .note strong { color: var(--warn); }
+  ul, ol { margin: 6px 0; padding-right: 22px; }
+  li { margin: 3px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 8px 0 16px;
+    font-size: 15px;
+  }
+  th, td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+  th { background: var(--accent-soft); color: var(--accent); }
+  tr:last-child td { border-bottom: none; }
+  .howto { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 16px 22px; }
+  @media print {
+    body { background: #fff; font-size: 13px; }
+    .page { padding: 0; max-width: none; }
+    h2.chapter { break-before: page; }
+    h2.chapter.first { break-before: auto; }
+    section.ex, header.cover, .howto, .intro, table { border-color: #bbb; }
+    pre.out { background: #f2f2f2; color: #000; border: 1px solid #bbb; }
+    pre.out b { color: #000; font-weight: 700; }
+  }
+  @media (max-width: 600px) {
+    header.cover, section.ex, .intro { padding: 16px; }
+    th, td { padding: 6px 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="cover">
+  <h1>סיכום דוגמאות: פרק 11ב, פעולות בונות, גט וסט</h1>
+  <p>יסודות מדעי המחשב, שפת #C</p>
+  <p>מסמך מלווה לקוד הדוגמאות בקובץ <code>Ch11/Chapter11_B.cs</code></p>
+  <p>🎬 <a href="Presentation_B.html" target="_blank" rel="noopener">מצגת 11ב</a> · 📝 <a href="quiz_B.html">מבדק 11ב</a> · 📘 <a href="Summary_Ch11.html">חוברת 11א</a></p>
+</header>
+
+<div class="howto">
+  <strong>איך מריצים דוגמה?</strong>
+  <ol>
+    <li>פותחים ב-Visual Studio את הקובץ <code>Yesodot.slnx</code>.</li>
+    <li>בקובץ הראשי <code>Program.cs</code> מוחקים את שני הלוכסנים בתחילת השורה <code>// Chapter11_B.Run();</code></li>
+    <li>פותחים את הקובץ <code>Ch11/Chapter11_B.cs</code>. בפעולה <code>Run</code> שבראשו מוצאים את השורה של הדוגמה, למשל <code>// example127();</code>, ומוחקים את שני הלוכסנים.</li>
+    <li>מריצים (F5 או Ctrl+F5).</li>
+    <li>לפני שעוברים לדוגמה הבאה, מחזירים את הלוכסנים לשורה הקודמת.</li>
+  </ol>
+</div>
+
+<h2 class="chapter first">פרק 11ב: פעולות בונות, גט וסט</h2>
+
+<div class="intro">
+  <p style="margin-top:0">בפרק 11א בנינו נקודות עם שני ערכים. בפרק הזה נכיר עוד דרכים לבנות נקודה, ונלמד לקבל ולשנות את הערכים שלה.</p>
+  <ul>
+    <li><strong>פעולה בונה ריקה:</strong> אין לה פרמטרים. היא קובעת בעצמה את ערכי ההתחלה, כאן 0 ו-0.</li>
+    <li><strong>פעולה בונה מעתיקה:</strong> מקבלת נקודה קיימת, ובונה עצם נפרד עם אותם ערכים.</li>
+    <li><strong>תכונה פרטית (<code>private</code>):</strong> רק הקוד שבתוך המחלקה יכול לגשת אליה.</li>
+    <li><strong>גט (<code>Get</code>):</strong> פעולה שמחזירה את הערך של תכונה. העצם לא משתנה.</li>
+    <li><strong>סט (<code>Set</code>):</strong> פעולה שמשנה את הערך של תכונה. היא לא מחזירה ערך.</li>
+  </ul>
+  <p>הערכים ששולחים בסוגריים קובעים איזו פעולה בונה תרוץ:</p>
+<pre class="code">Point a = new Point();
+Point b = new Point(3, 4);
+Point c = new Point(b);</pre>
+</div>
+
+<h3>הפעולות של המחלקה <code>Point</code> שבפרק הזה</h3>
+<table>
+  <tr><th>פעולה</th><th>מה היא עושה</th><th>מה היא מחזירה</th></tr>
+  <tr><td><code>new Point()</code></td><td>בונה את הנקודה (0,0)</td><td>נקודה חדשה</td></tr>
+  <tr><td><code>new Point(3, 4)</code></td><td>בונה נקודה עם הערכים שנשלחו</td><td>נקודה חדשה</td></tr>
+  <tr><td><code>new Point(p)</code></td><td>בונה העתק נפרד של <code>p</code></td><td>נקודה חדשה</td></tr>
+  <tr><td><code>GetX()</code>, <code>GetY()</code></td><td>נותנות את הערך של התכונה</td><td><code>double</code></td></tr>
+  <tr><td><code>SetX(8)</code>, <code>SetY(8)</code></td><td>מחליפות את הערך של התכונה</td><td>לא מחזירות ערך</td></tr>
+  <tr><td><code>Distance(p)</code></td><td>מחשבת את המרחק עד <code>p</code></td><td><code>double</code></td></tr>
+</table>
+<p>הקוד המלא של המחלקה נמצא בקובץ <code>Ch11/Point.cs</code>.</p>
+
+<table>
+  <tr><th style="width:70px">דוגמה</th><th>נושא</th></tr>
+  <tr><td>127</td><td>פעולה בונה ריקה</td></tr>
+  <tr><td>128</td><td>קבלת הערכים של נקודה</td></tr>
+  <tr><td>129</td><td>שינוי הערכים של נקודה</td></tr>
+  <tr><td>130</td><td>בנייה ריקה, ואחר כך מילוי הערכים</td></tr>
+  <tr><td>131</td><td>שתי דרכים להעתיק נקודה</td></tr>
+  <tr><td>132</td><td>איזו נקודה קרובה יותר לראשית</td></tr>
+</table>
+
+<section class="ex">
+  <h3><span class="num">127</span>פעולה בונה ריקה</h3>
+  <p><code>new Point()</code> מפעילה את הפעולה הבונה הריקה, שקובעת 0 ב-x וב-y. <code>new Point(6, 2)</code> מפעילה את הפעולה הבונה שמקבלת שני ערכים.</p>
+<pre class="code">Point p1 = new Point();
+Point p2 = new Point(6, 2);
+
+Console.WriteLine("p1: " + p1);
+Console.WriteLine("p2: " + p2);</pre>
+  <div class="label">פלט</div>
+<pre class="out">p1: (0,0)
+p2: (6,2)</pre>
+  <div class="note"><strong>שימו לב:</strong> גם כשהסוגריים ריקים חייבים לכתוב אותם, ובלי <code>new</code> לא נבנה עצם.</div>
+</section>
+
+<section class="ex">
+  <h3><span class="num">128</span>קבלת הערכים של נקודה</h3>
+  <p>התכונות x ו-y מוגדרות <code>private</code>, ולכן אפשר לפנות אליהן רק מתוך המחלקה. מבחוץ מקבלים את הערכים בעזרת <code>GetX()</code> ו-<code>GetY()</code>.</p>
+<pre class="code">Point p = new Point(6, 2);
+
+double x = p.GetX();
+double y = p.GetY();
+
+Console.WriteLine("x = " + x);
+Console.WriteLine("y = " + y);
+Console.WriteLine("Sum: " + (x + y));</pre>
+  <div class="label">פלט</div>
+<pre class="out">x = 6
+y = 2
+Sum: 8</pre>
+  <div class="note"><strong>שימו לב:</strong> הפעולות מחזירות ערך. צריך לשמור אותו במשתנה, להדפיס אותו או להשתמש בו בחישוב. <code>p.x</code> בתוכנית הראשית גורם לשגיאה.</div>
+</section>
+
+<section class="ex">
+  <h3><span class="num">129</span>שינוי הערכים של נקודה</h3>
+  <p><code>SetX</code> ו-<code>SetY</code> מחליפות ערך בעצם קיים. כדי להוסיף לערך הנוכחי, קודם מקבלים אותו עם <code>Get</code>, מוסיפים, ואז שומרים עם <code>Set</code>.</p>
+<pre class="code">Point p = new Point(1, 2);
+Console.WriteLine("Before: " + p);
+
+p.SetX(8);
+Console.WriteLine("After SetX: " + p);
+
+p.SetY(p.GetY() + 5);
+Console.WriteLine("After SetY: " + p);</pre>
+  <div class="label">פלט</div>
+<pre class="out">Before: (1,2)
+After SetX: (8,2)
+After SetY: (8,7)</pre>
+  <div class="note"><strong>שימו לב:</strong> <code>SetX(8)</code> לא מוסיפה 8. היא מחליפה את הערך הקודם ב-8.</div>
+</section>
+
+<section class="ex">
+  <h3><span class="num">130</span>בנייה ריקה, ואחר כך מילוי הערכים</h3>
+  <p>הנקודה נבנית ב-(0,0), ואחר כך <code>SetX</code> ו-<code>SetY</code> קובעות לה ערכים.</p>
+<pre class="code">Point p = new Point();
+Console.WriteLine("Start: " + p);
+
+p.SetX(6);
+p.SetY(2);
+Console.WriteLine("After Set: " + p);</pre>
+  <div class="label">פלט</div>
+<pre class="out">Start: (0,0)
+After Set: (6,2)</pre>
+  <div class="note"><strong>שימו לב:</strong> קיבלנו נקודה עם אותם ערכים כמו <code>new Point(6, 2)</code>. אלה שתי דרכים להגיע לאותה תוצאה.</div>
+</section>
+
+<section class="ex">
+  <h3><span class="num">131</span>שתי דרכים להעתיק נקודה</h3>
+  <p>את <code>p2</code> בונים מהערכים ש-<code>GetX</code> ו-<code>GetY</code> מחזירות. את <code>p3</code> בונים בעזרת הפעולה הבונה המעתיקה, בדרך קצרה יותר. בשתי הדרכים נבנה עצם נפרד.</p>
+<pre class="code">Point p1 = new Point(3, 4);
+Point p2 = new Point(p1.GetX(), p1.GetY());
+Point p3 = new Point(p1);
+
+p3.SetX(p3.GetX() + 7);
+
+Console.WriteLine("p1: " + p1);
+Console.WriteLine("p2: " + p2);
+Console.WriteLine("p3: " + p3);</pre>
+  <div class="label">פלט</div>
+<pre class="out">p1: (3,4)
+p2: (3,4)
+p3: (10,4)</pre>
+  <div class="note"><strong>שימו לב:</strong> השינוי של <code>p3</code> לא השפיע על <code>p1</code> ועל <code>p2</code>. יש כאן שלושה עצמים, כי יש שלוש פעמים <code>new</code>.</div>
+</section>
+
+<section class="ex">
+  <h3><span class="num">132</span>איזו נקודה קרובה יותר לראשית</h3>
+  <p>קולטים שני מספרים לכל נקודה ובונים ממנה עצם. אחר כך משווים את המרחק של כל נקודה מראשית הצירים, שנבנית עם <code>new Point()</code>.</p>
+<pre class="code">Console.WriteLine("Please insert x and y of the first point:");
+double x1 = double.Parse(Console.ReadLine());
+double y1 = double.Parse(Console.ReadLine());
+Point p1 = new Point(x1, y1);
+
+Console.WriteLine("Please insert x and y of the second point:");
+double x2 = double.Parse(Console.ReadLine());
+double y2 = double.Parse(Console.ReadLine());
+Point p2 = new Point(x2, y2);
+
+Point origin = new Point();
+double d1 = p1.Distance(origin);
+double d2 = p2.Distance(origin);
+
+if (d1 &lt; d2)
+{
+    Console.WriteLine(p1 + " is closer to the origin");
+}
+else if (d2 &lt; d1)
+{
+    Console.WriteLine(p2 + " is closer to the origin");
+}
+else
+{
+    Console.WriteLine("The distances are equal");
+}</pre>
+  <div class="label">דוגמת הרצה</div>
+<pre class="out">Please insert x and y of the first point:
+<b>3</b>
+<b>4</b>
+Please insert x and y of the second point:
+<b>-1</b>
+<b>2</b>
+(-1,2) is closer to the origin</pre>
+  <div class="note"><strong>שימו לב:</strong> קולטים מספרים, לא נקודה. את הנקודה בונים אחרי שיש שני ערכים. צריך לטפל גם במקרה שבו המרחקים שווים.</div>
+</section>
+
+<h2 class="chapter">דף חזרה מהיר</h2>
+<table>
+  <tr><th>מה רוצים</th><th>איך כותבים</th><th>שימו לב</th></tr>
+  <tr><td>לבנות את (0,0)</td><td><code>Point p = new Point();</code></td><td>סוגריים ריקים, בלי ערכים</td></tr>
+  <tr><td>לבנות נקודה</td><td><code>Point p = new Point(3, 4);</code></td><td>קודם x ואחר כך y</td></tr>
+  <tr><td>לקבל ערך</td><td><code>double x = p.GetX();</code></td><td><code>p.x</code> לא עובד מחוץ למחלקה</td></tr>
+  <tr><td>לשנות ערך</td><td><code>p.SetX(8);</code></td><td>מחליף את הערך, לא מוסיף</td></tr>
+  <tr><td>להוסיף לערך</td><td><code>p.SetX(p.GetX() + 2);</code></td><td>קודם מקבלים, אחר כך שומרים</td></tr>
+  <tr><td>העתק נפרד</td><td><code>Point p2 = new Point(p1);</code></td><td>שני עצמים נפרדים</td></tr>
+</table>
+
+</div>
+</body>
+</html>
