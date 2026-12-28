@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דף עבודה 5: מחלקות ועצמים</title>
+<style>
+  :root {
+    --ink: #1d2433;
+    --muted: #5b6475;
+    --line: #d9dde5;
+    --paper: #ffffff;
+    --bg: #f4f6f9;
+    --accent: #1f5f99;
+    --accent-soft: #e8f0f8;
+    --warn: #9a5a00;
+    --warn-soft: #fff5e6;
+    --code-bg: #f6f8fa;
+    --out-bg: #1e1e1e;
+    --out-ink: #e6e6e6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", Arial, "David", sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .page { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+  header.cover {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 28px 28px 20px;
+    margin-bottom: 24px;
+  }
+  header.cover h1 { margin: 0 0 6px; font-size: 28px; }
+  header.cover p { margin: 4px 0; color: var(--muted); }
+  h2.chapter {
+    margin: 40px 0 14px;
+    padding: 10px 16px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 8px;
+    font-size: 22px;
+  }
+  .intro {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 22px;
+    margin-bottom: 16px;
+  }
+  section.ex {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 22px 14px;
+    margin-bottom: 16px;
+    break-inside: avoid;
+  }
+  section.ex h3 { margin: 0 0 8px; font-size: 19px; }
+  section.ex h3 .num {
+    display: inline-block;
+    min-width: 30px;
+    padding: 0 8px;
+    margin-left: 8px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    text-align: center;
+  }
+  .label { font-weight: 700; color: var(--muted); font-size: 14px; margin: 12px 0 4px; }
+  code, pre {
+    font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  code {
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0 5px;
+    font-size: 14px;
+  }
+  pre {
+    text-align: left;
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  pre.code { background: var(--code-bg); border: 1px solid var(--line); color: var(--ink); }
+  pre.out { background: var(--out-bg); color: var(--out-ink); }
+  pre.out b { color: #9cdcfe; font-weight: 400; }
+  .note {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: var(--warn-soft);
+    border-right: 4px solid var(--warn);
+    border-radius: 6px;
+  }
+  .note strong { color: var(--warn); }
+  ul, ol { margin: 6px 0; padding-right: 22px; }
+  li { margin: 3px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 8px 0 16px;
+    font-size: 15px;
+  }
+  th, td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+  th { background: var(--accent-soft); color: var(--accent); }
+  tr:last-child td { border-bottom: none; }
+  .howto { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 16px 22px; }
+  @media print {
+    body { background: #fff; font-size: 13px; }
+    .page { padding: 0; max-width: none; }
+    h2.chapter { break-before: page; }
+    h2.chapter.first { break-before: auto; }
+    section.ex, header.cover, .howto, .intro, table { border-color: #bbb; }
+    pre.out { background: #f2f2f2; color: #000; border: 1px solid #bbb; }
+    pre.out b { color: #000; font-weight: 700; }
+  }
+  @media (max-width: 600px) {
+    header.cover, section.ex, .intro { padding: 16px; }
+    th, td { padding: 6px 8px; }
+  }
+</style>
+<style>
+  pre.prompt {
+    direction: rtl;
+    text-align: right;
+    white-space: pre-wrap;
+    unicode-bidi: isolate;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    background: var(--accent-soft);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 18px;
+  }
+  .actions { margin: 12px 0 4px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .actions button {
+    font: inherit; font-weight: 700; padding: 10px 20px; border: none; border-radius: 8px;
+    background: var(--accent); color: #fff; cursor: pointer;
+  }
+  #copyMsg { color: var(--accent); font-weight: 600; }
+  a { color: var(--accent); }
+  @media print { .actions { display: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="cover">
+  <h1>דף עבודה 5: מחלקות ועצמים</h1>
+  <p>יסודות מדעי המחשב, שפת #C</p>
+  <p>חומר: פרק 10 (מחלקות, מבוא), שימוש במחלקה <code>Point</code></p>
+</header>
+
+<div class="intro">
+  <p style="margin:0 0 6px"><strong>הוראות:</strong></p>
+  <ul>
+    <li>כל השאלות נכתבות בתוכנית אחת ב-OnlineGDB, עם <code>Main</code> אחד שמריץ את כל השאלות לפי הסדר.</li>
+    <li>מעתיקים את המחלקה <code>Point</code> שלמטה לתוכנית, מעל המחלקה שבה נמצאת <code>Main</code>. לא משנים אותה ולא מוסיפים לה פעולות.</li>
+    <li>משתמשים רק בפעולות שמופיעות בטבלה. אין צורך במערכים.</li>
+    <li>בשאלות 4 עד 6 כותבים פעולות <code>static void</code> ליד <code>Main</code>, לא בתוך המחלקה <code>Point</code>.</li>
+    <li>בסיום שומרים (<strong>Save</strong>), לוחצים <strong>Share</strong> ושולחים למורה קישור אחד לכל דף העבודה.</li>
+  </ul>
+</div>
+
+<h2 class="chapter first">המחלקה Point</h2>
+<table>
+  <tr><th>מה כותבים</th><th>מה זה עושה</th><th>מה מתקבל</th></tr>
+  <tr><td><code>new Point(3, 4)</code></td><td>בונה נקודה עם הערכים שנשלחו</td><td><code>Point</code></td></tr>
+  <tr><td><code>Console.WriteLine(p1);</code></td><td>מדפיס את הנקודה</td><td>הדפסה, למשל (3,4)</td></tr>
+  <tr><td><code>p1.Distance(p2)</code></td><td>מחשב את המרחק בין שתי הנקודות</td><td><code>double</code></td></tr>
+  <tr><td><code>p1.Middle(p2)</code></td><td>מוצא את אמצע הקטע בין שתי הנקודות</td><td><code>Point</code></td></tr>
+</table>
+
+<div class="label">הקוד להעתקה</div>
+<pre class="code" id="pointCode">public class Point
+{
+    // Attributes
+    private double x;
+    private double y;
+
+    // Constructors
+    public Point(double x, double y)
+    {
+        this.x = x;
+        this.y = y;
+    }
+
+    // Copy Constructor
+    public Point(Point p)
+    {
+        this.x = p.x;
+        this.y = p.y;
+    }
+
+    // Print Function
+    public override string ToString()
+    {
+        return "(" + this.x + "," + this.y + ")";
+    }
+
+    // Returns the middle Point between 2 points
+    public Point Middle(Point p)
+    {
+        double middleX = (this.x + p.x) / 2;
+        double middleY = (this.y + p.y) / 2;
+        return new Point(middleX, middleY);
+    }
+
+    // Returns the distance between 2 points
+    public double Distance(Point p)
+    {
+        return Math.Sqrt(Math.Pow((this.x - p.x), 2) +
+                         Math.Pow((this.y - p.y), 2));
+    }
+}</pre>
+<div class="actions"><button type="button" id="copyBtn">העתקת המחלקה</button><span id="copyMsg" role="status"></span></div>
+
+<h2 class="chapter">חלק א': בונים נקודות ומשתמשים בהן</h2>
+
+<section class="ex">
+  <h3><span class="num">1</span>הנקודות הראשונות שלי</h3>
+  <p>ב-<code>Main</code> בנו שלוש נקודות והדפיסו כל אחת בשורה נפרדת:</p>
+  <ul>
+    <li><code>p1</code> עם הערכים 2 ו-5</li>
+    <li><code>p2</code> עם הערכים <span dir="ltr">-3</span> ו-4</li>
+    <li><code>p3</code> עם הערכים 0 ו-0 (ראשית הצירים)</li>
+  </ul>
+  <div class="label">דוגמת פלט</div>
+<pre class="out">p1: (2,5)
+p2: (-3,4)
+p3: (0,0)</pre>
+  <div class="note"><strong>רמז:</strong> כדי להדפיס נקודה כותבים את שם המשתנה, למשל <code>Console.WriteLine("p1: " + p1);</code></div>
+</section>
+
+<section class="ex">
+  <h3><span class="num">2</span>נקודה מהמשתמש</h3>
+  <p>קלטו מהמשתמש שני מספרים ממשיים, x ו-y, ובנו מהם נקודה. הדפיסו את הנקודה ואת המרחק שלה מראשית הצירים, הנקודה (0,0).</p>
+  <div class="label">דוגמת הרצה</div>
+<pre class="out">Enter x: <b>6</b>
+Enter y: <b>8</b>
+Point: (6,8)
+Distance from origin: 10</pre>
+  <div class="note"><strong>רמז:</strong> קודם קולטים את שני המספרים, ורק אחר כך בונים את הנקודה. גם ראשית הצירים היא עצם שצריך לבנות: <code>new Point(0, 0)</code>.</div>
+</section>
+
+<section class="ex">
+  <h3><span class="num">3</span>אמצע הדרך</h3>
+  <p>דנה גרה בנקודה (1,2) ויוסי גר בנקודה (7,10). הם רוצים להיפגש בדיוק באמצע הדרך.</p>
+  <ul>
+    <li>בנו נקודה לכל בית.</li>
+    <li>מצאו את נקודת המפגש בעזרת <code>Middle</code>, שמרו אותה במשתנה והדפיסו אותה.</li>
+    <li>הדפיסו את המרחק מכל בית לנקודת המפגש, ובדקו ששני המרחקים שווים.</li>
+  </ul>
+  <div class="label">דוגמת פלט</div>
+<pre class="out">Meeting point: (4,6)
+Dana walks: 5
+Yossi walks: 5</pre>
+  <div class="note"><strong>רמז:</strong> <code>Middle</code> מחזירה נקודה חדשה, ולכן שומרים את התוצאה במשתנה מסוג <code>Point</code>.</div>
+</section>
+
+<h2 class="chapter">חלק ב': פעולות שמקבלות נקודות</h2>
+
+<section class="ex">
+  <h3><span class="num">4</span>פעולה שמקבלת שתי נקודות</h3>
+  <p>כתבו פעולה בשם <code>PrintDistance</code> שמקבלת שתי נקודות ומדפיסה את שתיהן ואת המרחק ביניהן.</p>
+  <p>ב-<code>Main</code> בנו נקודות והפעילו את הפעולה פעמיים, עם זוג נקודות אחר בכל פעם.</p>
+  <div class="label">דוגמת הרצה 1, לנקודות (1,1) ו-(4,5)</div>
+<pre class="out">From (1,1) to (4,5): 5</pre>
+  <div class="label">דוגמת הרצה 2, לנקודות (0,0) ו-(0,7)</div>
+<pre class="out">From (0,0) to (0,7): 7</pre>
+  <div class="note"><strong>רמז:</strong> כותרת הפעולה היא <code>static void PrintDistance(Point a, Point b)</code>. עצם שולחים לפעולה כמו כל משתנה אחר: <code>PrintDistance(p1, p2);</code></div>
+</section>
+
+<section class="ex">
+  <h3><span class="num">5</span>מי קרוב יותר?</h3>
+  <p>כתבו פעולה בשם <code>PrintCloser</code> שמקבלת שלוש נקודות: מיקום של לקוח ומיקומים של שתי חנויות. הפעולה מדפיסה איזו חנות קרובה יותר ללקוח. אם המרחקים שווים, היא מדפיסה <code>Same distance</code>.</p>
+  <p>הפעילו את הפעולה ב-<code>Main</code> על שלוש הדוגמאות.</p>
+  <div class="label">דוגמת הרצה 1, ללקוח (0,0) ולחנויות (3,4) ו-(6,8)</div>
+<pre class="out">The closer store is at (3,4)</pre>
+  <div class="label">דוגמת הרצה 2, ללקוח (5,5) ולחנויות (0,5) ו-(5,7)</div>
+<pre class="out">The closer store is at (5,7)</pre>
+  <div class="label">דוגמת הרצה 3, ללקוח (0,0) ולחנויות (3,4) ו-(4,3)</div>
+<pre class="out">Same distance</pre>
+  <div class="note"><strong>רמז:</strong> חשבו את שני המרחקים, שמרו אותם בשני משתנים מסוג <code>double</code>, ואז השוו ביניהם. יש כאן שלושה מקרים.</div>
+</section>
+
+<section class="ex">
+  <h3><span class="num">6</span>משולש</h3>
+  <p>כתבו פעולה בשם <code>PrintTriangle</code> שמקבלת שלוש נקודות, שהן הקודקודים של משולש. הפעולה מדפיסה:</p>
+  <ul>
+    <li>את האורך של כל אחת משלוש הצלעות</li>
+    <li>את היקף המשולש</li>
+    <li><code>Isosceles</code> אם לפחות שתי צלעות שוות באורכן, אחרת <code>Not isosceles</code></li>
+  </ul>
+  <div class="label">דוגמת הרצה 1, לנקודות (0,0), (6,0), (3,4)</div>
+<pre class="out">Sides: 6 5 5
+Perimeter: 16
+Isosceles</pre>
+  <div class="label">דוגמת הרצה 2, לנקודות (0,0), (3,0), (0,4)</div>
+<pre class="out">Sides: 3 5 4
+Perimeter: 12
+Not isosceles</pre>
+  <div class="note"><strong>רמז:</strong> כל צלע היא המרחק בין שני קודקודים: מ-a ל-b, מ-b ל-c ומ-c ל-a. הדפיסו אותן בסדר הזה. כדי לבדוק אם יש שתי צלעות שוות צריך שלוש השוואות.</div>
+</section>
+
+</div>
+<script>
+document.getElementById("copyBtn").onclick = function () {
+  var code = document.getElementById("pointCode"), msg = document.getElementById("copyMsg");
+  function select() {
+    var r = document.createRange(); r.selectNodeContents(code);
+    var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    msg.textContent = "הקוד סומן. להעתקה: Ctrl+C";
+  }
+  if (!navigator.clipboard) { select(); return; }
+  navigator.clipboard.writeText(code.textContent).then(function () { msg.textContent = "הקוד הועתק"; }, select);
+};
+</script>
+</body>
+</html>
