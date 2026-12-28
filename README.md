@@ -15,7 +15,8 @@
 | [📝 מבדק](https://ciznerguy.github.io/yesodot/Ch7/quiz.html) | [📘 חוברת](https://ciznerguy.github.io/yesodot/Ch7/Summary_Ch7.html) | [💻 קוד](Ch7/Chapter7.cs) | [📁 Ch7](Ch7) | מ-66 עד 84 | פעולות | 7 |
 | [📝 מבדק](https://ciznerguy.github.io/yesodot/Ch8/quiz.html) | [📘 חוברת](https://ciznerguy.github.io/yesodot/Ch8/Summary_Ch8.html) | [💻 קוד](Ch8/Chapter8.cs) | [📁 Ch8](Ch8) | מ-85 עד 100 | מחרוזות | 8 |
 | [📝 מבדק](https://ciznerguy.github.io/yesodot/Ch9/quiz.html) | [📘 חוברת](https://ciznerguy.github.io/yesodot/Ch9/Summary_Ch9.html) | [💻 קוד](Ch9/Chapter9.cs) | [📁 Ch9](Ch9) | מ-101 עד 121 | מערך חד ממדי | 9 |
-| [📝 מבדק](https://ciznerguy.github.io/yesodot/Ch10/quiz.html) | [📘 חוברת](https://ciznerguy.github.io/yesodot/Ch10/Summary_Ch10.html) | [💻 קוד](Ch10/Chapter10.cs) | [📁 Ch10](Ch10) | מ-122 עד 129 | מחלקות, מבוא ([🎬 מצגת](https://ciznerguy.github.io/yesodot/Ch10/Presentation.html)) | 10 |
+|  |  |  |  | בקרוב | מערך דו ממדי | 10 |
+| [📝 מבדק](https://ciznerguy.github.io/yesodot/Ch11/quiz.html) | [📘 חוברת](https://ciznerguy.github.io/yesodot/Ch11/Summary_Ch11.html) | [💻 קוד](Ch11/Chapter11.cs) | [📁 Ch11](Ch11) | מ-122 עד 129 | מחלקות, מבוא ([🎬 מצגת](https://ciznerguy.github.io/yesodot/Ch11/Presentation.html)) | 11 |
 
 - **חוברת מלווה:** הסבר, דוגמת הרצה ונקודות חשובות לכל דוגמה בקוד. אפשר גם להדפיס אותה מהדפדפן.
 - **מבדק:** בסוף מקבלים ציון ורשימה של הנושאים שכדאי לחזור עליהם.
@@ -43,7 +44,7 @@
 | [דף עבודה 2](https://ciznerguy.github.io/yesodot/Worksheets/Worksheet_2.html) | פרק 7 | <div dir="rtl" align="right">5 שאלות מהקלה לקשה ושאלת בונוס על פעולות בלי ערך מוחזר (void), עם פרמטרים ובלי פרמטרים. כל השאלות בתוכנית אחת ובקישור אחד</div> |
 | [דף עבודה 3](https://ciznerguy.github.io/yesodot/Worksheets/Worksheet_3.html) | פרקים 5–8 | <div dir="rtl" align="right">8 שאלות: 2 על פעולות, 2 מאתגרות יותר על לולאות, ו-4 פעולות על מחרוזות בלי ערך מוחזר</div> |
 | [דף עבודה 4: דף חנוכה](https://ciznerguy.github.io/yesodot/Worksheets/Worksheet_4.html) | פרק 9 | <div dir="rtl" align="right">ניתוח מערך ציונים מחולק לפעולות, 7 פעולות void שמקבלות מערך ומדפיסות, ושאלת בונוס: נרות החנוכייה</div> |
-| [דף עבודה 5: מחלקות ועצמים](https://ciznerguy.github.io/yesodot/Worksheets/Worksheet_5.html) | פרק 10 | <div dir="rtl" align="right">6 שאלות מהקלה לקשה על מחלקת נקודה, בלי מערכים: בניית נקודות, מרחק ואמצע, ו-3 פעולות void שמקבלות נקודות</div> |
+| [דף עבודה 5: מחלקות ועצמים](https://ciznerguy.github.io/yesodot/Worksheets/Worksheet_5.html) | פרק 11 | <div dir="rtl" align="right">6 שאלות מהקלה לקשה על מחלקת נקודה, בלי מערכים: בניית נקודות, מרחק ואמצע, ו-3 פעולות void שמקבלות נקודות</div> |
 
 ## 📎 נספחים
 
@@ -66,8 +67,8 @@
 | `Ch7/Chapter7.cs` | הדוגמאות של פרק 7 |
 | `Ch8/Chapter8.cs` | הדוגמאות של פרק 8 |
 | `Ch9/Chapter9.cs` | הדוגמאות של פרק 9 |
-| `Ch10/Chapter10.cs` | הדוגמאות של פרק 10 |
-| `Ch10/Point.cs` | המחלקה נקודה, שהדוגמאות של פרק 10 משתמשות בה |
+| `Ch11/Chapter11.cs` | הדוגמאות של פרק 11 |
+| `Ch11/Point.cs` | המחלקה נקודה, שהדוגמאות של פרק 11 משתמשות בה |
 
 ## איך מריצים דוגמה
 
