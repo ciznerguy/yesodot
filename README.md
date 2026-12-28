@@ -16,19 +16,11 @@
 | [📝 מבדק](https://ciznerguy.github.io/yesodot/Ch8/quiz.html) | [📘 חוברת](https://ciznerguy.github.io/yesodot/Ch8/Summary_Ch8.html) | [💻 קוד](Ch8/Chapter8.cs) | [📁 Ch8](Ch8) | מ-85 עד 100 | מחרוזות | 8 |
 | [📝 מבדק](https://ciznerguy.github.io/yesodot/Ch9/quiz.html) | [📘 חוברת](https://ciznerguy.github.io/yesodot/Ch9/Summary_Ch9.html) | [💻 קוד](Ch9/Chapter9.cs) | [📁 Ch9](Ch9) | מ-101 עד 121 | מערך חד ממדי | 9 |
 |  |  |  |  | בקרוב | מערך דו ממדי | 10 |
-|  | [📘 חוברת](https://ciznerguy.github.io/yesodot/Ch11/Summary_Ch11.html) | [💻 קוד](Ch11/Chapter11.cs) | [📁 Ch11](Ch11) | מ-122 עד 129 | מחלקות ועצמים, מבוא ([🎬 מצגת](https://ciznerguy.github.io/yesodot/Ch11/Presentation.html)) | 11א |
-| [📝 מבדק](https://ciznerguy.github.io/yesodot/Ch11/quiz.html) | [📘 חוברת](https://ciznerguy.github.io/yesodot/Ch11/Summary_Ch11.html) | [💻 קוד](Ch11/Chapter11.cs) | [📁 Ch11](Ch11) | מ-122 עד 129 | פעולות בונות, גט וסט ([🎬 מצגת](https://ciznerguy.github.io/yesodot/Ch11/Presentation_B.html)) | 11ב |
+| [📝 מבדק](https://ciznerguy.github.io/yesodot/Ch11/quiz_A.html) | [📘 חוברת](https://ciznerguy.github.io/yesodot/Ch11/Summary_Ch11.html) | [💻 קוד](Ch11/Chapter11.cs) | [📁 Ch11](Ch11) | מ-122 עד 129 | מחלקות ועצמים, מבוא ([🎬 מצגת](https://ciznerguy.github.io/yesodot/Ch11/Presentation.html)) | 11א |
+| [📝 מבדק](https://ciznerguy.github.io/yesodot/Ch11/quiz_B.html) | [📘 חוברת](https://ciznerguy.github.io/yesodot/Ch11/Summary_Ch11.html) | [💻 קוד](Ch11/Chapter11.cs) | [📁 Ch11](Ch11) | מ-122 עד 129 | פעולות בונות, גט וסט ([🎬 מצגת](https://ciznerguy.github.io/yesodot/Ch11/Presentation_B.html)) | 11ב |
 
 - **חוברת מלווה:** הסבר, דוגמת הרצה ונקודות חשובות לכל דוגמה בקוד. אפשר גם להדפיס אותה מהדפדפן.
 - **מבדק:** בסוף מקבלים ציון ורשימה של הנושאים שכדאי לחזור עליהם.
-
-## 💡 תוכניות דוגמה
-
-| תוכנית | חומר | מה יש בה |
-|---|---|---|
-| [פעולות ומערכים 1](Examples/Methods_Arrays_1.cs) | פרקים 7, 9 | <div dir="rtl" align="right">פעולת void שמעדכנת את המערך המקורי, ופעולה שמחזירה מערך חדש עם הזוגיים בלבד</div> |
-
-כל תוכנית דוגמה עומדת בפני עצמה: מעתיקים את הקוד ל-OnlineGDB ומריצים.
 
 ## 🧪 מבחני תרגול
 

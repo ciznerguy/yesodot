@@ -73,6 +73,8 @@
     <None Include="Ch9\quiz.html" />
     <None Include="Ch11\Summary_Ch11.html" />
     <None Include="Ch11\quiz.html" />
+    <None Include="Ch11\quiz_A.html" />
+    <None Include="Ch11\quiz_B.html" />
     <None Include="Ch11\Presentation.html" />
     <None Include="Ch11\Presentation_B.html" />
     <None Include="Examples\Methods_Arrays_1.cs" />
