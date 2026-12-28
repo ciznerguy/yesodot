@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 11ב: פעולות בונות, גט וסט</title>
+<link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&display=swap" rel="stylesheet">
+<style>
+  :root{--chalk:#f3f1e7;--yellow:#ffe27a;--blue:#9fd8ff;--pink:#ffb0b8;--green:#b9f2a6;--orange:#ffc48a}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;overflow:hidden;background:#3b2a1a}
+  body{cursor:pointer;user-select:none}
+  #stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;
+    border:16px solid #7a5230;border-radius:12px;box-shadow:inset 0 0 90px rgba(0,0,0,.55),0 0 40px #0008;
+    background:radial-gradient(ellipse at 22% 28%,#ffffff12,transparent 42%),radial-gradient(ellipse at 76% 68%,#ffffff0e,transparent 46%),#1f4136;
+    color:var(--chalk);font-family:"Gveret Levin","Guttman Yad-Brush","Segoe Print",Arial,sans-serif;overflow:hidden}
+  .slide{position:absolute;inset:0;display:none;direction:ltr}
+  .slide.on{display:block}
+  h1{position:absolute;right:44px;top:18px;font-size:46px;font-weight:400;color:var(--yellow);border-bottom:3px solid #ffe27a90;direction:rtl}
+  .a{position:absolute}
+  .v{opacity:0;transform:scale(.85);transition:opacity .45s,transform .45s,left .95s ease-in-out,top .95s ease-in-out,background .4s,border-color .4s,color .4s;pointer-events:none}
+  .v.on{opacity:1;transform:none}
+  .m,.c{font-family:"Cascadia Mono",Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+  .c{font-size:.8em;color:var(--blue)}
+  .code{font-family:"Cascadia Mono",Consolas,monospace;white-space:pre;direction:ltr}
+  .code div{padding:0 12px;border-radius:7px;transition:background .3s,opacity .4s;opacity:0}
+  .code div.on{opacity:1}
+  .code div.hl{background:#ffe27a33;box-shadow:inset 5px 0 0 var(--yellow)}
+  .kw{color:var(--blue)} .str{color:var(--green)} .num{color:var(--orange)} .com{color:#a9c4b8} .ty{color:var(--yellow)}
+  .txt{direction:rtl;text-align:right;line-height:1.35}
+  .var{border:3px solid var(--chalk);border-radius:10px;background:#00000026;height:66px;display:flex;align-items:center;justify-content:center;font-size:30px}
+  .var>b{position:absolute;bottom:100%;left:0;right:0;text-align:center;font-weight:400;font-size:24px;color:var(--yellow);margin-bottom:3px;white-space:nowrap}
+  .obj{border:3px solid var(--blue);border-radius:18px;background:#9fd8ff1c;padding:6px 16px 10px}
+  .obj>h3{font-weight:400;font-size:25px;color:var(--blue);text-align:center;border-bottom:2px solid #9fd8ff66;margin-bottom:6px;font-family:"Cascadia Mono",Consolas,monospace}
+  .obj .f{display:flex;justify-content:space-between;align-items:center;font-size:27px;line-height:42px}
+  .obj .f span:first-child{color:var(--yellow)}
+  .a i{font-style:normal}
+  .flash{animation:fl 1s}
+  @keyframes fl{0%{background:#ffe27a;color:#1f4136;transform:scale(1.35)}100%{background:transparent}}
+  .f span:last-child,.var i{font-style:normal;border-radius:7px;padding:0 9px;display:inline-block}
+  .cell{border:2px solid #f3f1e7aa;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;background:#1f4136}
+  .bad{border-color:var(--pink)!important;color:var(--pink);background:#5a2b34!important}
+  .good{border-color:var(--green)!important;color:var(--green);background:#2d5a36!important}
+  .zone{border:2px dashed #f3f1e74d;border-radius:20px}
+  .zone>b{position:absolute;top:5px;left:0;right:0;text-align:center;font-weight:400;font-size:25px;color:#f3f1e7b0;direction:rtl}
+  .out{background:#0a0f0d;border:2px solid #f3f1e766;border-radius:10px;padding:8px 18px;font-size:27px;color:var(--green)}
+  .cap{position:absolute;right:44px;left:44px;top:690px;height:125px;direction:rtl;text-align:right;font-size:36px;line-height:1.35;display:flex;align-items:center}
+  .cap>div{border-right:6px solid var(--yellow);padding-right:20px}
+  .y{color:var(--yellow)} .b{color:var(--blue)} .p{color:var(--pink)} .g{color:var(--green)}
+  svg.ar{position:absolute;inset:0;width:1568px;height:868px;pointer-events:none;overflow:visible}
+  svg.ar path{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .75s ease-in-out}
+  svg.ar polygon{opacity:0;transition:opacity .2s .6s}
+  svg.ar .on path{stroke-dashoffset:0} svg.ar .on polygon{opacity:1}
+  .fly{position:absolute;opacity:0;font-size:32px;padding:3px 15px;border-radius:10px;background:var(--yellow);color:#1f4136;z-index:5;pointer-events:none}
+  .still *{transition:none!important;animation:none!important}
+  #count,#more{position:absolute;bottom:8px;font:18px Arial;color:#ffffff80} #count{left:18px;direction:ltr} #more{right:20px}
+  #nav{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:flex;gap:14px;z-index:6}
+  #nav button{font:18px Arial;color:#f3f1e7;background:#00000040;border:2px solid #f3f1e770;border-radius:20px;padding:5px 18px;cursor:pointer}
+  #nav button:hover{border-color:#ffe27a;color:#ffe27a} #nav button:disabled{opacity:.3;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage"><div id="slides"></div><div id="count"></div><div id="more"></div>
+<div id="nav"><button id="prevSlide" type="button">→ שקף קודם</button><button id="nextSlide" type="button">שקף הבא ←</button></div></div>
+<script>
+"use strict";
+/* ---------- כלי בנייה ----------
+   s = השלב שבו האלמנט מופיע, e = השלב שבו הוא נעלם.
+   ערך או מיקום שמשתנה נכתב כאובייקט: { שלב: ערך } */
+const slides = [];
+let H = [];
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const J = o => esc(JSON.stringify(o)).replace(/"/g, "&quot;");
+const rich = s => s.replace(/`([^`]+)`/g, (m, c) => '<bdi class="c" dir="ltr">' + esc(c) + "</bdi>");
+const hl = s => s.replace(/(\/\/.*$)|("[^"]*"|'[^']*')|\b(public|private|class|static|void|int|double|char|bool|string|new|return|this|true|false)\b|\b(Point|Student)\b|\b(\d+(?:\.\d+)?)\b|([&<>])/g,
+  (m, com, str, kw, ty, num, sym) => com ? '<span class="com">' + esc(com) + "</span>" : str ? '<span class="str">' + esc(str) + "</span>" : kw ? '<span class="kw">' + kw + "</span>" : ty ? '<span class="ty">' + ty + "</span>" : num ? '<span class="num">' + num + "</span>" : esc(sym));
+const at = (o, k) => { let r; for (const n in o) { if (+n <= k) { r = o[n]; } } return r; };
+function pos(x, y, o) {
+  o = o || {};
+  return ' data-s="' + (o.s || 0) + '" data-e="' + (o.e || 999) + '"' + (o.pos ? ' data-pos="' + J(o.pos) + '"' : "") + (o.cls ? ' data-cls="' + J(o.cls) + '"' : "") +
+    ' style="left:' + x + "px;top:" + y + "px;" + (o.w ? "width:" + o.w + "px;" : "") + (o.h ? "height:" + o.h + "px;" : "") + (o.d ? "transition-delay:" + o.d + "ms;" : "") + (o.css || "") + '"';
+}
+const val = v => typeof v === "object" ? "<i data-v=\"" + J(v) + "\"></i>" : "<i>" + esc(v) + "</i>";
+function T(x, y, w, html, o) { o = Object.assign({ w: w }, o); H.push('<div class="a v txt"' + pos(x, y, o) + ">" + rich(html) + "</div>"); }
+function V(x, y, w, name, v, o) { o = Object.assign({ w: w }, o); H.push('<div class="a v var m"' + pos(x, y, o) + "><b>" + name + "</b>" + val(v) + "</div>"); }
+function OBJ(x, y, w, name, fields, o) {
+  o = Object.assign({ w: w }, o);
+  H.push('<div class="a v obj"' + pos(x, y, o) + "><h3>" + name + "</h3>" + fields.map(f => '<div class="f m"><span>' + f[0] + "</span><span" + (typeof f[1] === "object" ? ' data-v="' + J(f[1]) + '"' : "") + ">" + (typeof f[1] === "object" ? "" : esc(f[1])) + "</span></div>").join("") + "</div>");
+}
+function CELL(x, y, w, h, t, o) { o = Object.assign({ w: w, h: h }, o); H.push('<div class="a v cell m"' + pos(x, y, o) + ">" + (typeof t === "object" ? val(t) : esc(t)) + "</div>"); }
+function ZONE(x, y, w, h, t, o) { o = Object.assign({ w: w, h: h }, o); H.push('<div class="a v zone"' + pos(x, y, o) + "><b>" + t + "</b></div>"); }
+function OUT(x, y, w, t, o) { o = Object.assign({ w: w }, o); H.push('<div class="a v out m"' + pos(x, y, o) + ">" + t + "</div>"); }
+/* שורות קוד: [טקסט, שלב הופעה, [שלבים שבהם השורה מודגשת]] */
+function CODE(x, y, size, lines) {
+  H.push('<div class="a code" style="left:' + x + "px;top:" + y + "px;font-size:" + size + "px;line-height:" + Math.round(size * 1.4) + 'px">' +
+    lines.map(l => '<div data-s="' + (l[1] || 0) + '" data-hl="' + J(l[2] || []) + '">' + (hl(l[0]) || " ") + "</div>").join("") + "</div>");
+}
+function ARROW(x1, y1, x2, y2, color, o) {
+  o = o || {};
+  const dx = (x2 - x1) * 0.5, vert = o.vert, bx = vert ? x2 : x2 - 14, by = vert ? y2 - 14 : y2;
+  const d = vert ? "M" + x1 + " " + y1 + " L" + bx + " " + by : "M" + x1 + " " + y1 + " C" + (x1 + dx) + " " + y1 + "," + (x2 - dx) + " " + y2 + "," + bx + " " + by;
+  const head = vert ? (x2 - 9) + "," + (y2 - 16) + " " + (x2 + 9) + "," + (y2 - 16) + " " + x2 + "," + y2 : (x2 - 20) + "," + (y2 - 12) + " " + (x2 - 20) + "," + (y2 + 12) + " " + x2 + "," + y2;
+  H.push('<svg class="ar"><g data-s="' + (o.s || 0) + '" data-e="' + (o.e || 999) + '"><path pathLength="1" d="' + d + '" stroke="' + color + '"/><circle cx="' + x1 + '" cy="' + y1 + '" r="7" fill="' + color + '" class="dot" style="opacity:0"/><polygon points="' + head + '" fill="' + color + '"/></g></svg>');
+}
+/* ערך שעף ממקום למקום בזמן השמה */
+function FLY(s, t, x1, y1, x2, y2) { H.push('<div class="fly m" data-fly="' + J([s, x1, y1, x2, y2]) + '">' + esc(t) + "</div>"); }
+function SLIDE(title, caps, build) {
+  H = []; build();
+  const e = document.createElement("section"); e.className = "slide";
+  e.innerHTML = (title ? "<h1>" + rich(title) + "</h1>" : "") + H.join("") + '<div class="cap"></div>';
+  document.getElementById("slides").append(e);
+  slides.push({ el: e, caps: caps, n: caps.length - 1 });
+}
+const YEL = "#ffe27a", PNK = "#ffb0b8", GRN = "#b9f2a6", BLU = "#9fd8ff";
+
+/* ---------- השקפים ---------- */
+SLIDE("", ["", ""], () => {
+  T(184, 130, 1200, '<div style="text-align:center;font-size:52px" class="b">שיעור <span style="font-family:Arial;font-size:.85em">11</span>, חלק ב\'</div>');
+  T(184, 210, 1200, '<div style="text-align:center;font-size:92px;color:var(--yellow)">בונים, מקבלים, משנים</div>');
+  T(184, 360, 1200, '<div style="text-align:center;font-size:46px">פעולה בונה ריקה, גט וסט, ופעולה בונה מעתיקה</div>');
+  OBJ(360, 500, 230, "Point", [["x", 0], ["y", 0]], { s: 1 }); OBJ(670, 500, 230, "Point", [["x", 3], ["y", 4]], { s: 1, d: 250 }); OBJ(980, 500, 230, "Point", [["x", 3], ["y", 4]], { s: 1, d: 500 });
+});
+
+SLIDE("פעולה בונה ריקה: למה צריך?", [
+  "בשיעור הקודם בנינו נקודה עם שני ערכים ששלחנו.",
+  "ואם עוד אין לנו ערכים, או שרוצים להתחיל מראשית הצירים?",
+  "כותבים במחלקה <span class='y'>פעולה בונה ריקה</span>: אין לה פרמטרים, והיא קובעת בעצמה את ערכי ההתחלה.",
+  "`new Point()` בונה את הנקודה (0,0), בלי לשלוח כלום."], () => {
+  CODE(40, 150, 31, [["Point p1 = new Point(3, 4);", 0, [0]], ["Point p2 = new Point();", 1, [1, 3]]]);
+  CODE(40, 320, 29, [["public Point()", 2, [2]], ["{", 2], ["    this.x = 0;", 2, [2]], ["    this.y = 0;", 2, [2]], ["}", 2]]);
+  ZONE(730, 120, 250, 520, "משתנים"); ZONE(1010, 120, 520, 520, "עצמים");
+  V(765, 210, 180, "p1", ""); V(765, 460, 180, "p2", { 1: "?", 3: "" }, { s: 1 });
+  OBJ(1140, 190, 290, "Point", [["x", 3], ["y", 4]]); OBJ(1140, 440, 290, "Point", [["x", 0], ["y", 0]], { s: 3, cls: { 3: "good" } });
+  ARROW(855, 243, 1136, 260, YEL); ARROW(855, 493, 1136, 510, PNK, { s: 3 });
+});
+
+SLIDE("מה קורה ב-`new Point()`", [
+  "אין ערכים בסוגריים. מה קורה מאחורי הקלעים?",
+  "`Point p` מגדיר משתנה שיוכל לשמור הפניה לנקודה.",
+  "`new` מקצה מקום לעצם חדש בזיכרון.",
+  "הסוגריים ריקים, ולכן רצה הפעולה הבונה <span class='y'>שאין לה פרמטרים</span>.",
+  "`this.x = 0`: התכונה של העצם מקבלת 0.",
+  "`this.y = 0`: וגם `y`.",
+  "ההפניה לעצם נשמרת ב-`p`. <span class='g'>הנקודה מוכנה לשימוש.</span>",
+  "`Console.WriteLine(p)` מדפיס את הנקודה."], () => {
+  CODE(40, 140, 32, [["Point p = new Point();", 0, [0, 1, 2, 3, 6]], ["Console.WriteLine(p);", 7, [7]]]);
+  CODE(40, 290, 29, [["public Point()", 0, [3]], ["{", 0], ["    this.x = 0;", 0, [4]], ["    this.y = 0;", 0, [5]], ["}", 0]]);
+  ZONE(730, 120, 250, 520, "משתנים"); ZONE(1010, 120, 520, 520, "עצמים");
+  V(765, 260, 180, "p", "", { s: 1 });
+  OBJ(1140, 240, 290, "Point", [["x", { 4: "0" }], ["y", { 5: "0" }]], { s: 2 });
+  FLY(4, "0", 280, 370, 1370, 292); FLY(5, "0", 280, 410, 1370, 334);
+  ARROW(855, 293, 1136, 310, YEL, { s: 6 });
+  OUT(40, 550, 420, "(0,0)", { s: 7 });
+});
+
+SLIDE("איזו פעולה בונה תרוץ?", [
+  "במחלקה אחת יכולות להיות כמה פעולות בונות. לכולן אותו שם, שם המחלקה.",
+  "סוגריים ריקים: רצה הפעולה הבונה <span class='y'>הריקה</span>.",
+  "שני ערכים: רצה הפעולה הבונה <span class='b'>שמקבלת שני ערכים</span>.",
+  "ערך אחד? <span class='p'>שגיאה</span>. אין במחלקה פעולה בונה שמקבלת מספר אחד.",
+  "<span class='y'>הערכים שבסוגריים קובעים</span> איזו פעולה בונה רצה."], () => {
+  CODE(40, 190, 31, [["Point a = new Point();", 0, [1, 4]], ["", 0], ["Point b = new Point(6, 2);", 0, [2, 4]], ["", 0], ["Point c = new Point(5);", 3, [3]]]);
+  T(560, 348, 80, '<div style="font-size:52px;text-align:center" class="p">✗</div>', { s: 3 });
+  ZONE(800, 110, 720, 250, ""); ZONE(800, 385, 720, 250, "");
+  CODE(850, 140, 28, [["public Point()", 0, [1]], ["{", 0], ["    this.x = 0;", 0], ["    this.y = 0;", 0], ["}", 0]]);
+  CODE(850, 415, 28, [["public Point(double x, double y)", 0, [2]], ["{", 0], ["    this.x = x;", 0], ["    this.y = y;", 0], ["}", 0]]);
+  ARROW(500, 213, 840, 160, YEL, { s: 1 }); ARROW(560, 300, 840, 435, BLU, { s: 2 });
+});
+
+SLIDE("התכונות סגורות מבחוץ", [
+  "בנינו נקודה ב-`Main`. איך מגיעים לערך של `x`?",
+  "`p.x` ב-`Main`? <span class='p'>שגיאה</span>.",
+  "גם לשנות את `x` ישירות אי אפשר. <span class='p'>שגיאה</span>.",
+  "התכונות הן `private`: רק הקוד <span class='y'>שבתוך המחלקה</span> יכול לגשת אליהן.",
+  "לכן המחלקה מציעה פעולות `public`: <span class='g'>`Get` כדי לקבל ערך, `Set` כדי לשנות ערך</span>."], () => {
+  CODE(40, 180, 31, [["Point p = new Point(6, 2);", 0, [0]], ["", 0], ["Console.WriteLine(p.x);", 1, [1]], ["", 0], ["p.x = 8;", 2, [2]]]);
+  T(560, 252, 80, '<div style="font-size:52px;text-align:center" class="p">✗</div>', { s: 1 }); T(560, 338, 80, '<div style="font-size:52px;text-align:center" class="p">✗</div>', { s: 2 });
+  ZONE(730, 120, 250, 520, "משתנים"); ZONE(1010, 120, 520, 520, "עצמים");
+  V(765, 260, 180, "p", ""); ARROW(855, 293, 1136, 300, YEL);
+  OBJ(1140, 230, 290, "Point", [["x", 6], ["y", 2]], { cls: { 1: "bad", 4: "" } });
+  T(1060, 395, 450, '<div style="text-align:center;font-size:32px" class="p m">private</div>', { s: 3 });
+  CELL(1040, 480, 220, 70, "GetX()", { s: 4, css: "font-size:29px", cls: { 4: "good" } }); CELL(1280, 480, 220, 70, "SetX(8)", { s: 4, d: 200, css: "font-size:29px", cls: { 4: "good" } });
+  T(1040, 556, 220, '<div style="text-align:center;font-size:28px">מקבלים ערך</div>', { s: 4 }); T(1280, 556, 220, '<div style="text-align:center;font-size:28px">משנים ערך</div>', { s: 4, d: 200 });
+});
+
+SLIDE("גט: מקבלים את הערך", [
+  "`p` מפנה לנקודה (6,2). רוצים לקבל את `x` שלה.",
+  "`p` מפעילה את `GetX`, ולכן בתוך הפעולה `this` הוא העצם של `p`.",
+  "`return this.x` <span class='y'>מחזיר</span> את הערך, והוא נשמר במשתנה `a`.",
+  "מדפיסים את `a`. הנקודה עצמה לא השתנתה.",
+  "ואם משנים את `a`? <span class='g'>הנקודה נשארת (6,2)</span>. קיבלנו העתק של הערך.",
+  "`GetY` עובדת בדיוק באותה דרך, עבור `y`."], () => {
+  CODE(40, 130, 31, [["Point p = new Point(6, 2);", 0, [0]], ["double a = p.GetX();", 1, [1, 2]], ["Console.WriteLine(a);", 3, [3]], ["a = 100;", 4, [4]]]);
+  CODE(40, 340, 28, [["public double GetX()", 1, [1]], ["{", 1], ["    return this.x;", 1, [2]], ["}", 1]]);
+  ZONE(730, 120, 250, 520, "משתנים"); ZONE(1010, 120, 520, 520, "עצמים");
+  V(765, 230, 180, "p", ""); V(765, 460, 180, "a", { 2: "6", 4: "100" }, { s: 1 });
+  OBJ(1140, 210, 290, "Point", [["x", 6], ["y", 2]], { cls: { 4: "good" } });
+  ARROW(855, 263, 1136, 280, YEL); FLY(2, "6", 1360, 262, 825, 490);
+  OUT(40, 530, 420, "6", { s: 3 });
+});
+
+SLIDE("סט: משנים את הערך", [
+  "עכשיו רוצים לשנות את `x` של הנקודה מ-6 ל-8.",
+  "`p.SetX(8)`: הערך 8 נשלח לפרמטר `x` של הפעולה.",
+  "`this.x = x`: <span class='y'>התכונה של העצם</span> מקבלת את ערך הפרמטר. ה-6 נמחק.",
+  "הפעולה הסתיימה, והפרמטר נעלם. <span class='g'>העצם השתנה.</span>",
+  "`SetX` היא `void`. <span class='y'>היא לא מחזירה ערך</span>, ולכן לא שומרים אותה במשתנה."], () => {
+  CODE(40, 140, 31, [["Point p = new Point(6, 2);", 0, [0]], ["p.SetX(8);", 1, [1, 2]], ["Console.WriteLine(p);", 3, [3]]]);
+  CODE(40, 320, 28, [["public void SetX(double x)", 1, [1, 4]], ["{", 1], ["    this.x = x;", 1, [2]], ["}", 1]]);
+  ZONE(730, 120, 250, 520, "משתנים"); ZONE(1010, 120, 520, 520, "עצמים");
+  V(765, 230, 180, "p", ""); V(765, 460, 180, "x  (פרמטר)", { 1: "8" }, { s: 1, e: 3, css: "border-style:dashed" });
+  OBJ(1140, 210, 290, "Point", [["x", { 0: "6", 2: "8" }], ["y", 2]], { cls: { 3: "good" } });
+  ARROW(855, 263, 1136, 280, YEL); FLY(1, "8", 200, 180, 825, 490); FLY(2, "8", 825, 490, 1360, 262);
+  OUT(40, 520, 420, "(8,2)", { s: 3 });
+});
+
+SLIDE("גט וסט ביחד", [
+  "רוצים להזיז את הנקודה 2 צעדים ימינה: להוסיף 2 ל-`x`.",
+  "קודם רץ מה שבתוך הסוגריים: `p.GetX()` מחזירה 6.",
+  "מוסיפים 2 ומקבלים 8.",
+  "עכשיו `SetX` מקבלת את 8 ומעדכנת את העצם.",
+  "הנקודה זזה ל-(8,2).",
+  "שימו לב: `p.SetX(2)` הייתה <span class='p'>מחליפה</span> את `x` ב-2, ולא מוסיפה 2."], () => {
+  CODE(40, 160, 33, [["Point p = new Point(6, 2);", 0, [0]], ["p.SetX(p.GetX() + 2);", 0, [1, 2, 3]], ["Console.WriteLine(p);", 4, [4]]]);
+  H.push('<div class="a v m"' + pos(60, 350, { s: 1, css: "font-size:44px;color:var(--yellow)" }) + '><span data-v="' + J({ 1: "6", 2: "6 + 2 = 8", 3: "SetX(8)" }) + '"></span></div>');
+  ZONE(730, 120, 250, 520, "משתנים"); ZONE(1010, 120, 520, 520, "עצמים");
+  V(765, 300, 180, "p", ""); OBJ(1140, 280, 290, "Point", [["x", { 0: "6", 3: "8" }], ["y", 2]], { cls: { 4: "good" } });
+  ARROW(855, 333, 1136, 350, YEL); FLY(1, "6", 1360, 332, 60, 352); FLY(3, "8", 200, 352, 1360, 332);
+  OUT(40, 500, 420, "(8,2)", { s: 4 });
+});
+
+SLIDE("בונים ריק, וממלאים עם סט", [
+  "הפעולה הבונה הריקה בנתה את (0,0).",
+  "`SetX(6)` משנה את `x`.",
+  "`SetY(2)` משנה את `y`.",
+  "קיבלנו (6,2), בדיוק כמו `new Point(6, 2)`. <span class='g'>שתי דרכים, אותה תוצאה.</span>"], () => {
+  CODE(40, 190, 33, [["Point p = new Point();", 0, [0]], ["p.SetX(6);", 1, [1]], ["p.SetY(2);", 2, [2]], ["Console.WriteLine(p);", 3, [3]]]);
+  ZONE(730, 120, 250, 520, "משתנים"); ZONE(1010, 120, 520, 520, "עצמים");
+  V(765, 300, 180, "p", ""); OBJ(1140, 280, 290, "Point", [["x", { 0: "0", 1: "6" }], ["y", { 0: "0", 2: "2" }]], { cls: { 3: "good" } });
+  ARROW(855, 333, 1136, 350, YEL); FLY(1, "6", 210, 240, 1360, 332); FLY(2, "2", 210, 286, 1360, 374);
+  OUT(40, 480, 420, "(6,2)", { s: 3 });
+});
+
+SLIDE("רוצים העתק של נקודה", [
+  "`p1` מפנה לנקודה (3,4). רוצים נקודה נוספת, זהה ונפרדת.",
+  "`p2 = p1`? <span class='p'>זה לא העתק</span>. הועתקה רק ההפניה, ויש עצם אחד.",
+  "אפשר לקבל כל ערך עם `Get` ולבנות נקודה חדשה. <span class='y'>זה עובד</span>, אבל ארוך.",
+  "<span class='g'>פעולה בונה מעתיקה</span> עושה את זה בשבילנו: שולחים לה נקודה, והיא בונה העתק."], () => {
+  CODE(40, 170, 26, [["Point p1 = new Point(3, 4);", 0, [0]], ["", 0], ["Point p2 = p1;", 1, [1]], ["", 0], ["Point p3 = new Point(p1.GetX(), p1.GetY());", 2, [2]], ["", 0], ["Point p4 = new Point(p1);", 3, [3]]]);
+  ZONE(740, 120, 240, 550, "משתנים"); ZONE(1010, 120, 520, 550, "עצמים");
+  V(770, 190, 180, "p1", ""); V(770, 310, 180, "p2", "", { s: 1, cls: { 1: "bad" } }); V(770, 430, 180, "p3", "", { s: 2 }); V(770, 555, 180, "p4", "", { s: 3, cls: { 3: "good" } });
+  OBJ(1140, 160, 290, "Point", [["x", 3], ["y", 4]]); OBJ(1140, 332, 290, "Point", [["x", 3], ["y", 4]], { s: 2 }); OBJ(1140, 504, 290, "Point", [["x", 3], ["y", 4]], { s: 3, cls: { 3: "good" } });
+  ARROW(860, 223, 1136, 210, YEL); ARROW(860, 343, 1136, 260, PNK, { s: 1 }); ARROW(860, 463, 1136, 405, BLU, { s: 2 }); ARROW(860, 588, 1136, 577, GRN, { s: 3 });
+});
+
+SLIDE("פעולה בונה מעתיקה, צעד אחר צעד", [
+  "`p1` מפנה לנקודה (3,4).",
+  "`new` בונה <span class='g'>עצם חדש</span>. בתוך הפעולה הבונה הוא `this`.",
+  "בסוגריים שלחנו נקודה. הפרמטר `p` מפנה לאותו עצם כמו `p1`.",
+  "`this.x = p.x`: הערך של `x` מועתק <span class='y'>מהמקור</span> <span class='g'>לחדש</span>.",
+  "`this.y = p.y`: וגם הערך של `y`.",
+  "אין צורך ב-`GetX`: אנחנו <span class='y'>בתוך המחלקה</span>, ומותר לגשת ל-`p.x`.",
+  "הבנייה הסתיימה: `p2` מפנה לעצם החדש, והפרמטר נעלם.",
+  "משנים את `p2`, ו-`p1` נשאר (3,4). <span class='g'>שני עצמים נפרדים.</span>"], () => {
+  CODE(40, 120, 30, [["Point p1 = new Point(3, 4);", 0, [0]], ["Point p2 = new Point(p1);", 1, [1, 2, 6]], ["p2.SetX(10);", 7, [7]], ["Console.WriteLine(p1);", 7, [7]]]);
+  CODE(40, 330, 26, [["public Point(Point p)", 1, [2]], ["{", 1], ["    this.x = p.x;", 1, [3, 5]], ["    this.y = p.y;", 1, [4, 5]], ["}", 1]]);
+  ZONE(730, 120, 250, 550, "משתנים"); ZONE(1010, 120, 520, 550, "עצמים");
+  V(765, 210, 180, "p1", ""); V(765, 355, 180, "p  (פרמטר)", "", { s: 2, e: 6, css: "border-style:dashed" }); V(765, 535, 180, "p2", "", { s: 1 });
+  OBJ(1140, 185, 290, "Point", [["x", 3], ["y", 4]], { cls: { 7: "good" } });
+  OBJ(1140, 475, 290, "Point", [["x", { 1: "0", 3: "3", 7: "10" }], ["y", { 1: "0", 4: "4" }]], { s: 1 });
+  T(1435, 535, 95, '<div class="m g" style="text-align:center;font-size:25px">this</div>', { s: 1, e: 6 });
+  ARROW(855, 243, 1136, 235, YEL); ARROW(855, 388, 1136, 290, BLU, { s: 2, e: 6 }); ARROW(855, 568, 1136, 550, PNK, { s: 6 });
+  FLY(3, "3", 1360, 236, 1360, 526); FLY(4, "4", 1360, 278, 1360, 568); FLY(7, "10", 855, 545, 1360, 526);
+  OUT(40, 560, 420, "(3,4)", { s: 7 });
+});
+
+SLIDE("שלוש פעולות בונות", [
+  "<span class='y'>ריקה</span>: לא שולחים כלום. העצם מתחיל ב-(0,0).",
+  "<span class='b'>עם ערכים</span>: שולחים שני מספרים, והם הערכים של העצם.",
+  "<span class='g'>מעתיקה</span>: שולחים נקודה קיימת, והעצם החדש מקבל את הערכים שלה.",
+  "בכל שלוש הדרכים יש `new`, ולכן <span class='y'>בכל פעם נבנה עצם חדש</span>."], () => {
+  [["ריקה", "Point a = new Point();", "a", 0, 0, YEL], ["עם ערכים", "Point b = new Point(3, 4);", "b", 3, 4, BLU], ["מעתיקה", "Point c = new Point(b);", "c", 3, 4, GRN]].forEach((r, i) => {
+    const x = 40 + i * 510;
+    T(x, 110, 470, '<div style="text-align:center;font-size:44px;color:' + r[5] + '">' + r[0] + "</div>", { s: i });
+    CODE(x + 10, 195, 27, [[r[1], i, [i, 3]]]);
+    V(x + 145, 280, 180, r[2], "", { s: i }); ARROW(x + 235, 315, x + 235, 425, r[5], { s: i, vert: true });
+    OBJ(x + 90, 428, 290, "Point", [["x", i === 2 ? { 2: "3" } : r[3]], ["y", i === 2 ? { 2: "4" } : r[4]]], { s: i, cls: { 3: "good" } });
+  });
+  FLY(2, "3", 870, 480, 1380, 480); FLY(2, "4", 870, 522, 1380, 522);
+});
+
+SLIDE("מצאו את השגיאה", [
+  "בכל שורה יש שגיאה אחת. `p` היא נקודה קיימת, והקוד נמצא ב-`Main`. מה לא בסדר?",
+  "`x` היא `private`. מ-`Main` משנים אותה רק בעזרת <span class='g'>`SetX`</span>.",
+  "`SetX` לא מחזירה ערך. כדי לקבל ערך משתמשים ב-<span class='g'>`GetX`</span>.",
+  "`GetX` רק מחזירה ערך, ואי אפשר לשים בה ערך חדש. לשינוי יש <span class='g'>`SetX`</span>.",
+  "חסר <span class='g'>`new`</span>. בלי `new` לא נבנה עצם."], () => {
+  [["p.x = 8;", "p.SetX(8);"], ["double a = p.SetX(8);", "double a = p.GetX();"], ["p.GetX() = 5;", "p.SetX(5);"], ["Point c = Point(p);", "Point c = new Point(p);"]].forEach((r, i) => {
+    const y = 150 + i * 130;
+    T(40, y - 4, 60, '<div class="y" style="text-align:center;font-size:42px">' + (i + 1) + "</div>");
+    CODE(120, y, 34, [[r[0], 0, [i + 1]]]);
+    T(640, y - 12, 80, '<div class="p" style="text-align:center;font-size:52px">✗</div>', { s: i + 1 });
+    CODE(860, y, 34, [[r[1], i + 1, []]]);
+    T(1430, y - 12, 80, '<div class="g" style="text-align:center;font-size:52px">✓</div>', { s: i + 1 });
+  });
+});
+
+SLIDE("בודקים שהבנו: מה יודפס?", [
+  "ציירו במחברת את המשתנים, העצמים והחצים, וכתבו מה יודפס.",
+  "הפעולה הבונה הריקה בונה את (0,0).",
+  "`a.SetX(5)` משנה את `x` של `a`.",
+  "`b` הוא העתק של `a` <span class='y'>כמו שהוא עכשיו</span>: (5,0).",
+  "`a.GetX()` מחזירה 5, ו-`5 + 1` זה 6. הערך נשמר ב-`y` <span class='y'>של `b`</span>.",
+  "`a` נשאר (5,0), ו-`b` הוא (5,6)."], () => {
+  CODE(40, 120, 30, [["Point a = new Point();", 0, [1]], ["a.SetX(5);", 0, [2]], ["Point b = new Point(a);", 0, [3]], ["b.SetY(a.GetX() + 1);", 0, [4]], ["", 0], ["Console.WriteLine(a);", 0, [5]], ["Console.WriteLine(b);", 0, [5]]]);
+  ZONE(730, 120, 250, 550, "משתנים"); ZONE(1010, 120, 520, 550, "עצמים");
+  V(765, 235, 180, "a", "", { s: 1 }); V(765, 500, 180, "b", "", { s: 3 });
+  OBJ(1140, 215, 290, "Point", [["x", { 1: "0", 2: "5" }], ["y", { 1: "0" }]], { s: 1 }); OBJ(1140, 480, 290, "Point", [["x", { 3: "5" }], ["y", { 3: "0", 4: "6" }]], { s: 3 });
+  ARROW(855, 268, 1136, 285, YEL, { s: 1 }); ARROW(855, 533, 1136, 550, GRN, { s: 3 });
+  FLY(2, "5", 210, 165, 1360, 267); FLY(3, "5", 1360, 267, 1360, 532); FLY(3, "0", 1360, 309, 1360, 574); FLY(4, "6", 380, 250, 1360, 574);
+  OUT(40, 490, 420, "(5,0)<br>(5,6)", { s: 5 });
+});
+
+SLIDE("סיכום", ["", "", "", "", ""], () => {
+  [["<span class='y'>פעולה בונה ריקה</span>: `new Point()` בונה את (0,0).", 0],
+   ["<span class='y'>`Get`</span> מחזירה את הערך של תכונה. העצם לא משתנה.", 1],
+   ["<span class='y'>`Set`</span> משנה את הערך של תכונה. היא לא מחזירה ערך.", 2],
+   ["<span class='y'>פעולה בונה מעתיקה</span>: `new Point(p)` בונה <span class='g'>עצם נפרד</span> עם אותם ערכים.", 3],
+   ["הערכים שבסוגריים קובעים <span class='y'>איזו פעולה בונה רצה</span>.", 4]].forEach((l, i) => T(100, 140 + i * 118, 1400, '<div style="font-size:46px">' + l[0] + "</div>", { s: l[1] }));
+});
+
+/* ---------- מנוע ---------- */
+const stage = document.getElementById("stage");
+let cur = 0, step = 0, pending = null, timer = 0, anims = [];
+function setValues(s, k, flash) {
+  s.el.querySelectorAll("[data-v]").forEach(n => {
+    const v = at(JSON.parse(n.dataset.v), k), t = v === undefined ? "" : v;
+    if (n.textContent !== t) { n.textContent = t; n.classList.remove("flash"); if (flash && t !== "") { void n.offsetWidth; n.classList.add("flash"); } }
+  });
+}
+function render(k, forward) {
+  settle();
+  const s = slides[cur]; step = k;
+  stage.classList.toggle("still", !forward);
+  s.el.querySelectorAll("[data-s]").forEach(n => {
+    const on = k >= +n.dataset.s && k < +(n.dataset.e || 999);
+    n.classList.toggle("on", on);
+    const dot = n.querySelector && n.querySelector(".dot"); if (dot) { dot.style.opacity = on ? 1 : 0; }
+    if (n.dataset.hl) { n.classList.toggle("hl", JSON.parse(n.dataset.hl).includes(k)); }
+    if (n.dataset.pos) { const p = at(JSON.parse(n.dataset.pos), k); n.style.left = p[0] + "px"; n.style.top = p[1] + "px"; }
+    if (n.dataset.cls) { const c = at(JSON.parse(n.dataset.cls), k); n.classList.toggle("bad", c === "bad"); n.classList.toggle("good", c === "good"); }
+  });
+  const cap = s.el.querySelector(".cap"), t = s.caps[k];
+  cap.innerHTML = t ? "<div>" + rich(t) + "</div>" : "";
+  if (forward && t) { cap.firstChild.animate([{ clipPath: "inset(-10% 0 -10% 100%)" }, { clipPath: "inset(-10% -2% -10% 0)" }], { duration: Math.min(1100, 250 + t.length * 9) }); }
+  const flies = forward ? [...s.el.querySelectorAll("[data-fly]")].filter(n => JSON.parse(n.dataset.fly)[0] === k) : [];
+  if (flies.length) {
+    flies.forEach(n => { const f = JSON.parse(n.dataset.fly); n.style.left = f[1] + "px"; n.style.top = f[2] + "px";
+      const dx = f[3] - f[1], dy = f[4] - f[2];
+      anims.push(n.animate([{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "scale(1.15)", offset: .2 }, { opacity: 1, transform: "translate(" + dx / 2 + "px," + (dy / 2 - 40) + "px) scale(1.15)", offset: .6 }, { opacity: 1, transform: "translate(" + dx + "px," + dy + "px)" }], { duration: 1200, easing: "ease-in-out" })); });
+    pending = () => setValues(s, k, true);
+    timer = setTimeout(settle, 1200);
+  } else { setValues(s, k, forward); }
+  document.getElementById("count").textContent = (cur + 1) + " / " + slides.length;
+  document.getElementById("more").textContent = k === s.n && cur < slides.length - 1 ? "● לחיצה לשקף הבא" : "";
+  document.getElementById("prevSlide").disabled = cur === 0;
+  document.getElementById("nextSlide").disabled = cur === slides.length - 1;
+}
+function settle() { clearTimeout(timer); anims.forEach(a => a.cancel()); anims = []; if (pending) { const p = pending; pending = null; p(); return true; } return false; }
+function show(i, k, forward) {
+  settle(); slides[cur].el.classList.remove("on"); cur = i;
+  const e = slides[cur].el; stage.classList.add("still"); e.querySelectorAll(".on").forEach(n => n.classList.remove("on")); e.classList.add("on"); void e.offsetWidth;
+  render(k, forward);
+}
+function next() { if (settle()) { return; } if (step < slides[cur].n) { render(step + 1, true); } else if (cur < slides.length - 1) { show(cur + 1, 0, true); } }
+function back() { settle(); if (step > 0) { render(step - 1, false); } else if (cur > 0) { show(cur - 1, slides[cur - 1].n, false); } }
+function fit() { stage.style.transform = "translate(-50%,-50%) scale(" + Math.min(innerWidth / 1600, innerHeight / 900) + ")"; }
+addEventListener("resize", fit); fit();
+const nav = document.getElementById("nav");
+nav.addEventListener("click", e => e.stopPropagation()); nav.addEventListener("mousedown", e => e.preventDefault());
+document.getElementById("prevSlide").onclick = () => { if (cur > 0) { show(cur - 1, slides[cur - 1].n, false); } };
+document.getElementById("nextSlide").onclick = () => { if (cur < slides.length - 1) { show(cur + 1, 0, true); } };
+addEventListener("click", next);
+addEventListener("contextmenu", e => { e.preventDefault(); back(); });
+addEventListener("keydown", e => {
+  if (e.repeat) { return; }
+  if (["ArrowLeft", "ArrowDown", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); next(); }
+  else if (["ArrowRight", "ArrowUp", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); back(); }
+  else if (e.key === "Home") { show(0, 0, true); }
+  else if (e.code === "KeyF") { if (document.fullscreenElement) { document.exitFullscreen(); } else { document.documentElement.requestFullscreen(); } }
+});
+const jump = /^#(\d+)(?:\.(\d+))?$/.exec(location.hash);
+if (jump) { const i = Math.min(slides.length, Math.max(1, +jump[1])) - 1; show(i, jump[2] === undefined ? slides[i].n : Math.min(slides[i].n, +jump[2]), false); }
+else { show(0, 0, true); }
+</script>
+</body>
+</html>
