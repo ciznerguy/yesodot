@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דף עבודה 6: פעולות בונות, גט וסט</title>
+<style>
+  :root {
+    --ink: #1d2433;
+    --muted: #5b6475;
+    --line: #d9dde5;
+    --paper: #ffffff;
+    --bg: #f4f6f9;
+    --accent: #1f5f99;
+    --accent-soft: #e8f0f8;
+    --warn: #9a5a00;
+    --warn-soft: #fff5e6;
+    --code-bg: #f6f8fa;
+    --out-bg: #1e1e1e;
+    --out-ink: #e6e6e6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", Arial, "David", sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .page { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+  header.cover {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 28px 28px 20px;
+    margin-bottom: 24px;
+  }
+  header.cover h1 { margin: 0 0 6px; font-size: 28px; }
+  header.cover p { margin: 4px 0; color: var(--muted); }
+  h2.chapter {
+    margin: 40px 0 14px;
+    padding: 10px 16px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 8px;
+    font-size: 22px;
+  }
+  .intro {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 22px;
+    margin-bottom: 16px;
+  }
+  section.ex {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 22px 14px;
+    margin-bottom: 16px;
+    break-inside: avoid;
+  }
+  section.ex h3 { margin: 0 0 8px; font-size: 19px; }
+  section.ex h3 .num {
+    display: inline-block;
+    min-width: 30px;
+    padding: 0 8px;
+    margin-left: 8px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    text-align: center;
+  }
+  .label { font-weight: 700; color: var(--muted); font-size: 14px; margin: 12px 0 4px; }
+  code, pre {
+    font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  code {
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0 5px;
+    font-size: 14px;
+  }
+  pre {
+    text-align: left;
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  pre.code { background: var(--code-bg); border: 1px solid var(--line); color: var(--ink); }
+  pre.out { background: var(--out-bg); color: var(--out-ink); }
+  pre.out b { color: #9cdcfe; font-weight: 400; }
+  .note {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: var(--warn-soft);
+    border-right: 4px solid var(--warn);
+    border-radius: 6px;
+  }
+  .note strong { color: var(--warn); }
+  ul, ol { margin: 6px 0; padding-right: 22px; }
+  li { margin: 3px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 8px 0 16px;
+    font-size: 15px;
+  }
+  th, td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+  th { background: var(--accent-soft); color: var(--accent); }
+  tr:last-child td { border-bottom: none; }
+  .howto { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 16px 22px; }
+  @media print {
+    body { background: #fff; font-size: 13px; }
+    .page { padding: 0; max-width: none; }
+    h2.chapter { break-before: page; }
+    h2.chapter.first { break-before: auto; }
+    section.ex, header.cover, .howto, .intro, table { border-color: #bbb; }
+    pre.out { background: #f2f2f2; color: #000; border: 1px solid #bbb; }
+    pre.out b { color: #000; font-weight: 700; }
+  }
+  @media (max-width: 600px) {
+    header.cover, section.ex, .intro { padding: 16px; }
+    th, td { padding: 6px 8px; }
+  }
+</style>
+<style>
+  pre.prompt {
+    direction: rtl;
+    text-align: right;
+    white-space: pre-wrap;
+    unicode-bidi: isolate;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    background: var(--accent-soft);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 18px;
+  }
+  .actions { margin: 12px 0 4px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .actions button {
+    font: inherit; font-weight: 700; padding: 10px 20px; border: none; border-radius: 8px;
+    background: var(--accent); color: #fff; cursor: pointer;
+  }
+  #copyMsg { color: var(--accent); font-weight: 600; }
+  a { color: var(--accent); }
+  @page { size: A4; margin: 11mm 12mm; }
+  @media print {
+    .actions { display: none; }
+    body { font-size: 12.5px; line-height: 1.45; }
+    header.cover { padding: 12px 18px; margin-bottom: 10px; }
+    header.cover h1 { font-size: 22px; }
+    .intro { padding: 10px 18px; margin-bottom: 10px; }
+    h2.chapter { margin: 12px 0 8px; padding: 5px 14px; font-size: 17px; break-after: avoid; }
+    h2.chapter.flow { break-before: auto; }
+    table { font-size: 12.5px; margin: 6px 0 8px; break-inside: avoid; }
+    th, td { padding: 4px 10px; }
+    .codelabel { break-after: avoid; }
+    #pointCode { columns: 2; column-gap: 24px; font-size: 9.8px; line-height: 1.28; padding: 8px 14px; break-inside: avoid; overflow: visible; }
+    section.ex { padding: 10px 18px; margin-bottom: 10px; }
+    section.ex h3 { font-size: 16px; margin-bottom: 4px; }
+    section.ex p { margin: 5px 0; }
+    .label { margin: 6px 0 3px; font-size: 12.5px; }
+    code { font-size: 12px; }
+    pre.out { font-size: 12px; line-height: 1.4; padding: 6px 12px; }
+    .note { margin-top: 7px; padding: 6px 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="cover">
+  <h1>דף עבודה 6: פעולות בונות, גט וסט</h1>
+  <p>יסודות מדעי המחשב, שפת #C</p>
+  <p>חומר: פרק 11ב (פעולה בונה ריקה, גט וסט, פעולה בונה מעתיקה), שימוש במחלקה <code>Point</code></p>
+</header>
+
+<div class="intro">
+  <p style="margin:0 0 6px"><strong>הוראות:</strong></p>
+  <ul>
+    <li>כל השאלות נכתבות בתוכנית אחת ב-OnlineGDB, עם <code>Main</code> אחד שמריץ את כל השאלות לפי הסדר.</li>
+    <li>מעתיקים את המחלקה <code>Point</code> שלמטה לתוכנית, מעל המחלקה שבה נמצאת <code>Main</code>. זו גרסה חדשה עם יותר פעולות, ולכן לא משתמשים במחלקה מדף עבודה 5.</li>
+    <li>לא משנים את המחלקה <code>Point</code> ולא מוסיפים לה פעולות. אין צורך במערכים.</li>
+    <li>בשאלות 5 ו-6 כותבים פעולות <code>static void</code> ליד <code>Main</code>, לא בתוך המחלקה <code>Point</code>.</li>
+    <li>בכל שאלה כותבים הערה קצרה שמסבירה מה הקוד עושה.</li>
+    <li>בסיום שומרים (<strong>Save</strong>), לוחצים <strong>Share</strong> ושולחים למורה קישור אחד לכל דף העבודה.</li>
+  </ul>
+</div>
+
+<h2 class="chapter first">המחלקה Point</h2>
+<table>
+  <tr><th>מה כותבים</th><th>מה זה עושה</th><th>מה מתקבל</th></tr>
+  <tr><td><code>new Point()</code></td><td>בונה את הנקודה (0,0)</td><td><code>Point</code></td></tr>
+  <tr><td><code>new Point(3, 4)</code></td><td>בונה נקודה עם הערכים שנשלחו</td><td><code>Point</code></td></tr>
+  <tr><td><code>new Point(p)</code></td><td>בונה העתק נפרד של הנקודה <code>p</code></td><td><code>Point</code></td></tr>
+  <tr><td><code>p.GetX()</code> , <code>p.GetY()</code></td><td>מחזירות את הערך של x או של y</td><td><code>double</code></td></tr>
+  <tr><td><code>p.SetX(8)</code> , <code>p.SetY(8)</code></td><td>מחליפות את הערך של x או של y</td><td>לא מחזירות ערך</td></tr>
+  <tr><td><code>p1.Distance(p2)</code></td><td>מחשבת את המרחק בין שתי הנקודות</td><td><code>double</code></td></tr>
+</table>
+
+<div class="label codelabel">הקוד להעתקה</div>
+<pre class="code" id="pointCode">public class Point
+{
+    // Attributes
+    private double x;
+    private double y;
+
+    // Constructors
+    public Point(double x, double y)
+    {
+        this.x = x;
+        this.y = y;
+    }
+
+    public Point()
+    {
+        this.x = 0;
+        this.y = 0;
+    }
+
+    // Copy Constructor
+    public Point(Point p)
+    {
+        this.x = p.x;
+        this.y = p.y;
+    }
+
+    // Get Functions
+    public double GetX()
+    {
+        return this.x;
+    }
+
+    public double GetY()
+    {
+        return this.y;
+    }
+
+    // Set Functions
+    public void SetX(double x)
+    {
+        this.x = x;
+    }
+
+    public void SetY(double y)
+    {
+        this.y = y;
+    }
+
+    // Print Function
+    public override string ToString()
+    {
+        return "(" + this.x + "," + this.y + ")";
+    }
+
+    // Returns the distance between 2 points
+    public double Distance(Point p)
+    {
+        return Math.Sqrt(Math.Pow((this.x - p.x), 2) +
+                         Math.Pow((this.y - p.y), 2));
+    }
+}</pre>
+<div class="actions"><button type="button" id="copyBtn">העתקת המחלקה</button><span id="copyMsg" role="status"></span></div>
+
+<h2 class="chapter">חלק א': בונים, מקבלים ומשנים</h2>
+
+<section class="ex">
+  <h3><span class="num">1</span>נקודה ריקה ונקודה עם ערכים</h3>
+  <p>ב-<code>Main</code> בנו שתי נקודות:</p>
+  <ul>
+    <li><code>p1</code> בעזרת הפעולה הבונה הריקה</li>
+    <li><code>p2</code> עם הערכים 6 ו-8</li>
+  </ul>
+  <p>הדפיסו את שתי הנקודות ואת המרחק ביניהן.</p>
+  <div class="label">דוגמת פלט</div>
+<pre class="out">p1: (0,0)
+p2: (6,8)
+Distance: 10</pre>
+  <div class="note"><strong>רמז:</strong> גם כשלא שולחים ערכים חייבים לכתוב את הסוגריים.</div>
+</section>
+
+<section class="ex">
+  <h3><span class="num">2</span>מה יש בתוך הנקודה?</h3>
+  <p>קלטו מהמשתמש שני מספרים ממשיים ובנו מהם נקודה. בעזרת <code>GetX</code> ו-<code>GetY</code> הדפיסו:</p>
+  <ul>
+    <li>את הערך של x ואת הערך של y, כל אחד בשורה נפרדת</li>
+    <li>איזה מהם גדול יותר: <code>x is bigger</code>, <code>y is bigger</code> או <code>x and y are equal</code></li>
+  </ul>
+  <div class="label">דוגמת הרצה 1</div>
+<pre class="out">Enter x: <b>3</b>
+Enter y: <b>7</b>
+x = 3
+y = 7
+y is bigger</pre>
+  <div class="label">דוגמת הרצה 2</div>
+<pre class="out">Enter x: <b>4</b>
+Enter y: <b>4</b>
+x = 4
+y = 4
+x and y are equal</pre>
+  <div class="note"><strong>רמז:</strong> אחרי שבניתם את הנקודה, לוקחים את הערכים ממנה ולא מהמשתנים שקלטתם. <code>p.x</code> לא יעבוד, כי התכונה פרטית.</div>
+</section>
+
+<section class="ex">
+  <h3><span class="num">3</span>הרובוט זז</h3>
+  <p>רובוט מתחיל בראשית הצירים. בנו נקודה אחת בשם <code>robot</code> בעזרת הפעולה הבונה הריקה, והדפיסו אותה בהתחלה ואחרי כל שלב:</p>
+  <ol>
+    <li>הרובוט עובר לנקודה שבה x הוא 5 ו-y הוא 3.</li>
+    <li>הרובוט זז 2 צעדים ימינה מהמקום שבו הוא נמצא.</li>
+    <li>הרובוט זז 4 צעדים למטה מהמקום שבו הוא נמצא.</li>
+  </ol>
+  <div class="label">דוגמת פלט</div>
+<pre class="out">Start: (0,0)
+Step 1: (5,3)
+Step 2: (7,3)
+Step 3: (7,-1)</pre>
+  <div class="note"><strong>שימו לב:</strong> כותבים <code>new</code> פעם אחת בלבד. <code>SetX</code> מחליפה את הערך ולא מוסיפה לו, ולכן בשלבים 2 ו-3 צריך קודם לקבל את הערך הנוכחי.</div>
+</section>
+
+<h2 class="chapter flow">חלק ב': העתקה ופעולות שמקבלות נקודה</h2>
+
+<section class="ex">
+  <h3><span class="num">4</span>מקור והעתק</h3>
+  <p>ב-<code>Main</code>:</p>
+  <ul>
+    <li>בנו נקודה <code>p1</code> עם הערכים 3 ו-5.</li>
+    <li>בנו נקודה <code>p2</code> שהיא העתק של <code>p1</code>, בעזרת הפעולה הבונה המעתיקה.</li>
+    <li>הדפיסו את שתי הנקודות.</li>
+    <li>הגדילו ב-10 את ה-x של <code>p2</code> בלבד, והדפיסו שוב את שתי הנקודות ואת המרחק ביניהן.</li>
+  </ul>
+  <p>כתבו בהערה בקוד: למה <code>p1</code> לא השתנתה?</p>
+  <div class="label">דוגמת פלט</div>
+<pre class="out">Before: p1 = (3,5) p2 = (3,5)
+After: p1 = (3,5) p2 = (13,5)
+Distance: 10</pre>
+  <div class="note"><strong>רמז:</strong> ספרו כמה פעמים כתבתם <code>new</code>. זה מספר העצמים שנבנו.</div>
+</section>
+
+<section class="ex">
+  <h3><span class="num">5</span>איפה הנקודה?</h3>
+  <p>כתבו פעולה בשם <code>PrintLocation</code> שמקבלת נקודה ומדפיסה את הנקודה ואת המיקום שלה:</p>
+  <ul>
+    <li><code>Origin</code> אם הנקודה היא ראשית הצירים</li>
+    <li><code>On an axis</code> אם היא על אחד הצירים, אבל לא בראשית</li>
+    <li><code>Above the x axis</code> אם היא מעל ציר x</li>
+    <li><code>Below the x axis</code> אם היא מתחת לציר x</li>
+  </ul>
+  <p>הפעילו את הפעולה ב-<code>Main</code> על ארבע הנקודות שבדוגמה. את הראשונה בנו בעזרת הפעולה הבונה הריקה.</p>
+  <div class="label">דוגמת פלט</div>
+<pre class="out">(0,0): Origin
+(0,7): On an axis
+(-2,5): Above the x axis
+(4,-3): Below the x axis</pre>
+  <div class="note"><strong>רמז:</strong> כותרת הפעולה היא <code>static void PrintLocation(Point p)</code>. סדר הבדיקות חשוב: קודם בודקים אם הנקודה בראשית.</div>
+</section>
+
+<section class="ex">
+  <h3><span class="num">6</span>תמונת מראה</h3>
+  <p>תמונת המראה של נקודה ביחס לציר y היא נקודה עם אותו y, ועם x בסימן הפוך. למשל, תמונת המראה של (3,4) היא <bdi dir="ltr">(-3,4)</bdi>.</p>
+  <p>כתבו פעולה בשם <code>PrintMirror</code> שמקבלת נקודה. הפעולה:</p>
+  <ul>
+    <li>בונה העתק של הנקודה בעזרת הפעולה הבונה המעתיקה</li>
+    <li>משנה את ההעתק בעזרת <code>SetX</code>, כך שיהיה תמונת המראה</li>
+    <li>מדפיסה את הנקודה המקורית, את תמונת המראה ואת המרחק ביניהן</li>
+  </ul>
+  <p>הפעילו את הפעולה ב-<code>Main</code> על שתי הדוגמאות.</p>
+  <div class="label">דוגמת הרצה 1, לנקודה (3,4)</div>
+<pre class="out">Point: (3,4)
+Mirror: (-3,4)
+Distance: 6</pre>
+  <div class="label">דוגמת הרצה 2, לנקודה <bdi dir="ltr">(-5,2)</bdi></div>
+<pre class="out">Point: (-5,2)
+Mirror: (5,2)
+Distance: 10</pre>
+  <div class="note"><strong>רמז:</strong> כדי להפוך סימן כופלים ב-<code>-1</code>. משנים רק את ההעתק, והנקודה המקורית נשארת כמו שהייתה.</div>
+</section>
+
+</div>
+<script>
+document.getElementById("copyBtn").onclick = function () {
+  var code = document.getElementById("pointCode"), msg = document.getElementById("copyMsg");
+  function select() {
+    var r = document.createRange(); r.selectNodeContents(code);
+    var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    msg.textContent = "הקוד סומן. להעתקה: Ctrl+C";
+  }
+  if (!navigator.clipboard) { select(); return; }
+  navigator.clipboard.writeText(code.textContent).then(function () { msg.textContent = "הקוד הועתק"; }, select);
+};
+</script>
+</body>
+</html>

@@ -38,6 +38,7 @@
 | [דף עבודה 3](https://ciznerguy.github.io/yesodot/Worksheets/Worksheet_3.html) | פרקים 5–8 | <div dir="rtl" align="right">8 שאלות: 2 על פעולות, 2 מאתגרות יותר על לולאות, ו-4 פעולות על מחרוזות בלי ערך מוחזר</div> |
 | [דף עבודה 4: דף חנוכה](https://ciznerguy.github.io/yesodot/Worksheets/Worksheet_4.html) | פרק 9 | <div dir="rtl" align="right">ניתוח מערך ציונים מחולק לפעולות, 7 פעולות void שמקבלות מערך ומדפיסות, ושאלת בונוס: נרות החנוכייה</div> |
 | [דף עבודה 5: מחלקות ועצמים](https://ciznerguy.github.io/yesodot/Worksheets/Worksheet_5.html) | פרק 11 | <div dir="rtl" align="right">6 שאלות מהקלה לקשה על מחלקת נקודה, בלי מערכים: בניית נקודות, מרחק ואמצע, ו-3 פעולות void שמקבלות נקודות</div> |
+| [דף עבודה 6: פעולות בונות, גט וסט](https://ciznerguy.github.io/yesodot/Worksheets/Worksheet_6.html) | פרק 11ב | <div dir="rtl" align="right">6 שאלות מהקלה לקשה על מחלקת נקודה, בלי מערכים: פעולה בונה ריקה, גט וסט, פעולה בונה מעתיקה, ו-2 פעולות void שמקבלות נקודה</div> |
 
 ## 📎 נספחים
 
