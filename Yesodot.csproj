@@ -80,6 +80,8 @@
     <None Include="Ch11\quiz_B.html" />
     <None Include="Ch11\Presentation.html" />
     <None Include="Ch11\Presentation_B.html" />
+    <None Include="Ch11\Presentation_C.html" />
+    <None Include="Ch11\Question_Square.pdf" />
     <None Include="Examples\Methods_Arrays_1.cs" />
     <None Include="Exams\Practice_Exam_1.pdf" />
     <None Include="Exams\Practice_Exam_1_Solution.html" />

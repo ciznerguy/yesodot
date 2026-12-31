@@ -18,6 +18,7 @@
 |  |  |  |  | בקרוב | מערך דו ממדי | 10 |
 | [📝 מבדק](https://ciznerguy.github.io/yesodot/Ch11/quiz_A.html) | [📘 חוברת](https://ciznerguy.github.io/yesodot/Ch11/Summary_Ch11.html) | [💻 קוד](Ch11/Chapter11.cs) | [📁 Ch11](Ch11) | מ-122 עד 126 | מחלקות ועצמים, מבוא ([🎬 מצגת](https://ciznerguy.github.io/yesodot/Ch11/Presentation.html)) | 11א |
 | [📝 מבדק](https://ciznerguy.github.io/yesodot/Ch11/quiz_B.html) | [📘 חוברת](https://ciznerguy.github.io/yesodot/Ch11/Summary_Ch11_B.html) | [💻 קוד](Ch11/Chapter11_B.cs) | [📁 Ch11](Ch11) | מ-127 עד 132 | פעולות בונות, גט וסט ([🎬 מצגת](https://ciznerguy.github.io/yesodot/Ch11/Presentation_B.html)) | 11ב |
+|  |  |  | [📁 Ch11](Ch11) |  | כתיבת מחלקה ([🎬 מצגת](https://ciznerguy.github.io/yesodot/Ch11/Presentation_C.html), [📄 שאלה: מחלקת ריבוע](https://ciznerguy.github.io/yesodot/Ch11/Question_Square.pdf)) | 11ג |
 
 - **חוברת מלווה:** הסבר, דוגמת הרצה ונקודות חשובות לכל דוגמה בקוד. אפשר גם להדפיס אותה מהדפדפן.
 - **מבדק:** בסוף מקבלים ציון ורשימה של הנושאים שכדאי לחזור עליהם.

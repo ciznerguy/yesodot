@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 11ג: כתיבת מחלקה</title>
+<link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&display=swap" rel="stylesheet">
+<style>
+  :root{--chalk:#f3f1e7;--yellow:#ffe27a;--blue:#9fd8ff;--pink:#ffb0b8;--green:#b9f2a6;--orange:#ffc48a}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;overflow:hidden;background:#3b2a1a}
+  body{cursor:pointer;user-select:none}
+  #stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;
+    border:16px solid #7a5230;border-radius:12px;box-shadow:inset 0 0 90px rgba(0,0,0,.55),0 0 40px #0008;
+    background:radial-gradient(ellipse at 22% 28%,#ffffff12,transparent 42%),radial-gradient(ellipse at 76% 68%,#ffffff0e,transparent 46%),#1f4136;
+    color:var(--chalk);font-family:"Gveret Levin","Guttman Yad-Brush","Segoe Print",Arial,sans-serif;overflow:hidden}
+  .slide{position:absolute;inset:0;display:none;direction:ltr}
+  .slide.on{display:block}
+  h1{position:absolute;right:44px;top:18px;font-size:46px;font-weight:400;color:var(--yellow);border-bottom:3px solid #ffe27a90;direction:rtl}
+  .a{position:absolute}
+  .v{opacity:0;transform:scale(.85);transition:opacity .45s,transform .45s,left .95s ease-in-out,top .95s ease-in-out,background .4s,border-color .4s,color .4s;pointer-events:none}
+  .v.on{opacity:1;transform:none}
+  .m,.c{font-family:"Cascadia Mono",Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+  .c{font-size:.8em;color:var(--blue)}
+  .code{font-family:"Cascadia Mono",Consolas,monospace;white-space:pre;direction:ltr}
+  .code div{padding:0 12px;border-radius:7px;transition:background .3s,opacity .4s;opacity:0}
+  .code div.on{opacity:1}
+  .code div.hl{background:#ffe27a33;box-shadow:inset 5px 0 0 var(--yellow)}
+  .kw{color:var(--blue)} .str{color:var(--green)} .num{color:var(--orange)} .com{color:#a9c4b8} .ty{color:var(--yellow)}
+  .txt{direction:rtl;text-align:right;line-height:1.35}
+  .var{border:3px solid var(--chalk);border-radius:10px;background:#00000026;height:66px;display:flex;align-items:center;justify-content:center;font-size:30px}
+  .var>b{position:absolute;bottom:100%;left:0;right:0;text-align:center;font-weight:400;font-size:24px;color:var(--yellow);margin-bottom:3px;white-space:nowrap}
+  .obj{border:3px solid var(--blue);border-radius:18px;background:#9fd8ff1c;padding:6px 16px 10px}
+  .obj>h3{font-weight:400;font-size:25px;color:var(--blue);text-align:center;border-bottom:2px solid #9fd8ff66;margin-bottom:6px;font-family:"Cascadia Mono",Consolas,monospace}
+  .obj .f{display:flex;justify-content:space-between;align-items:center;font-size:27px;line-height:42px}
+  .obj .f span:first-child{color:var(--yellow)}
+  .a i{font-style:normal}
+  .flash{animation:fl 1s}
+  @keyframes fl{0%{background:#ffe27a;color:#1f4136;transform:scale(1.35)}100%{background:transparent}}
+  .f span:last-child,.var i{font-style:normal;border-radius:7px;padding:0 9px;display:inline-block}
+  .cell{border:2px solid #f3f1e7aa;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;background:#1f4136}
+  .bad{border-color:var(--pink)!important;color:var(--pink);background:#5a2b34!important}
+  .good{border-color:var(--green)!important;color:var(--green);background:#2d5a36!important}
+  .zone{border:2px dashed #f3f1e74d;border-radius:20px}
+  .zone>b{position:absolute;top:5px;left:0;right:0;text-align:center;font-weight:400;font-size:25px;color:#f3f1e7b0;direction:rtl}
+  .out{background:#0a0f0d;border:2px solid #f3f1e766;border-radius:10px;padding:8px 18px;font-size:27px;color:var(--green)}
+  .cap{position:absolute;right:44px;left:44px;top:690px;height:125px;direction:rtl;text-align:right;font-size:36px;line-height:1.35;display:flex;align-items:center}
+  .cap>div{border-right:6px solid var(--yellow);padding-right:20px}
+  .y{color:var(--yellow)} .b{color:var(--blue)} .p{color:var(--pink)} .g{color:var(--green)}
+  svg.ar{position:absolute;inset:0;width:1568px;height:868px;pointer-events:none;overflow:visible}
+  svg.ar path{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .75s ease-in-out}
+  svg.ar polygon{opacity:0;transition:opacity .2s .6s}
+  svg.ar .on path{stroke-dashoffset:0} svg.ar .on polygon{opacity:1}
+  .fly{position:absolute;opacity:0;font-size:32px;padding:3px 15px;border-radius:10px;background:var(--yellow);color:#1f4136;z-index:5;pointer-events:none}
+  .still *{transition:none!important;animation:none!important}
+  #count,#more{position:absolute;bottom:8px;font:18px Arial;color:#ffffff80} #count{left:18px;direction:ltr} #more{right:20px}
+  #nav{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:flex;gap:14px;z-index:6}
+  #nav button{font:18px Arial;color:#f3f1e7;background:#00000040;border:2px solid #f3f1e770;border-radius:20px;padding:5px 18px;cursor:pointer}
+  #nav button:hover{border-color:#ffe27a;color:#ffe27a} #nav button:disabled{opacity:.3;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage"><div id="slides"></div><div id="count"></div><div id="more"></div>
+<div id="nav"><button id="prevSlide" type="button">→ שקף קודם</button><button id="nextSlide" type="button">שקף הבא ←</button></div></div>
+<script>
+"use strict";
+/* ---------- כלי בנייה ----------
+   s = השלב שבו האלמנט מופיע, e = השלב שבו הוא נעלם.
+   ערך או מיקום שמשתנה נכתב כאובייקט: { שלב: ערך } */
+const slides = [];
+let H = [];
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const J = o => esc(JSON.stringify(o)).replace(/"/g, "&quot;");
+const rich = s => s.replace(/`([^`]+)`/g, (m, c) => '<bdi class="c" dir="ltr">' + esc(c) + "</bdi>");
+const hl = s => s.replace(/(\/\/.*$)|("[^"]*"|'[^']*')|\b(public|private|class|static|override|if|void|int|double|char|bool|string|new|return|this|true|false)\b|\b(Point|Square|Rectangle)\b|\b(\d+(?:\.\d+)?)\b|([&<>])/g,
+  (m, com, str, kw, ty, num, sym) => com ? '<span class="com">' + esc(com) + "</span>" : str ? '<span class="str">' + esc(str) + "</span>" : kw ? '<span class="kw">' + kw + "</span>" : ty ? '<span class="ty">' + ty + "</span>" : num ? '<span class="num">' + num + "</span>" : esc(sym));
+const at = (o, k) => { let r; for (const n in o) { if (+n <= k) { r = o[n]; } } return r; };
+function pos(x, y, o) {
+  o = o || {};
+  return ' data-s="' + (o.s || 0) + '" data-e="' + (o.e || 999) + '"' + (o.pos ? ' data-pos="' + J(o.pos) + '"' : "") + (o.cls ? ' data-cls="' + J(o.cls) + '"' : "") +
+    ' style="left:' + x + "px;top:" + y + "px;" + (o.w ? "width:" + o.w + "px;" : "") + (o.h ? "height:" + o.h + "px;" : "") + (o.d ? "transition-delay:" + o.d + "ms;" : "") + (o.css || "") + '"';
+}
+const val = v => typeof v === "object" ? "<i data-v=\"" + J(v) + "\"></i>" : "<i>" + esc(v) + "</i>";
+function T(x, y, w, html, o) { o = Object.assign({ w: w }, o); H.push('<div class="a v txt"' + pos(x, y, o) + ">" + rich(html) + "</div>"); }
+function V(x, y, w, name, v, o) { o = Object.assign({ w: w }, o); H.push('<div class="a v var m"' + pos(x, y, o) + "><b>" + name + "</b>" + val(v) + "</div>"); }
+function OBJ(x, y, w, name, fields, o) {
+  o = Object.assign({ w: w }, o);
+  H.push('<div class="a v obj"' + pos(x, y, o) + "><h3>" + name + "</h3>" + fields.map(f => '<div class="f m"><span>' + f[0] + "</span><span" + (typeof f[1] === "object" ? ' data-v="' + J(f[1]) + '"' : "") + ">" + (typeof f[1] === "object" ? "" : esc(f[1])) + "</span></div>").join("") + "</div>");
+}
+function CELL(x, y, w, h, t, o) { o = Object.assign({ w: w, h: h }, o); H.push('<div class="a v cell m"' + pos(x, y, o) + ">" + (typeof t === "object" ? val(t) : esc(t)) + "</div>"); }
+function ZONE(x, y, w, h, t, o) { o = Object.assign({ w: w, h: h }, o); H.push('<div class="a v zone"' + pos(x, y, o) + "><b>" + t + "</b></div>"); }
+function OUT(x, y, w, t, o) { o = Object.assign({ w: w }, o); H.push('<div class="a v out m"' + pos(x, y, o) + ">" + t + "</div>"); }
+/* שורות קוד: [טקסט, שלב הופעה, [שלבים שבהם השורה מודגשת]] */
+function CODE(x, y, size, lines) {
+  H.push('<div class="a code" style="left:' + x + "px;top:" + y + "px;font-size:" + size + "px;line-height:" + Math.round(size * 1.4) + 'px">' +
+    lines.map(l => '<div data-s="' + (l[1] || 0) + '" data-hl="' + J(l[2] || []) + '">' + (hl(l[0]) || " ") + "</div>").join("") + "</div>");
+}
+function ARROW(x1, y1, x2, y2, color, o) {
+  o = o || {};
+  const dx = (x2 - x1) * 0.5, vert = o.vert, bx = vert ? x2 : o.left ? x2 + 14 : x2 - 14, by = vert ? y2 - 14 : y2;
+  const d = vert ? "M" + x1 + " " + y1 + " L" + bx + " " + by : "M" + x1 + " " + y1 + " C" + (x1 + dx) + " " + y1 + "," + (x2 - dx) + " " + y2 + "," + bx + " " + by;
+  const head = o.left ? (x2 + 20) + "," + (y2 - 12) + " " + (x2 + 20) + "," + (y2 + 12) + " " + x2 + "," + y2 : vert ? (x2 - 9) + "," + (y2 - 16) + " " + (x2 + 9) + "," + (y2 - 16) + " " + x2 + "," + y2 : (x2 - 20) + "," + (y2 - 12) + " " + (x2 - 20) + "," + (y2 + 12) + " " + x2 + "," + y2;
+  H.push('<svg class="ar"><g data-s="' + (o.s || 0) + '" data-e="' + (o.e || 999) + '"><path pathLength="1" d="' + d + '" stroke="' + color + '"/><circle cx="' + x1 + '" cy="' + y1 + '" r="7" fill="' + color + '" class="dot" style="opacity:0"/><polygon points="' + head + '" fill="' + color + '"/></g></svg>');
+}
+/* ערך שעף ממקום למקום בזמן השמה */
+function FLY(s, t, x1, y1, x2, y2) { H.push('<div class="fly m" data-fly="' + J([s, x1, y1, x2, y2]) + '">' + esc(t) + "</div>"); }
+function SLIDE(title, caps, build) {
+  H = []; build();
+  const e = document.createElement("section"); e.className = "slide";
+  e.innerHTML = (title ? "<h1>" + rich(title) + "</h1>" : "") + H.join("") + '<div class="cap"></div>';
+  document.getElementById("slides").append(e);
+  slides.push({ el: e, caps: caps, n: caps.length - 1 });
+}
+const YEL = "#ffe27a", PNK = "#ffb0b8", GRN = "#b9f2a6", BLU = "#9fd8ff";
+
+/* ---------- השקפים ---------- */
+SLIDE("", ["", ""], () => {
+  T(184, 130, 1200, '<div style="text-align:center;font-size:52px" class="b">שיעור <span style="font-family:Arial;font-size:.85em">11</span>, חלק ג\'</div>');
+  T(184, 210, 1200, '<div style="text-align:center;font-size:92px;color:var(--yellow)">כותבים מחלקה</div>');
+  T(184, 360, 1200, '<div style="text-align:center;font-size:46px">משאלה במילים למחלקה שלמה: ריבוע</div>');
+  OBJ(360, 500, 230, "Square", [["side", 3]], { s: 1 }); OBJ(670, 500, 230, "Square", [["side", 5]], { s: 1, d: 250 }); OBJ(980, 500, 230, "Square", [["side", 7]], { s: 1, d: 500 });
+});
+
+SLIDE("השאלה: מחלקת ריבוע", [
+  "עד עכשיו השתמשנו במחלקה מוכנה, `Point`. היום <span class='y'>אנחנו כותבים את המחלקה</span>.",
+  "סדר העבודה: קודם <span class='y'>התכונה</span>, ומיד אחריה <span class='y'>הפעולות הבונות</span>. אחר כך כל השאר."], () => {
+  T(50, 100, 1470, '<div style="font-size:35px">כתבו מחלקה בשם `Square` המייצגת <span class="y">ריבוע</span>. לכל ריבוע יש <span class="y">אורך צלע</span>, `side`, מטיפוס `double`.</div>');
+  [["א", "הגדירו את המחלקה ואת התכונה שלה."],
+   ["ב", "כתבו שלוש פעולות בונות: רגילה (מקבלת אורך צלע), מעתיקה (מקבלת ריבוע) וריקה (הצלע היא `1`)."],
+   ["ג", "כתבו את `GetSide` ואת `SetSide`."],
+   ["ד", "כתבו את `GetArea`, המחזירה את שטח הריבוע, ואת `GetPerimeter`, המחזירה את ההיקף."],
+   ["ה", "כתבו את `Enlarge`, המקבלת מספר ומגדילה את הצלע במספר הזה."],
+   ["ו", "כתבו את `ToString`, המחזירה מחרוזת כמו `Square: side = 5`."],
+   ["ז", "כתבו את `IsBigger`, המקבלת ריבוע אחר, ומחזירה `true` אם הריבוע הנוכחי גדול ממנו, אחרת `false`."],
+   ["ח", "כתבו `Main` שבונה שני ריבועים ובודק את הפעולות."]].forEach((r, i) => {
+    T(1450, 208 + i * 58, 70, '<div style="font-size:35px" class="y">' + r[0] + ".</div>");
+    T(50, 208 + i * 58, 1405, '<div style="font-size:33px">' + r[1] + "</div>");
+  });
+});
+
+SLIDE("סעיף א: המחלקה והתכונה", [
+  "פותחים קובץ חדש, `Square.cs`. שם הקובץ כשם המחלקה.",
+  "כותרת המחלקה: `public class` ואחריה השם, <span class='y'>באות גדולה</span>.",
+  "התכונה: `private`, טיפוס ושם. <span class='y'>לכל ריבוע תהיה צלע משלו.</span>",
+  "`private`: רק קוד שבתוך המחלקה ניגש אל `side`. מ-`Main` ניגשים בעזרת הפעולות.",
+  "המחלקה היא <span class='y'>התבנית</span>. עדיין לא נבנה אף ריבוע."], () => {
+  CODE(60, 170, 34, [["public class Square", 1, [1]], ["{", 1], ["    private double side;", 2, [2, 3]], ["", 1], ["    // כאן תבוא הפעולה הבונה", 4], ["}", 1]]);
+  ZONE(800, 120, 720, 520, "התבנית");
+  OBJ(1000, 230, 320, "Square", [["side", "?"]], { s: 2 });
+  CELL(860, 420, 270, 80, "public class", { s: 1, css: "font-size:27px", cls: { 1: "good" } }); CELL(1190, 420, 270, 80, "private side", { s: 2, css: "font-size:27px", cls: { 2: "bad" } });
+  T(860, 510, 270, '<div style="text-align:center;font-size:29px">פתוח לכולם</div>', { s: 1 }); T(1190, 510, 270, '<div style="text-align:center;font-size:29px">סגור מבחוץ</div>', { s: 3 });
+});
+
+SLIDE("סעיף ב: הפעולה הבונה הרגילה", [
+  "כתבנו את התכונה, אבל עדיין אין דרך לתת לה ערך. <span class='y'>בשביל זה כותבים פעולה בונה.</span>",
+  "השם שלה הוא <span class='y'>בדיוק שם המחלקה</span>.",
+  "אין לה טיפוס החזרה. <span class='p'>לא כותבים `void`</span> ולא `double`.",
+  "הפרמטר: הערך שישלחו בסוגריים של `new`.",
+  "התפקיד שלה: <span class='g'>לתת ערך התחלתי לכל תכונה</span>.",
+  "`this.side` היא התכונה של העצם. `side` לבדו הוא הפרמטר."], () => {
+  CODE(60, 150, 32, [["public class Square", 0], ["{", 0], ["    private double side;", 0, [0]], ["", 0], ["    public Square(double side)", 1, [1, 2, 3]], ["    {", 1], ["        this.side = side;", 4, [4, 5]], ["    }", 1], ["}", 0]]);
+  ZONE(800, 120, 720, 520, "בודקים את הכותרת");
+  [["public", "אפשר לקרוא לה מ-`Main`", 1], ["Square", "אותו שם כמו המחלקה", 1], ["(double side)", "מה צריך כדי לבנות ריבוע", 3]].forEach((r, i) => {
+    CELL(840, 190 + i * 100, 260, 70, r[0], { s: r[2], css: "font-size:27px" }); T(1115, 200 + i * 100, 390, '<div style="font-size:31px">' + r[1] + "</div>", { s: r[2] });
+  });
+  CELL(840, 500, 260, 70, "void", { s: 2, css: "font-size:27px", cls: { 2: "bad" } }); T(1115, 510, 390, '<div style="font-size:31px" class="p">אין טיפוס החזרה</div>', { s: 2 });
+});
+
+SLIDE("מה קורה ב-`new Square(5)`", [
+  "עכשיו אפשר לבנות ריבוע. נעקוב אחרי הקוד.",
+  "`new` מקצה מקום לעצם חדש. התכונה עדיין 0.",
+  "הערך 5 נשלח לפרמטר `side`.",
+  "`this.side = side`: <span class='y'>התכונה</span> מקבלת את ערך <span class='b'>הפרמטר</span>.",
+  "הפעולה הבונה הסתיימה: הפרמטר נעלם, וההפניה נשמרת ב-`a`. <span class='g'>הריבוע מוכן.</span>"], () => {
+  CODE(40, 150, 32, [["Square a = new Square(5);", 0, [0, 1, 2, 4]]]);
+  CODE(40, 290, 29, [["public Square(double side)", 0, [2]], ["{", 0], ["    this.side = side;", 0, [3]], ["}", 0]]);
+  ZONE(730, 120, 250, 520, "משתנים"); ZONE(1010, 120, 520, 520, "עצמים");
+  V(765, 230, 180, "a", "", { s: 0 }); V(765, 460, 180, "side  (פרמטר)", { 2: "5" }, { s: 2, e: 4, css: "border-style:dashed" });
+  OBJ(1140, 230, 290, "Square", [["side", { 1: "0", 3: "5" }]], { s: 1, cls: { 4: "good" } });
+  FLY(2, "5", 440, 152, 825, 470); FLY(3, "5", 825, 470, 1350, 282);
+  ARROW(855, 263, 1136, 280, YEL, { s: 4 });
+});
+
+SLIDE("ואם שוכחים `this`?", [
+  "אותה פעולה בונה, אבל בלי `this`. הקוד רץ.",
+  "הפרמטר `side` מקבל 5.",
+  "`side = side`: הפרמטר מקבל את הערך <span class='p'>של עצמו</span>. התכונה לא השתנתה.",
+  "הפרמטר נעלם, והצלע נשארה <span class='p'>0</span>.",
+  "<span class='y'>כשלפרמטר ולתכונה יש אותו שם, חייבים `this`</span> כדי להגיע לתכונה."], () => {
+  CODE(40, 150, 32, [["Square a = new Square(5);", 0, [0, 1]]]);
+  CODE(40, 290, 29, [["public Square(double side)", 0, [1]], ["{", 0], ["    side = side;", 0, [2]], ["}", 0]]);
+  T(420, 362, 80, '<div style="font-size:52px;text-align:center" class="p">✗</div>', { s: 2 });
+  CODE(40, 510, 29, [["    this.side = side;", 4, [4]]]); T(420, 500, 80, '<div style="font-size:52px;text-align:center" class="g">✓</div>', { s: 4 });
+  ZONE(730, 120, 250, 520, "משתנים"); ZONE(1010, 120, 520, 520, "עצמים");
+  V(765, 230, 180, "a", "", { s: 0 }); V(765, 460, 180, "side  (פרמטר)", { 1: "5" }, { s: 1, e: 3, css: "border-style:dashed" });
+  OBJ(1140, 230, 290, "Square", [["side", "0"]], { cls: { 2: "bad" } }); ARROW(855, 263, 1136, 280, YEL, { s: 3 });
+});
+
+SLIDE("סעיף ב: המעתיקה והריקה", [
+  "כתבנו את הפעולה הבונה הרגילה. נשארו עוד שתיים, <span class='y'>עם אותו שם</span> ועם פרמטרים אחרים.",
+  "<span class='g'>המעתיקה</span> מקבלת ריבוע קיים, `other`, ומעתיקה ממנו את הצלע.",
+  "`new Square(a)`: נבנה <span class='g'>עצם חדש ונפרד</span>, עם אותה צלע.",
+  "<span class='p'>הריקה</span> לא מקבלת כלום, ולכן היא קובעת בעצמה את הערך. בשאלה ביקשו `1`.",
+  "`new Square()`: נבנה ריבוע שהצלע שלו היא `1`.",
+  "<span class='y'>הערכים שבסוגריים קובעים</span> איזו פעולה בונה רצה."], () => {
+  CODE(40, 110, 29, [["Square a = new Square(5);", 0, [5]], ["Square b = new Square(a);", 2, [2, 5]], ["Square c = new Square();", 4, [4, 5]]]);
+  CODE(40, 275, 27, [["public Square(Square other)", 1, [1]], ["{", 1], ["    this.side = other.side;", 1, [1, 2]], ["}", 1], ["", 1], ["public Square()", 3, [3]], ["{", 3], ["    this.side = 1;", 3, [3, 4]], ["}", 3]]);
+  ZONE(730, 120, 250, 550, "משתנים"); ZONE(1010, 120, 520, 550, "עצמים");
+  V(765, 215, 180, "a", ""); V(765, 390, 180, "b", "", { s: 2 }); V(765, 565, 180, "c", "", { s: 4 });
+  OBJ(1140, 190, 290, "Square", [["side", 5]]); OBJ(1140, 365, 290, "Square", [["side", { 2: "5" }]], { s: 2, cls: { 2: "good", 3: "" } }); OBJ(1140, 540, 290, "Square", [["side", { 4: "1" }]], { s: 4, cls: { 4: "good", 5: "" } });
+  ARROW(855, 248, 1136, 240, YEL); ARROW(855, 423, 1136, 415, GRN, { s: 2 }); ARROW(855, 598, 1136, 590, PNK, { s: 4 });
+  FLY(2, "5", 1350, 242, 1350, 417); FLY(4, "1", 330, 535, 1350, 592);
+});
+
+SLIDE("מהמילים לכותרת הפעולה", [
+  "הפעולות הבונות מוכנות. עכשיו שאר הפעולות. קודם מחפשים רמזים בשאלה.",
+  "\"המחזירה את השטח\": פעולה <span class='y'>שמחזירה ערך</span>. שטח הוא מספר, ולכן `double`.",
+  "\"מגדילה את הצלע\": פעולה <span class='y'>שמשנה את העצם</span>. לא כתוב \"מחזירה\", ולכן `void`.",
+  "\"המחזירה מחרוזת\": הטיפוס הוא <span class='y'>`string`</span>.",
+  "\"מחזירה true, אחרת false\": הפעולה מחזירה <span class='y'>`bool`</span>."], () => {
+  T(980, 110, 540, '<div style="font-size:36px" class="y">כתוב בשאלה</div>'); T(120, 110, 700, '<div style="font-size:36px;text-align:left" class="y">כותבים במחלקה</div>');
+  [["המחזירה את שטח הריבוע", "public double GetArea()"], ["מגדילה את הצלע", "public void Enlarge(double add)"], ["המחזירה מחרוזת", "public override string ToString()"], ["true אחרת false", "public bool IsBigger(Square other)"]].forEach((r, i) => {
+    const y = 205 + i * 112;
+    T(980, y, 540, '<div style="font-size:38px">' + r[0] + "</div>");
+    ARROW(960, y + 26, 820, y + 26, YEL, { s: i + 1, left: true });
+    CODE(110, y, 30, [[r[1], i + 1, [i + 1]]]);
+  });
+});
+
+SLIDE("סעיף ג: גט וסט", [
+  "`side` סגורה מבחוץ, ולכן כותבים לה `Get` ו-`Set`.",
+  "`GetSide`: <span class='y'>מחזירה</span> `double`, כמו הטיפוס של התכונה. אין לה פרמטרים.",
+  "`SetSide`: `void`, <span class='y'>מקבלת</span> את הערך החדש ושמה אותו בתכונה.",
+  "`SetSide` דומה לפעולה הבונה, אבל היא <span class='g'>משנה ריבוע שכבר קיים</span>."], () => {
+  CODE(60, 150, 33, [["public double GetSide()", 1, [1]], ["{", 1], ["    return this.side;", 1, [1]], ["}", 1], ["", 1], ["public void SetSide(double side)", 2, [2, 3]], ["{", 2], ["    this.side = side;", 2, [2, 3]], ["}", 2]]);
+  ZONE(860, 120, 660, 520, "איך משתמשים");
+  OBJ(1045, 180, 290, "Square", [["side", { 0: "5", 2: "8" }]], { cls: { 3: "good" } });
+  CODE(890, 370, 30, [["double s = a.GetSide();", 1, [1]], ["a.SetSide(8);", 2, [2]]]);
+  T(890, 480, 600, '<div style="font-size:32px">`s` קיבל <span class="m">5</span></div>', { s: 1 }); T(890, 540, 600, '<div style="font-size:32px">הצלע השתנתה ל-<span class="m">8</span></div>', { s: 2 });
+});
+
+SLIDE("סעיף ד: פעולות שמחשבות", [
+  "שטח והיקף לא שומרים כתכונות. <span class='y'>מחשבים אותם מתוך הצלע.</span>",
+  "השטח: צלע כפול צלע. הפעולה <span class='y'>מחזירה</span> את התוצאה.",
+  "ההיקף: ארבע צלעות.",
+  "`a.GetArea()`: בתוך הפעולה, `this` הוא העצם של `a`. 5 כפול 5 הם 25.",
+  "`a.GetPerimeter()`: 4 כפול 5 הם 20. <span class='g'>הריבוע עצמו לא השתנה.</span>",
+  "ולמה בלי פרמטר? <span class='y'>העצם כבר יודע את אורך הצלע שלו.</span>"], () => {
+  CODE(50, 130, 31, [["public double GetArea()", 1, [1, 3]], ["{", 1], ["    return this.side * this.side;", 1, [1, 3]], ["}", 1], ["", 1], ["public double GetPerimeter()", 2, [2, 4]], ["{", 2], ["    return 4 * this.side;", 2, [2, 4]], ["}", 2]]);
+  ZONE(800, 120, 720, 520, "");
+  OBJ(840, 180, 260, "Square", [["side", 5]], { cls: { 4: "good" } });
+  CELL(1210, 170, 200, 200, "", { cls: { 3: "good" } }); T(1210, 376, 200, '<div class="m" style="text-align:center;font-size:30px">5</div>'); T(1420, 245, 60, '<div class="m" style="text-align:center;font-size:30px">5</div>');
+  T(1210, 245, 200, '<div class="m g" style="text-align:center;font-size:40px">25</div>', { s: 3 });
+  OUT(840, 450, 640, "a.GetArea()  →  25", { s: 3 }); OUT(840, 540, 640, "a.GetPerimeter()  →  20", { s: 4 });
+});
+
+SLIDE("סעיף ה: פעולה שמשנה את הריבוע", [
+  "\"מגדילה את הצלע במספר הזה\": צריך <span class='y'>להוסיף</span> לצלע הקיימת.",
+  "הפעולה היא `void`, והיא מקבלת כמה להוסיף.",
+  "`a.Enlarge(2)`: הערך 2 נשלח לפרמטר `add`.",
+  "קודם מחשבים את צד ימין: 5 ועוד 2 הם 7. אחר כך שומרים <span class='y'>בתכונה</span>.",
+  "הצלע היא 7. <span class='g'>הריבוע גדל</span>, ומעכשיו גם השטח שיוחזר יהיה 49.",
+  "ההבדל מ-`SetSide(2)`: היא הייתה <span class='p'>מחליפה</span> את הצלע ב-2."], () => {
+  CODE(40, 140, 32, [["Square a = new Square(5);", 0, [0]], ["a.Enlarge(2);", 2, [2]]]);
+  CODE(40, 290, 28, [["public void Enlarge(double add)", 1, [1, 2]], ["{", 1], ["    this.side = this.side + add;", 1, [3]], ["}", 1]]);
+  ZONE(730, 120, 250, 520, "משתנים"); ZONE(1010, 120, 520, 520, "עצמים");
+  V(765, 220, 180, "a", ""); V(765, 460, 180, "add  (פרמטר)", { 2: "2" }, { s: 2, e: 4, css: "border-style:dashed" });
+  OBJ(1140, 200, 290, "Square", [["side", { 0: "5", 3: "7" }]], { cls: { 4: "good" } });
+  CELL(1215, 380, 140, 140, "5", { e: 3, css: "font-size:32px" }); CELL(1187, 360, 196, 196, "7", { s: 3, css: "font-size:36px", cls: { 3: "good" } });
+  ARROW(855, 253, 1136, 250, YEL); FLY(2, "2", 250, 190, 825, 470); FLY(3, "5 + 2", 825, 470, 1330, 252);
+});
+
+SLIDE("סעיף ו: `ToString`", [
+  "רוצים להדפיס ריבוע: `Console.WriteLine(a)`.",
+  "בלי `ToString` משלנו נקבל רק את <span class='p'>שם המחלקה</span>, ולא את הצלע.",
+  "כותבים `ToString` עם `override`, בדיוק כמו ב-`Point`.",
+  "הפעולה <span class='y'>מחזירה</span> מחרוזת. <span class='p'>היא לא מדפיסה.</span>",
+  "עכשיו `Console.WriteLine(a)` קוראת ל-`ToString` בשבילנו."], () => {
+  CODE(40, 150, 32, [["Square a = new Square(5);", 0, [0]], ["Console.WriteLine(a);", 0, [0, 1, 4]]]);
+  CODE(40, 320, 30, [["public override string ToString()", 2, [2]], ["{", 2], ['    return "Square: side = " + this.side;', 2, [3]], ["}", 2]]);
+  ZONE(860, 120, 660, 520, "הפלט");
+  T(890, 190, 600, '<div style="font-size:32px" class="p">בלי `ToString`</div>', { s: 1 }); OUT(890, 245, 600, "Yesodot.Square", { s: 1, css: "color:var(--pink)" });
+  T(890, 380, 600, '<div style="font-size:32px" class="g">עם `ToString`</div>', { s: 4 }); OUT(890, 435, 600, "Square: side = 5", { s: 4 });
+});
+
+SLIDE("סעיף ז: משווים שני ריבועים", [
+  "הפעולה מקבלת <span class='y'>ריבוע אחר</span>, ולכן הפרמטר הוא מטיפוס `Square`.",
+  "`b.IsBigger(a)`: מי שלפני הנקודה, `b`, הוא <span class='g'>`this`</span>.",
+  "מי שבתוך הסוגריים, `a`, הוא <span class='b'>`other`</span>. מועתקת ההפניה, ולא נבנה ריבוע חדש.",
+  "משווים: `7 > 5`. התנאי מתקיים.",
+  "הפעולה מחזירה `true` ומסתיימת. <span class='g'>`b` גדול מ-`a`.</span>",
+  "ו-`a.IsBigger(b)`? עכשיו `a` הוא `this`. 5 לא גדול מ-7, ולכן יוחזר `false`."], () => {
+  CODE(40, 120, 28, [["Square a = new Square(5);", 0], ["Square b = new Square(7);", 0], ["bool r = b.IsBigger(a);", 1, [1, 2, 4]]]);
+  CODE(40, 275, 26, [["public bool IsBigger(Square other)", 0, [0, 2]], ["{", 0], ["    if (this.side > other.side)", 0, [3]], ["    {", 0], ["        return true;", 0, [4]], ["    }", 0], ["    return false;", 0, [5]], ["}", 0]]);
+  ZONE(730, 120, 250, 550, "משתנים"); ZONE(1010, 120, 520, 550, "עצמים");
+  V(765, 200, 180, "a", ""); V(765, 325, 180, "b", ""); V(765, 450, 180, "other", "", { s: 2, e: 4, css: "border-style:dashed" }); V(765, 575, 180, "r", { 4: "true" }, { s: 1 });
+  OBJ(1140, 190, 290, "Square", [["side", 5]], { cls: { 2: "" } }); OBJ(1140, 400, 290, "Square", [["side", 7]], { cls: { 4: "good" } });
+  T(1435, 440, 95, '<div class="m g" style="text-align:center;font-size:25px">this</div>', { s: 1, e: 5 });
+  ARROW(855, 233, 1136, 225, YEL); ARROW(855, 358, 1136, 435, PNK); ARROW(855, 483, 1136, 265, BLU, { s: 2, e: 4 });
+  FLY(4, "true", 270, 420, 815, 582);
+});
+
+SLIDE("המחלקה השלמה", [
+  "זו כל המחלקה `Square`. הסדר המקובל: תכונות, פעולות בונות, ואחריהן שאר הפעולות.",
+  "<span class='y'>תכונה אחת</span>, `private`.",
+  "<span class='y'>שלוש פעולות בונות</span>: רגילה, מעתיקה וריקה. לכולן אין טיפוס החזרה.",
+  "<span class='y'>פעולות שמחזירות ערך</span>: העצם לא משתנה.",
+  "<span class='y'>פעולות שמשנות את העצם</span>: `void`."], () => {
+  CODE(40, 90, 21, [["public class Square",0],["{",0],["    private double side;",0,[1]],["",0],["    public Square(double side)",0,[2]],["    {",0],["        this.side = side;",0,[2]],["    }",0],["",0],["    public Square(Square other)",0,[2]],["    {",0],["        this.side = other.side;",0,[2]],["    }",0],["",0],["    public Square()",0,[2]],["    {",0],["        this.side = 1;",0,[2]],["    }",0]]);
+  CODE(500, 90, 21, [["    public double GetSide()",0,[3]],["    {",0],["        return this.side;",0,[3]],["    }",0],["",0],["    public void SetSide(double side)",0,[4]],["    {",0],["        this.side = side;",0,[4]],["    }",0],["",0],["    public double GetArea()",0,[3]],["    {",0],["        return this.side * this.side;",0,[3]],["    }",0],["",0],["    public double GetPerimeter()",0,[3]],["    {",0],["        return 4 * this.side;",0,[3]],["    }",0]]);
+  CODE(990, 90, 20, [["    public void Enlarge(double add)",0,[4]],["    {",0],["        this.side = this.side + add;",0,[4]],["    }",0],["",0],["    public override string ToString()",0,[3]],["    {",0],["        return \"Square: side = \"",0,[3]],["            + this.side;",0,[3]],["    }",0],["",0],["    public bool IsBigger(Square other)",0,[3]],["    {",0],["        if (this.side > other.side)",0,[3]],["        {",0,[3]],["            return true;",0,[3]],["        }",0,[3]],["        return false;",0,[3]],["    }",0],["}",0]]);
+});
+
+SLIDE("סעיף ח: בודקים ב-`Main`", [
+  "`Main` נמצאת <span class='y'>בקובץ אחר</span>, `Program.cs`. בונים שני ריבועים.",
+  "השטח של `a`: 25.",
+  "`b.Enlarge(4)`: הצלע של `b` הופכת מ-3 ל-7. <span class='g'>`a` לא השתנה.</span>",
+  "מדפיסים את `b`, ו-`ToString` נותנת את המחרוזת.",
+  "`b` גדול מ-`a`, ולכן מודפס `True`.",
+  "<span class='y'>בדקנו כל סוג של פעולה.</span> כך יודעים שהמחלקה עובדת."], () => {
+  CODE(40, 140, 29, [["Square a = new Square(5);", 0, [0]], ["Square b = new Square(3);", 0, [0]], ["", 0], ["Console.WriteLine(a.GetArea());", 0, [1]], ["b.Enlarge(4);", 0, [2]], ["Console.WriteLine(b);", 0, [3]], ["Console.WriteLine(b.IsBigger(a));", 0, [4]]]);
+  ZONE(730, 120, 250, 550, "משתנים"); ZONE(1010, 120, 520, 550, "עצמים");
+  V(765, 235, 180, "a", ""); V(765, 480, 180, "b", "");
+  OBJ(1140, 220, 290, "Square", [["side", 5]], { cls: { 1: "good", 2: "" } }); OBJ(1140, 465, 290, "Square", [["side", { 0: "3", 2: "7" }]], { cls: { 2: "good", 3: "" } });
+  ARROW(855, 268, 1136, 270, YEL); ARROW(855, 513, 1136, 515, PNK); FLY(2, "3 + 4", 230, 300, 1330, 517);
+  OUT(40, 480, 480, '<span data-v="' + J({ 0: "", 1: "25" }) + '"></span><br><span data-v="' + J({ 0: "", 3: "Square: side = 7" }) + '"></span><br><span data-v="' + J({ 0: "", 4: "True" }) + '"></span>', { css: "min-height:130px" });
+});
+
+SLIDE("מצאו את השגיאה", [
+  "בכל שורה יש שגיאה אחת. שורות 1 עד 3 הן כותרות בתוך המחלקה, ושורה 4 ב-`Main`.",
+  "לפעולה בונה <span class='y'>אין טיפוס החזרה</span>, גם לא `void`.",
+  "הפעולה מחזירה את השטח, ולכן הטיפוס הוא <span class='g'>`double`</span> ולא `void`.",
+  "פעולה של עצם נכתבת <span class='p'>בלי `static`</span>. בפעולה סטטית אין `this`.",
+  "`side` היא `private`. מ-`Main` משנים אותה בעזרת <span class='g'>`SetSide`</span>."], () => {
+  [["public void Square(double side)", "public Square(double side)"], ["public void GetArea()", "public double GetArea()"], ["public static double GetArea()", "public double GetArea()"], ["a.side = 8;", "a.SetSide(8);"]].forEach((r, i) => {
+    const y = 150 + i * 130;
+    T(40, y - 4, 60, '<div class="y m" style="text-align:center;font-size:34px">' + (i + 1) + "</div>");
+    CODE(110, y, 30, [[r[0], 0, [i + 1]]]);
+    T(710, y - 12, 80, '<div class="p" style="text-align:center;font-size:52px">✗</div>', { s: i + 1 });
+    CODE(850, y, 30, [[r[1], i + 1, []]]);
+    T(1430, y - 12, 80, '<div class="g" style="text-align:center;font-size:52px">✓</div>', { s: i + 1 });
+  });
+});
+
+SLIDE("עכשיו לבד: מחלקת מלבן", [
+  "כתבו את המחלקה במחברת, לפי אותם שלבים.",
+  "רמז: שתי תכונות, ולכן הפעולה הבונה <span class='y'>מקבלת שני ערכים</span> ונותנת ערך <span class='y'>לשתיהן</span>.",
+  "רמז לסעיף ה: מלבן הוא ריבוע כאשר <span class='y'>הרוחב שווה לגובה</span>."], () => {
+  T(50, 105, 1470, '<div style="font-size:36px">כתבו מחלקה בשם `Rectangle` המייצגת <span class="y">מלבן</span>. לכל מלבן יש <span class="y">רוחב</span>, `width`, ו<span class="y">גובה</span>, `height`, מטיפוס `double`.</div>');
+  [["א", "הגדירו את המחלקה ואת התכונות."], ["ב", "כתבו פעולה בונה המקבלת רוחב וגובה."], ["ג", "כתבו `Get` ו-`Set` לכל תכונה."], ["ד", "כתבו את `GetArea`, המחזירה את השטח, ואת `GetPerimeter`, המחזירה את ההיקף."], ["ה", "כתבו את `IsSquare`, המחזירה `true` אם המלבן הוא ריבוע, אחרת `false`."], ["ו", "כתבו את `ToString`, ו-`Main` שבונה שני מלבנים ובודק את הפעולות."]].forEach((r, i) => {
+    T(1450, 235 + i * 70, 70, '<div style="font-size:37px" class="y">' + r[0] + ".</div>"); T(50, 235 + i * 70, 1405, '<div style="font-size:35px">' + r[1] + "</div>");
+  });
+});
+
+SLIDE("סיכום", ["", "", "", "", ""], () => {
+  [["<span class='y'>קוראים את השאלה</span>: מה יש לעצם? מה הוא יודע לעשות?", 0],
+   ["<span class='y'>תכונות</span>: `private`. מחוץ למחלקה ניגשים אליהן בעזרת פעולות.", 1],
+   ["<span class='y'>פעולה בונה</span>: כשם המחלקה, בלי טיפוס החזרה, עם `this`.", 2],
+   ["<span class='y'>\"מחזירה\"</span>: טיפוס ו-`return`. <span class='y'>\"משנה\"</span>: `void`.", 3],
+   ["<span class='y'>בודקים ב-`Main`</span>: בונים כמה עצמים ומפעילים כל פעולה.", 4]].forEach((l, i) => T(100, 140 + i * 118, 1400, '<div style="font-size:46px">' + l[0] + "</div>", { s: l[1] }));
+});
+
+/* ---------- מנוע ---------- */
+const stage = document.getElementById("stage");
+let cur = 0, step = 0, pending = null, timer = 0, anims = [];
+function setValues(s, k, flash) {
+  s.el.querySelectorAll("[data-v]").forEach(n => {
+    const v = at(JSON.parse(n.dataset.v), k), t = v === undefined ? "" : v;
+    if (n.textContent !== t) { n.textContent = t; n.classList.remove("flash"); if (flash && t !== "") { void n.offsetWidth; n.classList.add("flash"); } }
+  });
+}
+function render(k, forward) {
+  settle();
+  const s = slides[cur]; step = k;
+  stage.classList.toggle("still", !forward);
+  s.el.querySelectorAll("[data-s]").forEach(n => {
+    const on = k >= +n.dataset.s && k < +(n.dataset.e || 999);
+    n.classList.toggle("on", on);
+    const dot = n.querySelector && n.querySelector(".dot"); if (dot) { dot.style.opacity = on ? 1 : 0; }
+    if (n.dataset.hl) { n.classList.toggle("hl", JSON.parse(n.dataset.hl).includes(k)); }
+    if (n.dataset.pos) { const p = at(JSON.parse(n.dataset.pos), k); n.style.left = p[0] + "px"; n.style.top = p[1] + "px"; }
+    if (n.dataset.cls) { const c = at(JSON.parse(n.dataset.cls), k); n.classList.toggle("bad", c === "bad"); n.classList.toggle("good", c === "good"); }
+  });
+  const cap = s.el.querySelector(".cap"), t = s.caps[k];
+  cap.innerHTML = t ? "<div>" + rich(t) + "</div>" : "";
+  if (forward && t) { cap.firstChild.animate([{ clipPath: "inset(-10% 0 -10% 100%)" }, { clipPath: "inset(-10% -2% -10% 0)" }], { duration: Math.min(1100, 250 + t.length * 9) }); }
+  const flies = forward ? [...s.el.querySelectorAll("[data-fly]")].filter(n => JSON.parse(n.dataset.fly)[0] === k) : [];
+  if (flies.length) {
+    flies.forEach(n => { const f = JSON.parse(n.dataset.fly); n.style.left = f[1] + "px"; n.style.top = f[2] + "px";
+      const dx = f[3] - f[1], dy = f[4] - f[2];
+      anims.push(n.animate([{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "scale(1.15)", offset: .2 }, { opacity: 1, transform: "translate(" + dx / 2 + "px," + (dy / 2 - 40) + "px) scale(1.15)", offset: .6 }, { opacity: 1, transform: "translate(" + dx + "px," + dy + "px)" }], { duration: 1200, easing: "ease-in-out" })); });
+    pending = () => setValues(s, k, true);
+    timer = setTimeout(settle, 1200);
+  } else { setValues(s, k, forward); }
+  document.getElementById("count").textContent = (cur + 1) + " / " + slides.length;
+  document.getElementById("more").textContent = k === s.n && cur < slides.length - 1 ? "● לחיצה לשקף הבא" : "";
+  document.getElementById("prevSlide").disabled = cur === 0;
+  document.getElementById("nextSlide").disabled = cur === slides.length - 1;
+}
+function settle() { clearTimeout(timer); anims.forEach(a => a.cancel()); anims = []; if (pending) { const p = pending; pending = null; p(); return true; } return false; }
+function show(i, k, forward) {
+  settle(); slides[cur].el.classList.remove("on"); cur = i;
+  const e = slides[cur].el; stage.classList.add("still"); e.querySelectorAll(".on").forEach(n => n.classList.remove("on")); e.classList.add("on"); void e.offsetWidth;
+  render(k, forward);
+}
+function next() { if (settle()) { return; } if (step < slides[cur].n) { render(step + 1, true); } else if (cur < slides.length - 1) { show(cur + 1, 0, true); } }
+function back() { settle(); if (step > 0) { render(step - 1, false); } else if (cur > 0) { show(cur - 1, slides[cur - 1].n, false); } }
+function fit() { stage.style.transform = "translate(-50%,-50%) scale(" + Math.min(innerWidth / 1600, innerHeight / 900) + ")"; }
+addEventListener("resize", fit); fit();
+const nav = document.getElementById("nav");
+nav.addEventListener("click", e => e.stopPropagation()); nav.addEventListener("mousedown", e => e.preventDefault());
+document.getElementById("prevSlide").onclick = () => { if (cur > 0) { show(cur - 1, slides[cur - 1].n, false); } };
+document.getElementById("nextSlide").onclick = () => { if (cur < slides.length - 1) { show(cur + 1, 0, true); } };
+addEventListener("click", next);
+addEventListener("contextmenu", e => { e.preventDefault(); back(); });
+addEventListener("keydown", e => {
+  if (e.repeat) { return; }
+  if (["ArrowLeft", "ArrowDown", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); next(); }
+  else if (["ArrowRight", "ArrowUp", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); back(); }
+  else if (e.key === "Home") { show(0, 0, true); }
+  else if (e.code === "KeyF") { if (document.fullscreenElement) { document.exitFullscreen(); } else { document.documentElement.requestFullscreen(); } }
+});
+const jump = /^#(\d+)(?:\.(\d+))?$/.exec(location.hash);
+if (jump) { const i = Math.min(slides.length, Math.max(1, +jump[1])) - 1; show(i, jump[2] === undefined ? slides[i].n : Math.min(slides[i].n, +jump[2]), false); }
+else { show(0, 0, true); }
+</script>
+</body>
+</html>
