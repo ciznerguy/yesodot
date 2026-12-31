@@ -12,7 +12,7 @@
 | [📝 מבדק](https://ciznerguy.github.io/yesodot/Ch3_4/quiz.html) | [📘 חוברת](https://ciznerguy.github.io/yesodot/Ch3_4/Summary_Ch3_4.html) | [💻 קוד](Ch3_4/Chapter3_4.cs) | [📁 Ch3_4](Ch3_4) | מ-21 עד 40 | הספרייה המתמטית ומחלקת אקראי, משפטי תנאי | 3–4 |
 | [📝 מבדק](https://ciznerguy.github.io/yesodot/Ch5/quiz.html) | [📘 חוברת](https://ciznerguy.github.io/yesodot/Ch5/Summary_Ch5.html) | [💻 קוד](Ch5/Chapter5.cs) | [📁 Ch5](Ch5) | מ-41 עד 52 | לולאות | 5 |
 | [📝 מבדק](https://ciznerguy.github.io/yesodot/Ch6/quiz.html) | [📘 חוברת](https://ciznerguy.github.io/yesodot/Ch6/Summary_Ch6.html) | [💻 קוד](Ch6/Chapter6.cs) | [📁 Ch6](Ch6) | מ-53 עד 65 | לולאת While | 6 |
-| [📝 מבדק](https://ciznerguy.github.io/yesodot/Ch7/quiz.html) | [📘 חוברת](https://ciznerguy.github.io/yesodot/Ch7/Summary_Ch7.html) | [💻 קוד](Ch7/Chapter7.cs) | [📁 Ch7](Ch7) | מ-66 עד 84 | פעולות | 7 |
+| [📝 מבדק](https://ciznerguy.github.io/yesodot/Ch7/quiz.html) | [📘 חוברת](https://ciznerguy.github.io/yesodot/Ch7/Summary_Ch7.html) | [💻 קוד](Ch7/Chapter7.cs) | [📁 Ch7](Ch7) | מ-66 עד 84 | פעולות ([🎥 סרטון](https://ciznerguy.github.io/yesodot/Ch7/Video_Methods.mp4)) | 7 |
 | [📝 מבדק](https://ciznerguy.github.io/yesodot/Ch8/quiz.html) | [📘 חוברת](https://ciznerguy.github.io/yesodot/Ch8/Summary_Ch8.html) | [💻 קוד](Ch8/Chapter8.cs) | [📁 Ch8](Ch8) | מ-85 עד 100 | מחרוזות | 8 |
 | [📝 מבדק](https://ciznerguy.github.io/yesodot/Ch9/quiz.html) | [📘 חוברת](https://ciznerguy.github.io/yesodot/Ch9/Summary_Ch9.html) | [💻 קוד](Ch9/Chapter9.cs) | [📁 Ch9](Ch9) | מ-101 עד 121 | מערך חד ממדי | 9 |
 |  |  |  |  | בקרוב | מערך דו ממדי | 10 |
