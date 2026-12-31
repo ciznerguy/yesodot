@@ -132,7 +132,7 @@ SLIDE("השאלה: מחלקת ריבוע", [
    ["ה", "כתבו את `Enlarge`, המקבלת מספר ומגדילה את הצלע במספר הזה."],
    ["ו", "כתבו את `ToString`, המחזירה מחרוזת כמו `Square: side = 5`."],
    ["ז", "כתבו את `IsBigger`, המקבלת ריבוע אחר, ומחזירה `true` אם הריבוע הנוכחי גדול ממנו, אחרת `false`."],
-   ["ח", "כתבו `Main` שבונה שני ריבועים ובודק את הפעולות."]].forEach((r, i) => {
+   ["ח", "כתבו `Main` שבונה שלושה ריבועים, אחד מהם בעזרת הפעולה המעתיקה, ובודק את הפעולות."]].forEach((r, i) => {
     T(1450, 208 + i * 58, 70, '<div style="font-size:35px" class="y">' + r[0] + ".</div>");
     T(50, 208 + i * 58, 1405, '<div style="font-size:33px">' + r[1] + "</div>");
   });
@@ -171,13 +171,13 @@ SLIDE("מה קורה ב-`new Square(5)`", [
   "`new` מקצה מקום לעצם חדש. התכונה עדיין 0.",
   "הערך 5 נשלח לפרמטר `side`.",
   "`this.side = side`: <span class='y'>התכונה</span> מקבלת את ערך <span class='b'>הפרמטר</span>.",
-  "הפעולה הבונה הסתיימה: הפרמטר נעלם, וההפניה נשמרת ב-`a`. <span class='g'>הריבוע מוכן.</span>"], () => {
-  CODE(40, 150, 32, [["Square a = new Square(5);", 0, [0, 1, 2, 4]]]);
+  "הפעולה הבונה הסתיימה: הפרמטר נעלם, וההפניה נשמרת ב-`garden`. <span class='g'>הריבוע מוכן.</span>"], () => {
+  CODE(40, 150, 32, [["Square garden = new Square(5);", 0, [0, 1, 2, 4]]]);
   CODE(40, 290, 29, [["public Square(double side)", 0, [2]], ["{", 0], ["    this.side = side;", 0, [3]], ["}", 0]]);
   ZONE(730, 120, 250, 520, "משתנים"); ZONE(1010, 120, 520, 520, "עצמים");
-  V(765, 230, 180, "a", "", { s: 0 }); V(765, 460, 180, "side  (פרמטר)", { 2: "5" }, { s: 2, e: 4, css: "border-style:dashed" });
+  V(765, 230, 180, "garden", "", { s: 0 }); V(765, 460, 180, "side  (פרמטר)", { 2: "5" }, { s: 2, e: 4, css: "border-style:dashed" });
   OBJ(1140, 230, 290, "Square", [["side", { 1: "0", 3: "5" }]], { s: 1, cls: { 4: "good" } });
-  FLY(2, "5", 440, 152, 825, 470); FLY(3, "5", 825, 470, 1350, 282);
+  FLY(2, "5", 534, 152, 825, 470); FLY(3, "5", 825, 470, 1350, 282);
   ARROW(855, 263, 1136, 280, YEL, { s: 4 });
 });
 
@@ -187,26 +187,26 @@ SLIDE("ואם שוכחים `this`?", [
   "`side = side`: הפרמטר מקבל את הערך <span class='p'>של עצמו</span>. התכונה לא השתנתה.",
   "הפרמטר נעלם, והצלע נשארה <span class='p'>0</span>.",
   "<span class='y'>כשלפרמטר ולתכונה יש אותו שם, חייבים `this`</span> כדי להגיע לתכונה."], () => {
-  CODE(40, 150, 32, [["Square a = new Square(5);", 0, [0, 1]]]);
+  CODE(40, 150, 32, [["Square garden = new Square(5);", 0, [0, 1]]]);
   CODE(40, 290, 29, [["public Square(double side)", 0, [1]], ["{", 0], ["    side = side;", 0, [2]], ["}", 0]]);
   T(420, 362, 80, '<div style="font-size:52px;text-align:center" class="p">✗</div>', { s: 2 });
   CODE(40, 510, 29, [["    this.side = side;", 4, [4]]]); T(420, 500, 80, '<div style="font-size:52px;text-align:center" class="g">✓</div>', { s: 4 });
   ZONE(730, 120, 250, 520, "משתנים"); ZONE(1010, 120, 520, 520, "עצמים");
-  V(765, 230, 180, "a", "", { s: 0 }); V(765, 460, 180, "side  (פרמטר)", { 1: "5" }, { s: 1, e: 3, css: "border-style:dashed" });
+  V(765, 230, 180, "garden", "", { s: 0 }); V(765, 460, 180, "side  (פרמטר)", { 1: "5" }, { s: 1, e: 3, css: "border-style:dashed" });
   OBJ(1140, 230, 290, "Square", [["side", "0"]], { cls: { 2: "bad" } }); ARROW(855, 263, 1136, 280, YEL, { s: 3 });
 });
 
 SLIDE("סעיף ב: המעתיקה והריקה", [
   "כתבנו את הפעולה הבונה הרגילה. נשארו עוד שתיים, <span class='y'>עם אותו שם</span> ועם פרמטרים אחרים.",
   "<span class='g'>המעתיקה</span> מקבלת ריבוע קיים, `other`, ומעתיקה ממנו את הצלע.",
-  "`new Square(a)`: נבנה <span class='g'>עצם חדש ונפרד</span>, עם אותה צלע.",
+  "`new Square(garden)`: נבנה <span class='g'>עצם חדש ונפרד</span>, עם אותה צלע.",
   "<span class='p'>הריקה</span> לא מקבלת כלום, ולכן היא קובעת בעצמה את הערך. בשאלה ביקשו `1`.",
   "`new Square()`: נבנה ריבוע שהצלע שלו היא `1`.",
   "<span class='y'>הערכים שבסוגריים קובעים</span> איזו פעולה בונה רצה."], () => {
-  CODE(40, 110, 29, [["Square a = new Square(5);", 0, [5]], ["Square b = new Square(a);", 2, [2, 5]], ["Square c = new Square();", 4, [4, 5]]]);
+  CODE(40, 110, 28, [["Square garden = new Square(5);", 0, [5]], ["Square gardenCopy = new Square(garden);", 2, [2, 5]], ["Square tile = new Square();", 4, [4, 5]]]);
   CODE(40, 275, 27, [["public Square(Square other)", 1, [1]], ["{", 1], ["    this.side = other.side;", 1, [1, 2]], ["}", 1], ["", 1], ["public Square()", 3, [3]], ["{", 3], ["    this.side = 1;", 3, [3, 4]], ["}", 3]]);
   ZONE(730, 120, 250, 550, "משתנים"); ZONE(1010, 120, 520, 550, "עצמים");
-  V(765, 215, 180, "a", ""); V(765, 390, 180, "b", "", { s: 2 }); V(765, 565, 180, "c", "", { s: 4 });
+  V(765, 215, 180, "garden", ""); V(765, 390, 180, "gardenCopy", "", { s: 2 }); V(765, 565, 180, "tile", "", { s: 4 });
   OBJ(1140, 190, 290, "Square", [["side", 5]]); OBJ(1140, 365, 290, "Square", [["side", { 2: "5" }]], { s: 2, cls: { 2: "good", 3: "" } }); OBJ(1140, 540, 290, "Square", [["side", { 4: "1" }]], { s: 4, cls: { 4: "good", 5: "" } });
   ARROW(855, 248, 1136, 240, YEL); ARROW(855, 423, 1136, 415, GRN, { s: 2 }); ARROW(855, 598, 1136, 590, PNK, { s: 4 });
   FLY(2, "5", 1350, 242, 1350, 417); FLY(4, "1", 330, 535, 1350, 592);
@@ -235,48 +235,48 @@ SLIDE("סעיף ג: גט וסט", [
   CODE(60, 150, 33, [["public double GetSide()", 1, [1]], ["{", 1], ["    return this.side;", 1, [1]], ["}", 1], ["", 1], ["public void SetSide(double side)", 2, [2, 3]], ["{", 2], ["    this.side = side;", 2, [2, 3]], ["}", 2]]);
   ZONE(860, 120, 660, 520, "איך משתמשים");
   OBJ(1045, 180, 290, "Square", [["side", { 0: "5", 2: "8" }]], { cls: { 3: "good" } });
-  CODE(890, 370, 30, [["double s = a.GetSide();", 1, [1]], ["a.SetSide(8);", 2, [2]]]);
-  T(890, 480, 600, '<div style="font-size:32px">`s` קיבל <span class="m">5</span></div>', { s: 1 }); T(890, 540, 600, '<div style="font-size:32px">הצלע השתנתה ל-<span class="m">8</span></div>', { s: 2 });
+  CODE(890, 370, 27, [["double gardenSide = garden.GetSide();", 1, [1]], ["garden.SetSide(8);", 2, [2]]]);
+  T(890, 480, 600, '<div style="font-size:32px">`gardenSide` קיבל <span class="m">5</span></div>', { s: 1 }); T(890, 540, 600, '<div style="font-size:32px">הצלע השתנתה ל-<span class="m">8</span></div>', { s: 2 });
 });
 
 SLIDE("סעיף ד: פעולות שמחשבות", [
   "שטח והיקף לא שומרים כתכונות. <span class='y'>מחשבים אותם מתוך הצלע.</span>",
   "השטח: צלע כפול צלע. הפעולה <span class='y'>מחזירה</span> את התוצאה.",
   "ההיקף: ארבע צלעות.",
-  "`a.GetArea()`: בתוך הפעולה, `this` הוא העצם של `a`. 5 כפול 5 הם 25.",
-  "`a.GetPerimeter()`: 4 כפול 5 הם 20. <span class='g'>הריבוע עצמו לא השתנה.</span>",
+  "`garden.GetArea()`: בתוך הפעולה, `this` הוא העצם של `garden`. 5 כפול 5 הם 25.",
+  "`garden.GetPerimeter()`: 4 כפול 5 הם 20. <span class='g'>הריבוע עצמו לא השתנה.</span>",
   "ולמה בלי פרמטר? <span class='y'>העצם כבר יודע את אורך הצלע שלו.</span>"], () => {
   CODE(50, 130, 31, [["public double GetArea()", 1, [1, 3]], ["{", 1], ["    return this.side * this.side;", 1, [1, 3]], ["}", 1], ["", 1], ["public double GetPerimeter()", 2, [2, 4]], ["{", 2], ["    return 4 * this.side;", 2, [2, 4]], ["}", 2]]);
   ZONE(800, 120, 720, 520, "");
   OBJ(840, 180, 260, "Square", [["side", 5]], { cls: { 4: "good" } });
   CELL(1210, 170, 200, 200, "", { cls: { 3: "good" } }); T(1210, 376, 200, '<div class="m" style="text-align:center;font-size:30px">5</div>'); T(1420, 245, 60, '<div class="m" style="text-align:center;font-size:30px">5</div>');
   T(1210, 245, 200, '<div class="m g" style="text-align:center;font-size:40px">25</div>', { s: 3 });
-  OUT(840, 450, 640, "a.GetArea()  →  25", { s: 3 }); OUT(840, 540, 640, "a.GetPerimeter()  →  20", { s: 4 });
+  OUT(840, 450, 640, "garden.GetArea()  →  25", { s: 3 }); OUT(840, 540, 640, "garden.GetPerimeter()  →  20", { s: 4 });
 });
 
 SLIDE("סעיף ה: פעולה שמשנה את הריבוע", [
   "\"מגדילה את הצלע במספר הזה\": צריך <span class='y'>להוסיף</span> לצלע הקיימת.",
   "הפעולה היא `void`, והיא מקבלת כמה להוסיף.",
-  "`a.Enlarge(2)`: הערך 2 נשלח לפרמטר `add`.",
+  "`garden.Enlarge(2)`: הערך 2 נשלח לפרמטר `add`.",
   "קודם מחשבים את צד ימין: 5 ועוד 2 הם 7. אחר כך שומרים <span class='y'>בתכונה</span>.",
   "הצלע היא 7. <span class='g'>הריבוע גדל</span>, ומעכשיו גם השטח שיוחזר יהיה 49.",
   "ההבדל מ-`SetSide(2)`: היא הייתה <span class='p'>מחליפה</span> את הצלע ב-2."], () => {
-  CODE(40, 140, 32, [["Square a = new Square(5);", 0, [0]], ["a.Enlarge(2);", 2, [2]]]);
+  CODE(40, 140, 32, [["Square garden = new Square(5);", 0, [0]], ["garden.Enlarge(2);", 2, [2]]]);
   CODE(40, 290, 28, [["public void Enlarge(double add)", 1, [1, 2]], ["{", 1], ["    this.side = this.side + add;", 1, [3]], ["}", 1]]);
   ZONE(730, 120, 250, 520, "משתנים"); ZONE(1010, 120, 520, 520, "עצמים");
-  V(765, 220, 180, "a", ""); V(765, 460, 180, "add  (פרמטר)", { 2: "2" }, { s: 2, e: 4, css: "border-style:dashed" });
+  V(765, 220, 180, "garden", ""); V(765, 460, 180, "add  (פרמטר)", { 2: "2" }, { s: 2, e: 4, css: "border-style:dashed" });
   OBJ(1140, 200, 290, "Square", [["side", { 0: "5", 3: "7" }]], { cls: { 4: "good" } });
   CELL(1215, 380, 140, 140, "5", { e: 3, css: "font-size:32px" }); CELL(1187, 360, 196, 196, "7", { s: 3, css: "font-size:36px", cls: { 3: "good" } });
-  ARROW(855, 253, 1136, 250, YEL); FLY(2, "2", 250, 190, 825, 470); FLY(3, "5 + 2", 825, 470, 1330, 252);
+  ARROW(855, 253, 1136, 250, YEL); FLY(2, "2", 344, 190, 825, 470); FLY(3, "5 + 2", 825, 470, 1330, 252);
 });
 
 SLIDE("סעיף ו: `ToString`", [
-  "רוצים להדפיס ריבוע: `Console.WriteLine(a)`.",
+  "רוצים להדפיס ריבוע: `Console.WriteLine(garden)`.",
   "בלי `ToString` משלנו נקבל רק את <span class='p'>שם המחלקה</span>, ולא את הצלע.",
   "כותבים `ToString` עם `override`, בדיוק כמו ב-`Point`.",
   "הפעולה <span class='y'>מחזירה</span> מחרוזת. <span class='p'>היא לא מדפיסה.</span>",
-  "עכשיו `Console.WriteLine(a)` קוראת ל-`ToString` בשבילנו."], () => {
-  CODE(40, 150, 32, [["Square a = new Square(5);", 0, [0]], ["Console.WriteLine(a);", 0, [0, 1, 4]]]);
+  "עכשיו `Console.WriteLine(garden)` קוראת ל-`ToString` בשבילנו."], () => {
+  CODE(40, 150, 32, [["Square garden = new Square(5);", 0, [0]], ["Console.WriteLine(garden);", 0, [0, 1, 4]]]);
   CODE(40, 320, 30, [["public override string ToString()", 2, [2]], ["{", 2], ['    return "Square: side = " + this.side;', 2, [3]], ["}", 2]]);
   ZONE(860, 120, 660, 520, "הפלט");
   T(890, 190, 600, '<div style="font-size:32px" class="p">בלי `ToString`</div>', { s: 1 }); OUT(890, 245, 600, "Yesodot.Square", { s: 1, css: "color:var(--pink)" });
@@ -285,15 +285,15 @@ SLIDE("סעיף ו: `ToString`", [
 
 SLIDE("סעיף ז: משווים שני ריבועים", [
   "הפעולה מקבלת <span class='y'>ריבוע אחר</span>, ולכן הפרמטר הוא מטיפוס `Square`.",
-  "`b.IsBigger(a)`: מי שלפני הנקודה, `b`, הוא <span class='g'>`this`</span>.",
-  "מי שבתוך הסוגריים, `a`, הוא <span class='b'>`other`</span>. מועתקת ההפניה, ולא נבנה ריבוע חדש.",
+  "`pool.IsBigger(garden)`: מי שלפני הנקודה, `pool`, הוא <span class='g'>`this`</span>.",
+  "מי שבתוך הסוגריים, `garden`, הוא <span class='b'>`other`</span>. מועתקת ההפניה, ולא נבנה ריבוע חדש.",
   "משווים: `7 > 5`. התנאי מתקיים.",
-  "הפעולה מחזירה `true` ומסתיימת. <span class='g'>`b` גדול מ-`a`.</span>",
-  "ו-`a.IsBigger(b)`? עכשיו `a` הוא `this`. 5 לא גדול מ-7, ולכן יוחזר `false`."], () => {
-  CODE(40, 120, 28, [["Square a = new Square(5);", 0], ["Square b = new Square(7);", 0], ["bool r = b.IsBigger(a);", 1, [1, 2, 4]]]);
+  "הפעולה מחזירה `true` ומסתיימת. <span class='g'>הריבוע `pool` גדול מ-`garden`.</span>",
+  "ו-`garden.IsBigger(pool)`? עכשיו `garden` הוא `this`. 5 לא גדול מ-7, ולכן יוחזר `false`."], () => {
+  CODE(40, 120, 28, [["Square garden = new Square(5);", 0], ["Square pool = new Square(7);", 0], ["bool isBigger = pool.IsBigger(garden);", 1, [1, 2, 4]]]);
   CODE(40, 275, 26, [["public bool IsBigger(Square other)", 0, [0, 2]], ["{", 0], ["    if (this.side > other.side)", 0, [3]], ["    {", 0], ["        return true;", 0, [4]], ["    }", 0], ["    return false;", 0, [5]], ["}", 0]]);
   ZONE(730, 120, 250, 550, "משתנים"); ZONE(1010, 120, 520, 550, "עצמים");
-  V(765, 200, 180, "a", ""); V(765, 325, 180, "b", ""); V(765, 450, 180, "other", "", { s: 2, e: 4, css: "border-style:dashed" }); V(765, 575, 180, "r", { 4: "true" }, { s: 1 });
+  V(765, 200, 180, "garden", ""); V(765, 325, 180, "pool", ""); V(765, 450, 180, "other", "", { s: 2, e: 4, css: "border-style:dashed" }); V(765, 575, 180, "isBigger", { 4: "true" }, { s: 1 });
   OBJ(1140, 190, 290, "Square", [["side", 5]], { cls: { 2: "" } }); OBJ(1140, 400, 290, "Square", [["side", 7]], { cls: { 4: "good" } });
   T(1435, 440, 95, '<div class="m g" style="text-align:center;font-size:25px">this</div>', { s: 1, e: 5 });
   ARROW(855, 233, 1136, 225, YEL); ARROW(855, 358, 1136, 435, PNK); ARROW(855, 483, 1136, 265, BLU, { s: 2, e: 4 });
@@ -312,18 +312,21 @@ SLIDE("המחלקה השלמה", [
 });
 
 SLIDE("סעיף ח: בודקים ב-`Main`", [
-  "`Main` נמצאת <span class='y'>בקובץ אחר</span>, `Program.cs`. בונים שני ריבועים.",
-  "השטח של `a`: 25.",
-  "`b.Enlarge(4)`: הצלע של `b` הופכת מ-3 ל-7. <span class='g'>`a` לא השתנה.</span>",
-  "מדפיסים את `b`, ו-`ToString` נותנת את המחרוזת.",
-  "`b` גדול מ-`a`, ולכן מודפס `True`.",
+  "`Main` נמצאת <span class='y'>בקובץ אחר</span>, `Program.cs`. בונים שני ריבועים: גינה, `garden`, ובריכה, `pool`.",
+  "השטח של `garden`: 25.",
+  "`pool.Enlarge(4)`: הצלע של `pool` הופכת מ-3 ל-7. <span class='g'>הריבוע `garden` לא השתנה.</span>",
+  "מדפיסים את `pool`, ו-`ToString` נותנת את המחרוזת.",
+  "הריבוע `pool` גדול מ-`garden`, ולכן מודפס `True`.",
+  "<span class='b'>הפעולה הבונה המעתיקה</span>: `gardenCopy` הוא ריבוע חדש ונפרד, עם אותה צלע כמו `garden`.",
+  "מדפיסים את `gardenCopy`. הצלע שלו היא 5, כמו של `garden`.",
   "<span class='y'>בדקנו כל סוג של פעולה.</span> כך יודעים שהמחלקה עובדת."], () => {
-  CODE(40, 140, 29, [["Square a = new Square(5);", 0, [0]], ["Square b = new Square(3);", 0, [0]], ["", 0], ["Console.WriteLine(a.GetArea());", 0, [1]], ["b.Enlarge(4);", 0, [2]], ["Console.WriteLine(b);", 0, [3]], ["Console.WriteLine(b.IsBigger(a));", 0, [4]]]);
+  CODE(40, 110, 27, [["Square garden = new Square(5);", 0, [0]], ["Square pool = new Square(3);", 0, [0]], ["Console.WriteLine(garden.GetArea());", 0, [1]], ["pool.Enlarge(4);", 0, [2]], ["Console.WriteLine(pool);", 0, [3]], ["Console.WriteLine(pool.IsBigger(garden));", 0, [4]], ["Square gardenCopy = new Square(garden);", 5, [5]], ["Console.WriteLine(gardenCopy);", 6, [6]]]);
   ZONE(730, 120, 250, 550, "משתנים"); ZONE(1010, 120, 520, 550, "עצמים");
-  V(765, 235, 180, "a", ""); V(765, 480, 180, "b", "");
-  OBJ(1140, 220, 290, "Square", [["side", 5]], { cls: { 1: "good", 2: "" } }); OBJ(1140, 465, 290, "Square", [["side", { 0: "3", 2: "7" }]], { cls: { 2: "good", 3: "" } });
-  ARROW(855, 268, 1136, 270, YEL); ARROW(855, 513, 1136, 515, PNK); FLY(2, "3 + 4", 230, 300, 1330, 517);
-  OUT(40, 480, 480, '<span data-v="' + J({ 0: "", 1: "25" }) + '"></span><br><span data-v="' + J({ 0: "", 3: "Square: side = 7" }) + '"></span><br><span data-v="' + J({ 0: "", 4: "True" }) + '"></span>', { css: "min-height:130px" });
+  V(765, 215, 180, "garden", ""); V(765, 390, 180, "pool", ""); V(765, 565, 180, "gardenCopy", "", { s: 5 });
+  OBJ(1140, 190, 290, "Square", [["side", 5]], { cls: { 1: "good", 2: "" } }); OBJ(1140, 365, 290, "Square", [["side", { 0: "3", 2: "7" }]], { cls: { 2: "good", 3: "" } }); OBJ(1140, 540, 290, "Square", [["side", { 5: "5" }]], { s: 5, cls: { 5: "good", 7: "" } });
+  ARROW(855, 248, 1136, 240, YEL); ARROW(855, 423, 1136, 415, PNK); ARROW(855, 598, 1136, 590, GRN, { s: 5 });
+  FLY(2, "3 + 4", 285, 250, 1330, 417); FLY(5, "5", 1350, 242, 1350, 592);
+  OUT(40, 490, 480, '<span data-v="' + J({ 0: "", 1: "25" }) + '"></span><br><span data-v="' + J({ 0: "", 3: "Square: side = 7" }) + '"></span><br><span data-v="' + J({ 0: "", 4: "True" }) + '"></span><br><span data-v="' + J({ 0: "", 6: "Square: side = 5" }) + '"></span>', { css: "min-height:170px" });
 });
 
 SLIDE("מצאו את השגיאה", [
@@ -332,7 +335,7 @@ SLIDE("מצאו את השגיאה", [
   "הפעולה מחזירה את השטח, ולכן הטיפוס הוא <span class='g'>`double`</span> ולא `void`.",
   "פעולה של עצם נכתבת <span class='p'>בלי `static`</span>. בפעולה סטטית אין `this`.",
   "`side` היא `private`. מ-`Main` משנים אותה בעזרת <span class='g'>`SetSide`</span>."], () => {
-  [["public void Square(double side)", "public Square(double side)"], ["public void GetArea()", "public double GetArea()"], ["public static double GetArea()", "public double GetArea()"], ["a.side = 8;", "a.SetSide(8);"]].forEach((r, i) => {
+  [["public void Square(double side)", "public Square(double side)"], ["public void GetArea()", "public double GetArea()"], ["public static double GetArea()", "public double GetArea()"], ["garden.side = 8;", "garden.SetSide(8);"]].forEach((r, i) => {
     const y = 150 + i * 130;
     T(40, y - 4, 60, '<div class="y m" style="text-align:center;font-size:34px">' + (i + 1) + "</div>");
     CODE(110, y, 30, [[r[0], 0, [i + 1]]]);
